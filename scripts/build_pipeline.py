@@ -59,7 +59,7 @@ def main():
         f"<tr class='{'paid' if r['email'] in seat_by else ''}{' nci' if r.get('nci') else ''}'>"
         f"<td>{esc(r.get('firstAt','')[:10])}</td><td><b>{esc(r.get('name'))}</b><br><span>{esc(r.get('email'))}</span></td>"
         f"<td>{esc(r.get('role'))}</td><td class='task'>{esc(r.get('task'))}</td>"
-        f"<td>{esc(r.get('l1'))}</td><td>{esc(r.get('payer'))}</td><td>{esc(r.get('fare'))}</td>"
+        f"<td>{esc(r.get('l1'))}</td><td>{esc(r.get('payer'))}{' x'+str(r.get('seats')) if (r.get('seats') or 1)>1 else ''}<br><span>{esc(r.get('intent','course'))} · {esc(r.get('evening',''))}{' · split' if r.get('split') else ''}</span></td><td>{esc(r.get('fare'))}</td>"
         f"<td>{'yes' if r.get('liveSession') else ''}</td><td>{esc(r.get('ref') or r.get('source'))}</td>"
         f"<td>{'PAID' if r['email'] in seat_by else ('NCI: no sale' if r.get('nci') else 'reply')}</td></tr>"
         for r in reqs)

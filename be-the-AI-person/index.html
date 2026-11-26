@@ -294,7 +294,7 @@ nav.solid{background:rgba(5,8,34,.82);backdrop-filter:blur(14px);-webkit-backdro
 .f input:focus,.f textarea:focus{border-color:rgba(227,200,120,.65);box-shadow:0 0 0 4px rgba(227,200,120,.12)}
 .f .hint{font-size:13px;color:var(--ink3)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{display:inline-flex;align-items:center;white-space:nowrap;font:500 14px/1 var(--disp);letter-spacing:.01em;text-transform:none;color:var(--ink2);padding:11px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);cursor:pointer;transition:background .14s,border-color .14s,color .14s}
 .seg input:checked+label{background:rgba(227,200,120,.15);border-color:rgba(227,200,120,.7);color:var(--ink)}
@@ -393,6 +393,72 @@ footer a{color:var(--ink2)}
   .line>span,.hero .sub,.ctas{transform:none !important;opacity:1 !important}
   .rv,.msg{opacity:1;transform:none}
 }
+
+/* panel round (26 Nov): proof row, data box, five people, real tools, free session, assurances, team route */
+.proof{display:flex;flex-wrap:wrap;margin-top:36px;opacity:0;animation:fade .8s .6s var(--ease) forwards}
+.proof div{padding:0 22px;border-left:1px solid rgba(255,255,255,.18)}
+.proof div:first-child{padding-left:0;border-left:0}
+.proof b{display:block;font:500 26px/1.1 var(--serif);color:var(--ink)}
+.proof div:first-child b{color:var(--gold)}
+.proof span{font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a9abbd}
+.safe{margin-top:22px;padding:16px 18px;border-left:3px solid var(--goldd);background:rgba(169,118,31,.08);border-radius:0 12px 12px 0;font-size:15.5px;color:var(--ink2)}
+.safe b{color:var(--ink)}
+.who-top{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:end;margin-bottom:48px}
+.who .keep{min-height:250px}
+.who .keep h3{font-size:20px}
+.reals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.realc{display:flex;flex-direction:column;padding:26px 24px;text-decoration:none;min-height:230px;transition:transform .3s var(--ease),border-color .3s}
+.realc:hover{transform:translateY(-4px);border-color:rgba(227,200,120,.4)}
+.realc .k{font:500 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.realc h3{margin:14px 0 8px;font-size:20px}
+.realc p{margin:0;color:var(--ink2);font-size:15px;flex:1}
+.realc .go{margin-top:18px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.realc:hover .ar{transform:translateX(4px)}.realc .ar{display:inline-block;transition:transform .2s var(--ease)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:1px solid var(--line)}
+.stats div{padding:26px 20px 0;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:500 54px/1 var(--serif);color:var(--gold);text-shadow:0 0 26px rgba(227,200,120,.35)}
+.stats span{display:block;margin-top:10px;color:var(--ink2);font-size:15px;max-width:260px}
+.free-g{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.free-card{padding:32px 30px;background:linear-gradient(160deg,rgba(169,118,31,.10),transparent 55%),#fffdf8}
+.free-card .k{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--goldd)}
+.free-card h3{font:500 30px/1.1 var(--serif);margin:14px 0 14px}
+.free-card ul,.ticks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px;color:var(--ink2)}
+.free-card li,.ticks li{padding-left:28px;position:relative}
+.free-card li::before,.ticks li::before{content:"";position:absolute;left:4px;top:.45em;width:10px;height:5px;border:2px solid var(--acc);border-top:0;border-right:0;transform:rotate(-45deg)}
+.free-card .btn{width:100%}
+.ticks{margin-top:26px}
+.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.assure div{padding:18px 20px;border-radius:16px;background:rgba(227,200,120,.07);border:1px solid rgba(227,200,120,.22)}
+.assure b{display:block;font:600 15.5px/1.3 var(--disp);color:var(--gold);margin-bottom:4px}
+.assure span{font-size:14.5px;color:var(--ink2)}
+.teambox{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;margin-top:22px;padding:28px 30px;border-radius:22px;background:linear-gradient(120deg,rgba(46,200,110,.12),rgba(8,12,40,.6) 60%);border:1px solid rgba(46,200,110,.3)}
+.teambox .k{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgb(46,200,110)}
+.teambox h3{font:500 26px/1.15 var(--serif);margin:12px 0 8px}
+.teambox p{margin:0;color:var(--ink2);font-size:15.5px}
+.teambtns{display:grid;gap:10px}
+.opt{font-size:10px;letter-spacing:.12em;color:var(--ink3);margin-left:6px}
+.seg.big label{padding:13px 16px;font-size:14.5px}
+.teamonly{display:none}
+.form[data-intent=team] .teamonly{display:grid}
+.form[data-intent=session] .more{display:none}
+.form[data-intent=team] .courseonly{display:none}
+@media (max-width:980px){
+  .who-top,.free-g,.teambox{grid-template-columns:1fr;gap:28px}
+  .reals,.assure{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero{padding-top:36svh}
+  .hero-art{height:52svh}
+  .proof{margin-top:28px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+  .proof div{padding:0 14px}
+  .proof b{font-size:20px}
+  .proof span{letter-spacing:.08em;font-size:10px}
+  .who .keep{min-height:0}
+  .stats{grid-template-columns:1fr}
+  .stats div{border-left:0;padding:22px 0 0}
+  .seg.big label{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -402,9 +468,9 @@ footer a{color:var(--ink2)}
 <nav id="nav"><div class="wrap nav-in">
   <a class="logo" href="../"><img src="../assets/img/ai-badge.png" alt="">AI Badge</a>
   <span class="nav-sp"></span>
-  <a class="nl" href="#course">The course</a>
+  <a class="nl" href="#who">Who it's for</a>
   <a class="nl" href="#weeks">Eight weeks</a>
-  <a class="nl" href="#fares">Fares</a>
+  <a class="nl" href="#price">Price</a>
   <a class="nl" href="#faq">Questions</a>
   <a class="btn btn-gold btn-sm" href="#seat">Request a place</a>
 </div></nav>
@@ -416,12 +482,17 @@ footer a{color:var(--ink2)}
   </div>
   <div class="wrap" style="width:100%">
     <div class="hero-c">
-      <span class="pill"><i></i>Live online course · from late January 2027</span>
+      <span class="pill"><i></i>Live online course · starts week of 25 January</span>
       <h1><span class="line"><span>In 2027, be</span></span><span class="line"><span>the <em>AI person</em>.</span></span></h1>
-      <p class="sub">The colleague people ask first. In eight live evenings you type plain English, an AI agent writes the code, and you ship one working tool for your own job.</p>
+      <p class="sub">Eight live evenings online with Victor del Rosal. Describe a task in plain English, an AI agent builds the tool, and you leave with it working on a live link.</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#seat">Request a place <span class="ar">→</span></a>
-        <a class="btn btn-ghost" href="#weeks">See the eight weeks</a>
+        <a class="btn btn-gold" href="#seat" data-intent="course">Request a place <span class="ar">→</span></a>
+        <a class="btn btn-ghost" href="#free">Try the free live session first</a>
+      </div>
+      <div class="proof">
+        <div><b data-fare-now>€295</b><span data-fare-until>until 3 January</span></div>
+        <div><b>8</b><span>live evenings</span></div>
+        <div><b>Refund</b><span>up to session 2</span></div>
       </div>
     </div>
   </div>
@@ -430,41 +501,39 @@ footer a{color:var(--ink2)}
 <section class="light facts-wrap facts" id="course">
   <div class="wrap">
     <div class="facts-in rv">
-      <div><span>Format</span><b>Live online</b></div>
-      <div><span>Length</span><b>8 weekly evenings</b></div>
+      <div><span>Format</span><b>Live online, recorded</b></div>
+      <div><span>Length</span><b>8 evenings, 2 hours</b></div>
       <div><span>Starts</span><b>Week of 25 Jan 2027</b></div>
-      <div><span>Group</span><b>20 seats</b></div>
+      <div><span>Evening</span><b>Tue, Wed or Thu: you vote</b></div>
       <div><span>Level</span><b>No coding needed</b></div>
-      <div><span>Fee</span><b class="g" data-fare-now>€295</b></div>
+      <div><span>Price</span><b class="g" data-fare-now2>From €295</b></div>
     </div>
     <div class="facts-intro">
       <div class="rv">
         <span class="kick">About the course</span>
-        <h2>One task from your job, <em>built</em> and running by March.</h2>
+        <h2>One task you do by hand, <em>built</em> and running by March.</h2>
       </div>
       <div class="rv d1">
-        <p>By March, when your team talks about AI, someone has a working example from their own job. This course makes that you. You bring one task you do by hand every week. In eight live sessions with Victor del Rosal you learn to direct an AI agent in plain English, check what it builds, and put the result on a live link a colleague can use.</p>
-        <p>The first three weeks earn your AI Badge Level 2 certificate. The last five are your project, from the first sketch to demo day.</p>
+        <p>You bring one task you're tired of doing by hand. In eight live evenings with Victor del Rosal you learn to direct an AI agent in plain English, check what it builds, and put the result on a live link someone else can use.</p>
+        <p>The first three evenings get the agent working on your laptop and earn your AI Badge Level 2 certificate. The last five are your project, from the first sketch to demo day.</p>
+        <div class="safe"><b>Your data stays yours.</b> You build with made-up or public data first. Nothing from a client or employer goes in unless you're allowed to share it.</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="partner" id="partner">
+<section class="who" id="who">
   <div class="wrap">
-    <div class="top">
-      <div class="rv">
-        <span class="kick">Why the AI person, and why now</span>
-        <h2><span class="strike">You can't outcompete digital minds.</span> <em>Partner instead.</em></h2>
-      </div>
-      <p class="lead rv d1">On speed, recall and volume a model already beats most of us, and each release widens the gap. A job holds more than that. Hand the model the part it does best and keep the rest on purpose. Five things stay yours.</p>
+    <div class="who-top">
+      <div class="rv"><span class="kick">Who it's for</span><h2>Five kinds of people. <em>One</em> room.</h2></div>
+      <p class="lead rv d1">You don't need a team or a title. You need one task you repeat. Here's what people like you could leave with.</p>
     </div>
     <div class="keeps">
-      <div class="glass keep rv" style="--c:245,206,52"><i class="glow"></i><span class="k">Keep 1</span><h3>The choice</h3><p>A model answers the question in front of it. You decide which task deserves the week.</p><span class="n">1</span></div>
-      <div class="glass keep rv d1" style="--c:255,92,34"><i class="glow"></i><span class="k">Keep 2</span><h3>The context</h3><p>Which supplier always ships late. The model knows only what you tell it.</p><q>"We can know more than we can tell." Michael Polanyi, 1966</q><span class="n">2</span></div>
-      <div class="glass keep rv d2" style="--c:47,120,255"><i class="glow"></i><span class="k">Keep 3</span><h3>The signature</h3><p>Someone decides what is good enough and answers for it when it goes wrong. That person is you.</p><span class="n">3</span></div>
-      <div class="glass keep rv d3" style="--c:46,200,110"><i class="glow"></i><span class="k">Keep 4</span><h3>The trust</h3><p>Colleagues adopt a new way of working after someone they trust shows it working nearby.</p><q>After Everett Rogers, Diffusion of Innovations</q><span class="n">4</span></div>
-      <div class="glass keep rv d4" style="--c:150,80,225"><i class="glow"></i><span class="k">Keep 5</span><h3>The trade</h3><p>The model drafts for almost nothing, so your hours go to the work only you can do.</p><span class="n">5</span></div>
+      <div class="glass keep rv" style="--c:245,206,52"><i class="glow"></i><span class="k">In a job</span><h3>The Friday report, done for you</h3><p>A tool that reads the project sheet and drafts the weekly update, overdue items called out.</p><span class="n">1</span></div>
+      <div class="glass keep rv d1" style="--c:255,92,34"><i class="glow"></i><span class="k">Freelance or founder</span><h3>Quotes in two minutes</h3><p>A quote builder that reads your price list and turns a client's email into a ready proposal.</p><span class="n">2</span></div>
+      <div class="glass keep rv d2" style="--c:47,120,255"><i class="glow"></i><span class="k">Between jobs</span><h3>Proof on your CV</h3><p>A working tool on a live link, plus a verifiable certificate, that shows an employer what you can build.</p><span class="n">3</span></div>
+      <div class="glass keep rv d3" style="--c:46,200,110"><i class="glow"></i><span class="k">Buying for a team</span><h3>Two to six people, one invoice</h3><p>Each person builds for a shared problem, and you get a short report on what changed.</p><span class="n">4</span></div>
+      <div class="glass keep rv d4" style="--c:150,80,225"><i class="glow"></i><span class="k">Club, school or charity</span><h3>The rota that runs itself</h3><p>Fixtures, volunteer rotas and reminder emails, built once and shared with the committee.</p><span class="n">5</span></div>
     </div>
   </div>
 </section>
@@ -479,8 +548,8 @@ footer a{color:var(--ink2)}
     <div class="demo-g" id="demo">
       <div class="rv">
         <h3 style="font:500 30px/1.15 var(--serif);letter-spacing:-.015em">Here is what that sentence built.</h3>
-        <p class="lead" style="margin-top:14px">A small tool that reads a project log and drafts the weekly client update, overdue items called out. Tick a task or push a date and the draft rewrites itself.</p>
-        <p class="demo-note">A made-up example, built the same way you will build yours. Your project comes from your own work.</p>
+        <p class="lead" style="margin-top:14px">A small tool that reads a project log and drafts the weekly client update. Tick a task or push a date and the draft rewrites itself. Try it.</p>
+        <p class="demo-note">A sample built the same way you'll build yours, with made-up data.</p>
       </div>
       <div class="glass tool rv d1" id="tool">
         <i class="glow"></i>
@@ -492,27 +561,21 @@ footer a{color:var(--ink2)}
   </div>
 </section>
 
-<section class="ask" id="ask">
-  <div class="wrap ask-g">
-    <div class="rv">
-      <span class="kick">What it sounds like</span>
-      <h2>The question comes <em>to you</em>.</h2>
-      <p class="lead">By March the conversation about AI in your team has a name in it. You arrive with three things nobody can argue with.</p>
-      <div class="proofs">
-        <div><span>Week 1 to 8</span><b>A timed saving</b></div>
-        <div><span>Week 4</span><b>A rule sheet</b></div>
-        <div><span>Week 7</span><b>A colleague runs it</b></div>
-      </div>
+<section class="real" id="real">
+  <div class="wrap">
+    <div class="who-top">
+      <div class="rv"><span class="kick">Real, and checkable</span><h2>Built with the <em>same agent</em>, live today.</h2></div>
+      <p class="lead rv d1">Victor builds his own products the way you'll learn to: plain English in, a working tool out. Open them.</p>
     </div>
-    <div class="glass chat rv d1" id="chat">
-      <i class="glow"></i>
-      <div class="chat-h"><b>#team</b> · Tuesday, March 2027</div>
-      <div class="msg" style="--c:47,120,255"><span class="av">AO</span><div><div class="who">Aoife<span>Operations</span></div><p>Could AI draft the weekly client updates for us, or is that a bad idea?</p></div></div>
-      <div class="msg" style="--c:46,200,110"><span class="av">DN</span><div><div class="who">Dan<span>Finance</span></div><p>Ask <span class="at">@you</span>. They built ours, and I ran it myself last week.</p></div></div>
-      <div class="msg" style="--c:255,92,34"><span class="av">MR</span><div><div class="who">Maria<span>Team lead</span></div><p><span class="at">@you</span> can you show the team on Thursday?</p></div></div>
-      <div class="msg me"><span class="av">You</span><div><div class="who">You</div><p>Yes. I'll bring the before and after, and the list of what it must never touch.</p></div></div>
-      <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="fine">Names invented. The three deliverables are real: weeks 1, 4 and 7.</p>
+    <div class="reals">
+      <a class="glass realc rv" href="https://certs.fiveinnolabs.com" rel="noopener" target="_blank"><i class="glow"></i><span class="k">Credential issuer</span><h3>certs.fiveinnolabs.com</h3><p>Issues and verifies every AI Badge certificate as an Open Badges 3.0 credential.</p><span class="go">Open it <span class="ar">→</span></span></a>
+      <a class="glass realc rv d1" href="https://aireckon.ing" rel="noopener" target="_blank"><i class="glow"></i><span class="k">Community</span><h3>aireckon.ing</h3><p>A members' site with sign-in, levels and a campus view, for people learning AI together.</p><span class="go">Open it <span class="ar">→</span></span></a>
+      <a class="glass realc rv d2" href="#seat"><i class="glow"></i><span class="k">This page</span><h3>The page you're reading</h3><p>Including the request form and the price that changes on the right date by itself.</p><span class="go">Request a place <span class="ar">→</span></span></a>
+    </div>
+    <div class="stats rv">
+      <div><b>239</b><span>people have started AI Badge</span></div>
+      <div><b>39</b><span>hold the Level 2 credential</span></div>
+      <div><b>2025</b><span>HELIOS, Victor's first live AI course for professionals</span></div>
     </div>
   </div>
 </section>
@@ -522,16 +585,15 @@ footer a{color:var(--ink2)}
     <div class="rv">
       <span class="kick">What you'll be able to do</span>
       <h2>By week eight, you <em>can show it</em>.</h2>
-      <p class="lead">Each outcome is something you can do or show. Pay rises and promotions are your employer's to give, so you will find none promised here.</p>
-      <div class="roles"><span>Operations leads</span><span>Managers</span><span>Analysts</span><span>Consultants</span><span>Founders</span><span>Teachers</span></div>
+      <p class="lead">Each outcome is something you can do or show. No pay rise or job is promised here; those are someone else's to give.</p>
     </div>
     <div class="outs">
       <div class="glass out rv"><i class="ic"></i><h3>Direct an AI agent</h3><p>Describe what you need in plain English, check what it built, and fix it when it's wrong.</p></div>
-      <div class="glass out rv d1"><i class="ic"></i><h3>Ship a working tool</h3><p>One tool for your own job, on a live link a colleague can open.</p></div>
+      <div class="glass out rv d1"><i class="ic"></i><h3>Ship a working tool</h3><p>One tool for your own work, on a live link someone else can open.</p></div>
       <div class="glass out rv d2"><i class="ic"></i><h3>Know what you saved</h3><p>You time the task before and after, so the number is yours and it's real.</p></div>
       <div class="glass out rv d3"><i class="ic"></i><h3>Know where AI stays out</h3><p>A written rule sheet: what it never touches, and what a person checks every time.</p></div>
-      <div class="glass out rv"><i class="ic"></i><h3>Hand it over</h3><p>A colleague runs your tool without you. That's the test of whether you understand it.</p></div>
-      <div class="glass out rv d1"><i class="ic"></i><h3>Tell a specific story</h3><p>For a review or an interview: the task you changed, how, and what you measured.</p></div>
+      <div class="glass out rv"><i class="ic"></i><h3>Hand it over</h3><p>Someone else runs your tool without you. That's the test of whether you understand it.</p></div>
+      <div class="glass out rv d1"><i class="ic"></i><h3>Tell a specific story</h3><p>For a review, a client or an interview: the task you changed, how, and what you measured.</p></div>
     </div>
   </div>
 </section>
@@ -540,73 +602,90 @@ footer a{color:var(--ink2)}
   <div class="wrap">
     <span class="kick rv">Curriculum</span>
     <h2 class="rv">Certified by week three. <em>Shipped</em> by week eight.</h2>
-    <p class="lead rv">One two-hour session a week, live, evenings Dublin time, with recordings and a catch-up path if you miss one.</p>
-    <div class="phase rv"><span><b>Weeks 1 to 3</b> · Level 2, the terminal agent</span><span><b>Weeks 4 to 8</b> · Level 3, your project</span></div>
+    <p class="lead rv">One two-hour session a week, live, evenings Dublin time. Every session is recorded, with a catch-up path if you miss one.</p>
+    <div class="phase rv"><span><b>Weeks 1 to 3</b> · Set up and certify (Level 2)</span><span><b>Weeks 4 to 8</b> · Your project (Level 3)</span></div>
     <div class="wk-g">
-      <div class="glass wk rv"><i class="glow"></i><span class="k">Week 1</span><h3>Your agent, running</h3><p>Install, sign in, first conversation. And you time your task, by hand, once.</p><span class="dl">Before time</span><span class="n">1</span></div>
+      <div class="glass wk rv"><i class="glow"></i><span class="k">Week 1</span><h3>Your agent, running</h3><p>We install it together, on screen. And you time your task, by hand, once.</p><span class="dl">Before time</span><span class="n">1</span></div>
       <div class="glass wk rv d1"><i class="glow"></i><span class="k">Week 2</span><h3>Words become files</h3><p>Ask for a small page, change it, break it, fix it. Learn how to check the agent's work.</p><span class="n">2</span></div>
-      <div class="glass wk rv d2"><i class="glow"></i><span class="k">Week 3</span><h3>Level 2, earned</h3><p>Complete the terminal track exercises and request your Level 2 certificate.</p><span class="dl">Certificate</span><span class="n">3</span></div>
-      <div class="glass wk ph2 rv d3"><i class="glow"></i><span class="k">Week 4</span><h3>Pick it, shrink it</h3><p>Choose your task with Victor, cut it to four weeks of work, and write what AI must never touch.</p><span class="dl">Rule sheet</span><span class="n">4</span></div>
-      <div class="glass wk ph2 rv"><i class="glow"></i><span class="k">Week 5</span><h3>Your data in</h3><p>Connect the sheet, the export or the inbox the job depends on.</p><span class="n">5</span></div>
-      <div class="glass wk ph2 rv d1"><i class="glow"></i><span class="k">Week 6</span><h3>Make it useful</h3><p>The output a colleague would trust: the draft, the chart, the alert.</p><span class="n">6</span></div>
-      <div class="glass wk ph2 rv d2"><i class="glow"></i><span class="k">Week 7</span><h3>Live link, handed over</h3><p>Deploy it, and watch a colleague run it without you.</p><span class="dl">Handover</span><span class="n">7</span></div>
+      <div class="glass wk rv d2"><i class="glow"></i><span class="k">Week 3</span><h3>Level 2, earned</h3><p>Complete the exercises and request your Level 2 certificate.</p><span class="dl">Certificate</span><span class="n">3</span></div>
+      <div class="glass wk ph2 rv d3"><i class="glow"></i><span class="k">Week 4</span><h3>Pick it, shrink it</h3><p>Choose your task with Victor, cut it to four weeks, and write what AI must never touch.</p><span class="dl">Rule sheet</span><span class="n">4</span></div>
+      <div class="glass wk ph2 rv"><i class="glow"></i><span class="k">Week 5</span><h3>Real-shaped data</h3><p>Connect a copy of the sheet or export, with made-up or permitted data.</p><span class="n">5</span></div>
+      <div class="glass wk ph2 rv d1"><i class="glow"></i><span class="k">Week 6</span><h3>Make it useful</h3><p>The output someone would trust: the draft, the chart, the alert.</p><span class="n">6</span></div>
+      <div class="glass wk ph2 rv d2"><i class="glow"></i><span class="k">Week 7</span><h3>Live link, handed over</h3><p>Deploy it, and watch someone else run it without you.</p><span class="dl">Handover</span><span class="n">7</span></div>
       <div class="glass wk ph2 demo-day rv d3"><i class="glow"></i><span class="k">Week 8</span><h3>Demo day</h3><p>Show the group your tool, your rule sheet and your before and after.</p><span class="n">8</span></div>
     </div>
   </div>
 </section>
 
-<section class="light" id="why">
-  <div class="wrap why-g">
+<section class="light free" id="free">
+  <div class="wrap free-g">
     <div class="rv">
-      <span class="kick">The honest question</span>
-      <h2>"Can't I learn this <em>free</em>?"</h2>
-      <p class="lead">Yes. Most of the material is free, including Victor's own AI Badge lessons. Most people who start a free course alone never finish it, ours included. The fee pays for what gets you to the end.</p>
+      <span class="kick">Start free</span>
+      <h2>Not sure yet? Come to the <em>free</em> live session.</h2>
+      <p class="lead">One evening in December, online, cameras off if you like. Victor installs the agent live, builds a small tool from scratch, and answers questions. If you want, he gets yours running too.</p>
     </div>
-    <div class="why-list">
-      <div class="why-i rv d1"><span class="num">i</span><div><h3>Dates in your calendar</h3><p>Eight evenings you've committed to, with a group that expects you there.</p></div></div>
-      <div class="why-i rv d2"><span class="num">ii</span><div><h3>Help when you're stuck</h3><p>Ask live, share your screen, and get unstuck in minutes instead of giving up on a Tuesday night.</p></div></div>
-      <div class="why-i rv d3"><span class="num">iii</span><div><h3>Victor's eyes on your work</h3><p>He reads what you make every week and tells you plainly what he'd change.</p></div></div>
+    <div class="free-card glass rv d1">
+      <span class="k">Free · December · online</span>
+      <h3>The live setup evening</h3>
+      <ul><li>See a tool built from one sentence</li><li>Get the agent running on your laptop</li><li>Ask anything, including "is this for me?"</li></ul>
+      <a class="btn btn-gold" href="#seat" data-intent="session">Save me a free seat <span class="ar">→</span></a>
+      <p class="fine">The date goes to everyone who asks, by email.</p>
     </div>
   </div>
 </section>
 
-<section class="fares" id="fares">
+<section class="fares" id="price">
   <div class="wrap">
-    <span class="kick rv">Fares</span>
-    <h2 class="rv">The price goes up on set dates. <em>It never comes down.</em></h2>
-    <p class="lead rv">One cohort, one set of dates. Book early and you pay less, and nobody who books later ever pays less than you.</p>
+    <span class="kick rv">Price</span>
+    <h2 class="rv">Book early, <em>pay less</em>.</h2>
+    <p class="lead rv">The price goes up on set dates and never down, so nobody who books after you pays less.</p>
     <div class="fare-g">
-      <div class="glass fare rv" data-fare="early"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Early fare</span><div class="p"><sup>€</sup>295</div><span class="w">until Sunday 3 January</span>
+      <div class="glass fare rv" data-fare="early"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Early</span><div class="p"><sup>€</sup>295</div><span class="w">until Sunday 3 January</span>
         <ul><li>All eight live sessions and recordings</li><li>Level 2 certificate included</li><li>Your project, shipped on a live link</li></ul></div>
-      <div class="glass fare rv d1" data-fare="standard"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Standard fare</span><div class="p"><sup>€</sup>395</div><span class="w">4 to 22 January, then doors close</span>
-        <ul><li>Everything in the course</li><li>Same sessions, same group</li><li>Employer invoice on request</li></ul></div>
-      <div class="glass fare rv d2" data-fare="flex"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Flex fare</span><div class="p"><sup>€</sup>495</div><span class="w">any time until doors close</span>
+      <div class="glass fare rv d1" data-fare="standard"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Standard</span><div class="p"><sup>€</sup>395</div><span class="w">from 4 January until 22 January</span>
+        <ul><li>Everything in the course</li><li>Same sessions, same group</li><li>Company invoice on request</li></ul></div>
+      <div class="glass fare rv d2" data-fare="flex"><i class="glow"></i><span class="tag">Any time</span><span class="k">Flex</span><div class="p"><sup>€</sup>495</div><span class="w">any time until 22 January</span>
         <ul><li>Everything in the course</li><li>One private 45-minute build clinic with Victor</li><li>Free move to the next cohort if life gets in the way</li></ul></div>
     </div>
-    <p class="clock rv" id="clock"><span>20 seats. A further 13 open only if those fill.</span></p>
+    <div class="assure rv">
+      <div><b>Full refund</b><span>for any reason until the day after session 2.</span></div>
+      <div><b>Live by week 8</b><span>or join the next cohort free. If none starts within six months, your money back.</span></div>
+      <div><b>Pay in two halves</b><span>at no extra cost. Tick the box in your request.</span></div>
+    </div>
+    <div class="teambox rv">
+      <div><span class="k">Buying for two or more?</span><h3>One invoice. Early price held to 3 January.</h3><p>Requests from a company, club or school made by 3 January keep the €295 price, even if the invoice is paid in January. Each person builds for a shared problem, and the manager gets a short report on what changed.</p></div>
+      <div class="teambtns"><a class="btn btn-gold" href="#seat" data-intent="team">Request team seats <span class="ar">→</span></a><button class="btn btn-ghost" type="button" id="copyBoss2">Copy a note for your manager</button></div>
+    </div>
+    <p class="clock rv" id="clock"><span>20 seats in the first group.</span></p>
     <div class="costs rv">
       <div><b>Your time</b><span>About three hours a week, including the two-hour session.</span></div>
       <div><b>A paid Claude plan</b><span>Pro is about €20 a month at the time of writing. <a href="https://claude.com/pricing" rel="noopener">Check the current price</a>.</span></div>
       <div><b>Your own laptop</b><span>Mac or Windows. Work machines often block the tools you'll install.</span></div>
-      <div><b>Level 1, free</b><span>Finish AI Badge Level 1 by Sunday 24 January. You can book first.</span></div>
+      <div><b>Level 1, free</b><span>Self-paced, by 24 January. Stuck? The free session helps you through it.</span></div>
     </div>
   </div>
 </section>
 
 <section class="light" id="how">
   <div class="wrap">
-    <div class="rv"><span class="kick">How to get a seat</span><h2>Two minutes now. <em>Level 1</em> before we start.</h2></div>
-    <div class="steps">
-      <div class="glass step rv"><span class="k">i</span><h3>Request a place</h3><p>Tell us the task you'd bring. Two minutes, and it commits you to nothing.</p></div>
-      <div class="glass step rv d1"><span class="k">ii</span><h3>Victor replies</h3><p>Personally, with the confirmed dates and your seat link at the fare you asked at.</p></div>
-      <div class="glass step rv d2"><span class="k">iii</span><h3>Finish Level 1, free</h3><p>The self-paced <a href="../">AI Badge Level 1</a>, done by Sunday 24 January.</p></div>
+    <div class="why-g">
+      <div class="rv">
+        <span class="kick">The honest question</span>
+        <h2>"Can't I learn this <em>free</em>?"</h2>
+        <p class="lead">Yes. Most of the material is free, including Victor's own AI Badge lessons. Most people who start a free course alone never finish it, ours included. The price pays for what gets you to the end.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-i rv d1"><span class="num">i</span><div><h3>Dates in your calendar</h3><p>Eight evenings you've committed to, with a group that expects you there.</p></div></div>
+        <div class="why-i rv d2"><span class="num">ii</span><div><h3>Help when you're stuck</h3><p>Ask live, share your screen, and get unstuck in minutes instead of giving up on a Tuesday night.</p></div></div>
+        <div class="why-i rv d3"><span class="num">iii</span><div><h3>Victor's eyes on your work</h3><p>He reads what you make every week and tells you plainly what he'd change.</p></div></div>
+      </div>
     </div>
     <div class="guide">
       <div class="portrait rv"><img src="../assets/img/VictordelRosal.png" alt="Victor del Rosal" loading="lazy" width="682" height="683"></div>
       <div class="rv d1">
         <span class="kick">Your guide</span>
         <h2>Victor del Rosal, <em>live</em>, every week.</h2>
-        <p class="lead">Victor built AI Badge and founded fiveinnolabs. He teaches people who aren't developers to build with AI agents, and works beside Anthropic's Claude models every day. This is the small room where he does it live, with your project on the screen.</p>
+        <p class="lead">Victor lectures on AI and business at third level in Dublin, built AI Badge, and ran HELIOS, a live AI course for professionals, in 2025. He builds with Anthropic's Claude every day, and this is the small room where he does it live, with your project on the screen.</p>
         <div class="cred"><img src="../assets/img/ai-badge.webp" alt="" loading="lazy" width="44" height="47"><p>Your Level 2 certificate is a verifiable credential (Open Badges 3.0), issued at <a href="https://certs.fiveinnolabs.com" rel="noopener">certs.fiveinnolabs.com</a>, that anyone can check.</p></div>
       </div>
     </div>
@@ -617,51 +696,71 @@ footer a{color:var(--ink2)}
   <div class="wrap seat-g">
     <div class="rv">
       <span class="kick">Request a place</span>
-      <h2>Tell us the task. <em>We'll do the rest.</em></h2>
-      <p class="lead">No payment today. Victor reads every request and replies with the dates and your seat link. Your fare is the one showing when you ask.</p>
+      <h2>Two minutes. <em>No payment today.</em></h2>
+      <p class="lead">Victor reads every request and replies personally with the dates and your link. Your price is the one showing when you ask.</p>
+      <ul class="ticks"><li>No card needed to ask</li><li>Change your mind any time before paying</li><li>Free session seats go out by email</li></ul>
     </div>
     <form class="glass form rv d1" id="form" novalidate>
       <i class="glow"></i>
       <div class="fields">
+        <div class="f"><span class="lab" id="inl">I'd like</span>
+          <div class="seg big" role="radiogroup" aria-labelledby="inl">
+            <input type="radio" name="intent" id="ia" value="course" checked><label for="ia">A place on the course</label>
+            <input type="radio" name="intent" id="ib" value="session"><label for="ib">The free session first</label>
+            <input type="radio" name="intent" id="ic" value="team"><label for="ic">Seats for a team</label>
+          </div></div>
         <div class="two">
           <div class="f"><label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" required></div>
           <div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email" required></div>
         </div>
-        <div class="f"><label for="fr">What you do</label><input id="fr" name="role" type="text" placeholder="e.g. operations lead at a design studio"></div>
-        <div class="f"><label for="ft">The task you'd love to stop doing by hand</label><textarea id="ft" name="task" placeholder="Every Friday I copy numbers from three spreadsheets into a client email..."></textarea><span class="hint">Your own words help Victor shape the sessions.</span></div>
-        <div class="f"><span class="lab" id="l1l">AI Badge Level 1</span>
-          <div class="seg" role="radiogroup" aria-labelledby="l1l">
-            <input type="radio" name="l1" id="l1a" value="have"><label for="l1a">I have it</label>
-            <input type="radio" name="l1" id="l1b" value="doing"><label for="l1b">In progress</label>
-            <input type="radio" name="l1" id="l1c" value="not-yet" checked><label for="l1c">Not yet</label>
-          </div></div>
-        <div class="two">
-          <div class="f"><span class="lab" id="pyl">Who pays</span>
-            <div class="seg" role="radiogroup" aria-labelledby="pyl">
-              <input type="radio" name="payer" id="pa" value="me" checked><label for="pa">Me</label>
-              <input type="radio" name="payer" id="pb" value="employer"><label for="pb">My employer</label>
-              <input type="radio" name="payer" id="pc" value="unsure"><label for="pc">Not sure</label>
-            </div></div>
-          <div class="f"><span class="lab" id="frl">Fare</span>
-            <div class="seg" role="radiogroup" aria-labelledby="frl">
-              <input type="radio" name="fare" id="fa" value="now" checked><label for="fa" data-fare-label>Early, €295</label>
-              <input type="radio" name="fare" id="fb" value="flex"><label for="fb">Flex, €495</label>
-            </div></div>
+        <div class="f"><label for="ft">The task you'd love to stop doing by hand <span class="opt">optional</span></label><textarea id="ft" name="task" placeholder="Every Friday I copy numbers from three spreadsheets into a client email..."></textarea></div>
+        <div class="more" id="more">
+          <div class="f teamonly"><label for="fs">How many seats</label><input id="fs" name="seats" type="text" inputmode="numeric" value="2"></div>
+          <div class="f"><label for="fr">What you do <span class="opt">optional</span></label><input id="fr" name="role" type="text" placeholder="e.g. operations lead, freelance designer, between jobs"></div>
+          <div class="two">
+            <div class="f"><span class="lab" id="evl">Best evening</span>
+              <div class="seg" role="radiogroup" aria-labelledby="evl">
+                <input type="radio" name="evening" id="ea" value="tue"><label for="ea">Tue</label>
+                <input type="radio" name="evening" id="eb" value="wed"><label for="eb">Wed</label>
+                <input type="radio" name="evening" id="ec" value="thu"><label for="ec">Thu</label>
+                <input type="radio" name="evening" id="ed" value="any" checked><label for="ed">Any</label>
+              </div></div>
+            <div class="f"><span class="lab" id="pyl">Who pays</span>
+              <div class="seg" role="radiogroup" aria-labelledby="pyl">
+                <input type="radio" name="payer" id="pa" value="me" checked><label for="pa">Me</label>
+                <input type="radio" name="payer" id="pb" value="employer"><label for="pb">Employer</label>
+                <input type="radio" name="payer" id="pd" value="org"><label for="pd">Club or org</label>
+              </div></div>
+          </div>
+          <div class="two">
+            <div class="f"><span class="lab" id="l1l">AI Badge Level 1</span>
+              <div class="seg" role="radiogroup" aria-labelledby="l1l">
+                <input type="radio" name="l1" id="l1a" value="have"><label for="l1a">Have it</label>
+                <input type="radio" name="l1" id="l1b" value="doing"><label for="l1b">Started</label>
+                <input type="radio" name="l1" id="l1c" value="not-yet" checked><label for="l1c">Not yet</label>
+              </div></div>
+            <div class="f courseonly"><span class="lab" id="frl">Price</span>
+              <div class="seg" role="radiogroup" aria-labelledby="frl">
+                <input type="radio" name="fare" id="fa" value="now" checked><label for="fa" data-fare-label>Early, €295</label>
+                <input type="radio" name="fare" id="fb" value="flex"><label for="fb">Flex, €495</label>
+              </div></div>
+          </div>
+          <label class="chk courseonly"><input type="checkbox" name="split"> I'd like to pay in two halves.</label>
+          <label class="chk courseonly"><input type="checkbox" name="liveSession" checked> Also invite me to the free live session in December.</label>
         </div>
-        <label class="chk"><input type="checkbox" name="liveSession" checked> Invite me to the free live build session in December, where Victor builds a tool from scratch.</label>
         <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn-gold" type="submit" id="send">Request my place <span class="ar">→</span></button>
+        <button class="btn btn-gold" type="submit" id="send"><span id="sendT">Request my place</span> <span class="ar">→</span></button>
         <p class="err" id="err" role="alert"></p>
         <p class="priv">Used only to reply to you about this course. No newsletter, no sharing.</p>
       </div>
       <div class="done" id="done" tabindex="-1">
         <div class="plank" aria-hidden="true"></div>
         <h3 id="doneT">Your place is <em>requested</em>.</h3>
-        <p id="doneP">Victor will reply personally with the dates and your seat link. While you wait, start Level 1: it's free and you need it by 24 January.</p>
+        <p id="doneP">Victor will reply personally with the dates and your link. While you wait, start Level 1: it's free and you need it by 24 January.</p>
         <p style="margin-top:18px"><a class="btn btn-ghost" href="../" id="doneL1">Start Level 1, free <span class="ar">→</span></a></p>
-        <div id="payNow" style="display:none;margin-top:12px"><button class="btn btn-gold" type="button" id="payBtn">Pay now and lock your fare <span class="ar">→</span></button></div>
+        <div id="payNow" style="display:none;margin-top:12px"><button class="btn btn-gold" type="button" id="payBtn">Pay now and lock your price <span class="ar">→</span></button></div>
         <div class="copybox" id="boss" style="display:none">
-          <p><b>Your employer paying?</b> Here's a note you can send your manager. Edit it as you like.</p>
+          <p><b>Someone else paying?</b> Here's a note you can send them. Edit it as you like.</p>
           <button class="btn btn-ghost btn-sm" type="button" id="copyBoss">Copy the note</button>
         </div>
       </div>
@@ -673,9 +772,9 @@ footer a{color:var(--ink2)}
   <img src="../build/art/dawn-1600.webp" alt="" loading="lazy" width="1600" height="900">
   <div class="wrap">
     <span class="kick rv">January 2027</span>
-    <h2 class="rv">Be the one who <em>built the bridge</em>.</h2>
-    <p class="lead rv" style="margin-bottom:30px">The person your team asks first, with the tool to show for it.</p>
-    <a class="btn btn-gold rv" href="#seat">Request a place <span class="ar">→</span></a>
+    <h2 class="rv">Your first step is <em>free</em>.</h2>
+    <p class="lead rv" style="margin-bottom:30px">Come to the live session in December. Decide after.</p>
+    <a class="btn btn-gold rv" href="#seat" data-intent="session">Save me a free seat <span class="ar">→</span></a>
   </div>
 </section>
 
@@ -684,12 +783,14 @@ footer a{color:var(--ink2)}
     <div class="rv"><span class="kick">Questions</span><h2>Before you <em>ask</em>.</h2><p class="lead">Anything else: <a href="mailto:victor@fiveinnolabs.com">victor@fiveinnolabs.com</a></p></div>
     <div class="rv d1">
       <details><summary>Do I need to know how to code?</summary><p>No. You type instructions in plain English and the agent writes the code. You learn to describe what you want, to check what it built, and to fix it when it's wrong. That's the skill.</p></details>
-      <details><summary>What's "the terminal" and is it scary?</summary><p>It's a text window on your computer where the AI agent works. Week 1 is about getting comfortable with it, with Victor on screen. Most people stop noticing it by week 2.</p></details>
-      <details><summary>Which AI do we use?</summary><p>Anthropic's Claude, the models Victor builds with every day. If a newer one ships before the course starts, you use that one.</p></details>
-      <details><summary>When exactly are the sessions?</summary><p>One evening a week, 18:30 to 20:30 Dublin time, for eight weeks, starting the week of 25 January 2027. The weekday and all eight dates are confirmed in Victor's reply, before you pay anything.</p></details>
-      <details><summary>What if I miss a session?</summary><p>Every session is recorded, and there's a weekly catch-up path so you can rejoin the next week on track. If you'll miss several, the Flex fare lets you move to the next cohort for free.</p></details>
-      <details><summary>Can my employer pay?</summary><p>Yes. Choose "My employer" in the request and you'll get a note to send your manager. An invoice made out to your company is available on request.</p></details>
-      <details><summary>Why do I need Level 1 first?</summary><p>Level 1 covers the basics of working with AI, so the live sessions can go straight to building. It's free and self-paced. You can request and pay for your place first, as long as Level 1 is done by Sunday 24 January.</p></details>
+      <details><summary>Is the setup hard? I've given up on tools before.</summary><p>Week 1 is the setup, done together and live, with Victor on screen. The agent runs in a text window on your computer called the terminal. Most people stop noticing it by week 2. The free December session can get it running even before the course starts.</p></details>
+      <details><summary>What happens to my data?</summary><p>You build with made-up or public data first. Nothing from a client or employer goes in unless you're allowed to share it, and your week 4 rule sheet says what never will. If your employer only allows Copilot or similar, use a personal laptop and personal data for the course.</p></details>
+      <details><summary>When exactly are the sessions?</summary><p>One evening a week, 18:30 to 20:30 Dublin time, for eight weeks, from the week of 25 January 2027. Tuesday, Wednesday or Thursday: requests vote, and all eight dates are confirmed to you before you pay anything.</p></details>
+      <details><summary>What if I miss sessions or work shifts?</summary><p>Every session is recorded, with a weekly catch-up path so you can rejoin on track. If you'll miss several, the Flex price lets you move to the next cohort free.</p></details>
+      <details><summary>Can my company, club or school pay?</summary><p>Yes. Choose "Seats for a team" or "Club or org" in the request. You get one invoice, and requests made by 3 January keep the €295 price.</p></details>
+      <details><summary>I'm between jobs. Is this for me?</summary><p>Yes. You leave with a live tool and a verifiable certificate you can show. Say so in your request, and tick "pay in two halves" if that helps.</p></details>
+      <details><summary>Why do I need Level 1 first?</summary><p>Level 1 covers the basics of working with AI, so the live sessions can go straight to building. It's free and self-paced. You can book first, as long as it's done by 24 January.</p></details>
+      <details><summary>Which AI do we use?</summary><p>Anthropic's Claude. You need a paid Claude plan during the course (Pro is about €20 a month at the time of writing).</p></details>
       <details id="terms"><summary>Refunds and terms</summary><ul>
         <li>Full refund for any reason until the day after session 2.</li>
         <li>The course runs with at least eight ready learners, decided on 22 January. If it doesn't run, you get a full refund or a free move to the next cohort, your choice.</li>
@@ -780,22 +881,6 @@ footer a{color:var(--ink2)}
   bio.observe(bridge);
   let rz; addEventListener("resize", () => { if (!bridge.classList.contains("built")) return; clearTimeout(rz); rz = setTimeout(() => { chars.forEach(c => { c.style.transition = "none"; c.style.transform = ""; }); requestAnimationFrame(() => { buildArc(); requestAnimationFrame(() => chars.forEach(c => c.style.transition = "")); }); }, 150); });
 
-  /* the team chat: messages arrive one by one, with typing dots between */
-  const msgs = $$(".msg"), typing = $("#typing");
-  typing.style.visibility = "hidden";
-  const cio = new IntersectionObserver(es => {
-    if (!es[0].isIntersecting) return; cio.disconnect();
-    if (RM) { msgs.forEach(m => m.classList.add("on")); return; }
-    let i = 0;
-    const next = () => {
-      if (i >= msgs.length) { typing.style.visibility = "hidden"; return; }
-      typing.style.visibility = "visible";
-      setTimeout(() => { typing.style.visibility = "hidden"; msgs[i++].classList.add("on"); setTimeout(next, 380); }, i ? 900 : 500);
-    };
-    next();
-  }, { threshold: .45 });
-  cio.observe($("#chat"));
-
   /* the demo tool */
   const D = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
   const today = D(2027, 1, 18);
@@ -840,7 +925,9 @@ footer a{color:var(--ink2)}
       c.classList.toggle("past", f === "standard" && k === "early");
     });
     const cents = f ? info.fares[f].cents : info.fares.standard.cents;
-    $$("[data-fare-now]").forEach(e => e.textContent = "From " + eur(cents));
+    $$("[data-fare-now]").forEach(e => e.textContent = eur(cents));
+    $$("[data-fare-now2]").forEach(e => e.textContent = "From " + eur(cents));
+    $$("[data-fare-until]").forEach(e => e.textContent = f === "early" ? "until 3 January" : f ? "until 22 January" : "doors closed");
     $$("[data-fare-label]").forEach(e => e.textContent = (f === "early" ? "Early, " : "Standard, ") + eur(cents));
     const end = Date.parse(f === "early" ? info.earlyEnds : info.doorsClose);
     const clock = $("#clock");
@@ -849,7 +936,7 @@ footer a{color:var(--ink2)}
       if (!f || ms <= 0) { clock.innerHTML = `<span>Doors are closed for January. Request a place and you'll hear first about the next cohort.</span>`; return; }
       const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
       const what = f === "early" ? `The ${eur(info.fares.early.cents)} fare ends in` : "Doors close in";
-      const seats = info.seatsLeft <= 8 ? ` · <b>${info.seatsLeft} of ${info.seats} seats left</b>` : ` · ${info.seats} seats; a further 13 open only if those fill`;
+      const seats = info.seatsLeft <= 8 ? ` · <b>${info.seatsLeft} of ${info.seats} seats left</b>` : ` · ${info.seats} seats in the first group`;
       clock.innerHTML = `<span>${what} <b>${d} days ${h} h ${m} min</b>${seats}</span>`;
     };
     tick(); clearInterval(applyInfo.t); applyInfo.t = setInterval(tick, 30000);
@@ -866,19 +953,31 @@ footer a{color:var(--ink2)}
   } catch (e) {}
   const kept = k => { try { const o = JSON.parse(localStorage.getItem(k)); return o && Date.now() - o.t < 60 * 864e5 ? o.v : ""; } catch (e) { return ""; } };
 
-  /* request form */
-  const form = $("#form"), err = $("#err"), send = $("#send");
+  /* request form: one form, three intents (course, free session, team) */
+  const form = $("#form"), err = $("#err"), send = $("#send"), sendT = $("#sendT");
+  const SEND = { course: "Request my place", session: "Save my free seat", team: "Request team seats" };
+  function setIntent(v) {
+    form.dataset.intent = v;
+    const r = form.querySelector(`input[name=intent][value=${v}]`); if (r) r.checked = true;
+    sendT.textContent = SEND[v];
+    if (v === "team") { const o = $("#pb"); if ($("#pa").checked) o.checked = true; }
+  }
+  setIntent("course");
+  $$("input[name=intent]").forEach(r => r.addEventListener("change", () => setIntent(r.value)));
+  $$("[data-intent]").forEach(a => a.addEventListener("click", () => setIntent(a.dataset.intent)));
   let lastReq = null;
   form.addEventListener("submit", async e => {
     e.preventDefault(); err.textContent = "";
     const fd = new FormData(form);
     const body = Object.fromEntries(fd.entries());
-    body.liveSession = fd.get("liveSession") === "on";
+    body.liveSession = body.intent === "session" || fd.get("liveSession") === "on";
+    body.split = fd.get("split") === "on";
+    if (body.intent !== "team") body.seats = 1;
     body.fare = body.fare === "flex" ? "flex" : info.fare;
     body.ref = kept("build_ref"); body.source = kept("build_src") || document.referrer.replace(/^https?:\/\//, "").split("/")[0];
     if (!body.name.trim()) { err.textContent = "Please add your name."; $("#fn").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) { err.textContent = "Please check your email address."; $("#fe").focus(); return; }
-    send.disabled = true; send.firstChild.textContent = "Sending ";
+    send.disabled = true; sendT.textContent = "Sending";
     try {
       const r = await fetch(API + "/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
@@ -886,7 +985,7 @@ footer a{color:var(--ink2)}
       lastReq = body; success(j, body);
     } catch (x) {
       err.textContent = x.message === "Failed to fetch" ? "No connection. Check your internet and try again." : x.message;
-      send.disabled = false; send.firstChild.textContent = "Request my place ";
+      send.disabled = false; sendT.textContent = SEND[form.dataset.intent];
     }
   });
   function success(j, body) {
@@ -898,9 +997,11 @@ footer a{color:var(--ink2)}
       $("#doneP").textContent = "This first group is for people outside current NCI programmes. We've noted your interest.";
       $("#doneL1").style.display = "none";
     } else {
-      $("#doneT").innerHTML = `${first}, your place is <em>requested</em>.`;
+      $("#doneT").innerHTML = body.intent === "session" ? `${first}, your free seat is <em>saved</em>.` : body.intent === "team" ? `${first}, your team seats are <em>requested</em>.` : `${first}, your place is <em>requested</em>.`;
+      if (body.intent === "session") $("#doneP").textContent = "The date and joining link come to your inbox. Bring your laptop if you'd like the agent running on it by the end of the evening.";
+      if (body.intent === "team") $("#doneP").textContent = "Victor will reply personally with the dates, a quote and the invoice details. Requests made by 3 January keep the €295 price.";
       if (body.l1 === "have") { $("#doneP").textContent = "Victor will reply personally with the dates and your seat link. You already have Level 1, so you're ready."; $("#doneL1").style.display = "none"; }
-      if (info.checkoutOpen) $("#payNow").style.display = "block";
+      if (info.checkoutOpen && body.intent === "course") $("#payNow").style.display = "block";
       if (body.payer !== "me") $("#boss").style.display = "block";
     }
     form.classList.add("ok"); $("#done").focus({ preventScroll: true });
@@ -915,13 +1016,15 @@ footer a{color:var(--ink2)}
       throw new Error(j.closed ? "Payments open in Victor's reply." : (j.error || "Checkout could not start."));
     } catch (x) { b.firstChild.textContent = x.message + " "; }
   });
-  $("#copyBoss").addEventListener("click", async () => {
+  const copyNote = async (btn) => {
     const f = info.fare, std = eur(info.fares.standard.cents), now = eur(f ? info.fares[f].cents : info.fares.standard.cents);
     const task = (lastReq && lastReq.task.trim()) ? ` I'd bring this task from our work: ${lastReq.task.trim()}` : "";
-    const txt = `Hi,\n\nI'd like to join "In 2027, be the AI person", a live online course from AI Badge: eight weekly evening sessions starting late January 2027, where people who aren't developers build one working tool for their own job with an AI agent and put it on a live link.${task}\n\nThe fee is ${now}${f === "early" ? ` (the early fare, until 3 January; ${std} after)` : ""}, with a full refund until the day after the second session, and an invoice can be made out to the company. Would our training budget cover it?\n\nDetails: https://aibadge.fiveinnolabs.com/be-the-AI-person/\n\nThanks`;
-    try { await navigator.clipboard.writeText(txt); $("#copyBoss").textContent = "Copied. Paste it into an email"; }
+    const txt = `Hi,\n\nI'd like to join "In 2027, be the AI person", a live online course from AI Badge: eight weekly evening sessions starting late January 2027, where people who aren't developers build one working tool for their own work with an AI agent and put it on a live link.${task}\n\nThe fee is ${now}${f === "early" ? ` (the early fare, until 3 January; ${std} after)` : ""}, with a full refund until the day after the second session, and one invoice can cover several people; requests made by 3 January keep the €295 price. Would our training budget cover it?\n\nDetails: https://aibadge.fiveinnolabs.com/be-the-AI-person/\n\nThanks`;
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied. Paste it into an email"; }
     catch (e) { prompt("Copy this note:", txt); }
-  });
+  };
+  $("#copyBoss").addEventListener("click", e => copyNote(e.currentTarget));
+  $("#copyBoss2").addEventListener("click", e => copyNote(e.currentTarget));
 
   /* back from Stripe */
   const banner = $("#banner");
