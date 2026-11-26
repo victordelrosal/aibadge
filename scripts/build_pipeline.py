@@ -7,7 +7,7 @@ reports/build-pipeline.html (gitignored: learner names never reach the public re
 
 Needs wrangler OAuth (~/.wrangler) and node 22 via nvm, as for worker deploys.
 """
-import html, json, os, subprocess, sys
+import html, json, os, shlex, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,7 +19,8 @@ OUT = ROOT / "reports" / "build-pipeline.html"
 def wr(*args):
     env = dict(os.environ)
     env.pop("CLOUDFLARE_API_TOKEN", None)
-    cmd = "source ~/.nvm/nvm.sh >/dev/null && nvm use 22 >/dev/null && npx wrangler " + " ".join(args)
+    # every argument is quoted: KV keys carry emails typed by strangers on the public form
+    cmd = "source ~/.nvm/nvm.sh >/dev/null && nvm use 22 >/dev/null && npx wrangler " + " ".join(shlex.quote(a) for a in args)
     r = subprocess.run(["bash", "-lc", cmd], cwd=WORKER, env=env, capture_output=True, text=True)
     if r.returncode:
         sys.exit(r.stderr[-800:])
@@ -27,17 +28,17 @@ def wr(*args):
 
 
 def kv_list(prefix):
-    out = wr("kv key list --binding SLOTS --remote", f"--prefix {prefix}")
+    out = wr("kv", "key", "list", "--binding", "SLOTS", "--remote", "--prefix", prefix)
     return [k["name"] for k in json.loads(out[out.index("["):])]
 
 
 def kv_get(key):
-    return json.loads(wr("kv key get --binding SLOTS --remote", f"'{key}'"))
+    return json.loads(wr("kv", "key", "get", "--binding", "SLOTS", "--remote", key))
 
 
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--checkout" and sys.argv[2] in ("on", "off"):
-        wr("kv key put --binding SLOTS --remote config:buildcheckout", sys.argv[2])
+        wr("kv", "key", "put", "--binding", "SLOTS", "--remote", "config:buildcheckout", sys.argv[2])
         print(f"checkout {sys.argv[2]} (reaches the edge within about a minute)")
         return
     reqs = [kv_get(k) for k in kv_list("buildreq:")]
