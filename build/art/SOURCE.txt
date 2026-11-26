@@ -1,0 +1,20 @@
+Commissioned art for the landing page. All images: Gemini web (gemini.google.com, Victor's Pro account), 2026-11-26. Full-size downloads, 2730x1536 PNG, unedited.
+
+PROMPT A (exact text sent, chat 1 and chat 2):
+Generate an image in wide 16:9 landscape aspect ratio. Wide 16:9 cinematic oil painting with visible impasto brushwork and canvas texture. Dusk over a deep misty chasm between dark cliffs. In the right third of the frame, a lone person stands at a cliff edge holding an open notebook. From its pages a stream of small glowing gold letter-shapes lifts into the air and assembles, plank by plank, into a slender luminous bridge that recedes into the distance toward a warm, softly lit far shore near the horizon. The left two thirds are calm, empty negative space: deep navy sky fading to midnight indigo, a few faint stars, soft mist far below. Palette: deep navy #0B1B3A, midnight indigo, champagne gold #E3C878, warm ivory highlights. The gold letters and bridge are the only light source, casting a warm rim light on the figure. No readable text, no words, no logos, no UI, no watermark.
+
+PROMPT A3 follow-up (sent in chat 2, after hero-a2):
+Another version of the same painting, same 16:9 landscape format. Keep the figure and the whole bridge inside the right third of the frame, with the bridge receding toward the horizon on the right; leave the left two thirds as calm, empty navy sky and soft mist with only a few faint stars. No readable text, no logos, no watermark.
+
+PROMPT B (exact text sent):
+Generate an image in wide 16:9 landscape aspect ratio. Wide 16:9 cinematic oil painting with visible impasto brushwork, same world as before: the luminous gold bridge of letter-shapes now complete across a misty chasm at first light of dawn, a handful of small figures crossing it together toward a warm lit shore. Calm empty sky across the left half for text. Palette: deep navy, dawn indigo turning to pale gold at the horizon, champagne gold #E3C878, ivory. Painterly, quiet, hopeful. No readable text, no logos, no UI, no watermark.
+
+PROMPT B2 follow-up (same chat, after dawn-b1):
+Another version of the same dawn painting, same 16:9 landscape format, keeping the left half as calm empty sky. No readable text, no logos, no watermark.
+
+FILES
+raw/hero-a1.png  Gemini web, 2026-11-26, prompt A (new chat)
+raw/hero-a2.png  Gemini web, 2026-11-26, prompt A (second new chat)
+raw/hero-a3.png  Gemini web, 2026-11-26, prompt A + A3 follow-up (same chat as a2)
+raw/dawn-b1.png  Gemini web, 2026-11-26, prompt B (new chat)
+raw/dawn-b2.png  Gemini web, 2026-11-26, prompt B + B2 follow-up (same chat)
