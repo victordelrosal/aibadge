@@ -2,1104 +2,937 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In 2027, be the AI person · AI Badge</title>
-<meta name="description" content="Finish AI Badge Level 1, which is free, then apply for a seat in a small group Victor del Rosal guides personally for eight weeks, starting with a kick-off in person in Dublin or London in 2027.">
-<!-- DRAFT 16 Nov 2026: noindex stays until Victor sets the date, seats and price. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>In 2027, be the AI person · AI Badge live course · January 2027</title>
+<meta name="description" content="An eight-week live online course with Victor del Rosal. You type plain English, an AI agent writes the code, and you ship one working tool for your own job. Starts late January 2027. 20 seats.">
+<!-- 26 Nov 2026: noindex stays until Victor says the page goes public; the link works for personal invitations. -->
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060a24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="In 2027, be the AI person">
-<meta property="og:description" content="Level 1 is free. Then eight weeks in a small group, guided personally by Victor del Rosal, with an in-person kick-off in Dublin or London.">
+<meta property="og:description" content="Eight live evenings from late January 2027. You ship one working tool for your own job, and your team starts asking you first.">
 <meta property="og:url" content="https://aibadge.fiveinnolabs.com/be-the-AI-person/">
-<meta property="og:image" content="https://aibadge.fiveinnolabs.com/assets/img/og-aibadge.jpg">
+<meta property="og:image" content="https://aibadge.fiveinnolabs.com/build/art/og-batp.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aibadge.fiveinnolabs.com/assets/img/og-aibadge.jpg">
+<meta name="twitter:title" content="In 2027, be the AI person">
+<meta name="twitter:image" content="https://aibadge.fiveinnolabs.com/build/art/og-batp.jpg">
 <link rel="icon" href="../assets/img/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="../build/art/hero-1600.webp" imagesrcset="../build/art/hero-1600.webp 1600w, ../build/art/hero-2400.webp 2400w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#03041a;--bg2:#070a2c;--navy:#000036;
-  --ink:#f2efe8;--ink2:#bdb9b0;--ink3:#8a8a9c;
-  --gold:#e3c878;--b:47,120,255;--g:46,200,110;
-  --disp:"Jost",Futura,"Century Gothic",sans-serif;
+  --bg:#050822;--bg2:#08102e;
+  --paper:#f5f0e6;--paper2:#ece5d6;--navy:#0b1236;
+  --ink:#f3efe6;--ink2:#c3bfb6;--ink3:#8d8fa3;
+  --gold:#e3c878;--gold2:#f4e2a6;--goldd:#a9761f;
+  --acc:var(--gold);
   --serif:"Fraunces","Iowan Old Style",Georgia,serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --disp:"Jost",Futura,"Century Gothic",sans-serif;
   --body:"IBM Plex Sans",-apple-system,system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --line:rgba(255,255,255,.09);--glass:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05)),rgba(4,6,30,.72);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --line:rgba(255,255,255,.09);
+  --glass:linear-gradient(rgba(255,255,255,.045),rgba(255,255,255,.02)),rgba(8,12,40,.72);
+  --card-b:rgba(255,255,255,.1);
 }
+/* light sections: warm paper from the painting's highlights, navy ink, deep gold */
+.light{--ink:#0b1236;--ink2:#3c4363;--ink3:#6c7190;--line:rgba(11,18,54,.11);--acc:var(--goldd);
+  --glass:linear-gradient(180deg,#fffdf8,#fbf7ee);--card-b:rgba(11,18,54,.09);background:var(--paper);color:var(--ink)}
 *{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
-:focus-visible{outline:2px solid rgb(var(--b));outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.kick{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em}
-h1,h2{font-family:var(--serif);font-optical-sizing:auto}
-h2{font-size:clamp(34px,5vw,60px);line-height:1.03;font-weight:500;letter-spacing:-.025em;margin:16px 0 20px}
-h2 em,h1 em{font-style:italic;font-weight:400;color:var(--gold)}
-p.lead{color:var(--ink2);max-width:640px;margin:0}
-section{padding:104px 0;position:relative}
-section + section{border-top:1px solid var(--line)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.kick{font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{margin:0;font-weight:500}
+h1,h2{font-family:var(--serif);font-optical-sizing:auto;letter-spacing:-.025em}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:18px 0 20px}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--gold);text-shadow:0 0 28px rgba(227,200,120,.38)}
+.light h2 em{color:var(--goldd);text-shadow:none}
+h3{font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:.005em}
+.lead{color:var(--ink2);max-width:620px;margin:0;font-size:18px}
+section{position:relative;padding:128px 0}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+#grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  font:600 15.5px/1 var(--disp);letter-spacing:.015em;transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.btn .ar{transition:transform .2s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(180deg,#f0dc9a,#e3c878 55%,#d6b660);color:#16112a;box-shadow:0 12px 32px -14px rgba(227,200,120,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.36)}
+.light .btn-ghost{background:transparent;border-color:rgba(11,18,54,.22)}
+.light .btn-ghost:hover{background:rgba(11,18,54,.05)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:14px}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,box-shadow .4s}
-nav.solid{background:rgba(3,4,26,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.nav-in{display:flex;align-items:center;gap:20px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--disp)}
-.logo img{width:30px;height:auto;filter:drop-shadow(0 0 10px rgba(var(--b),.5))}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s,box-shadow .35s;padding-top:env(safe-area-inset-top)}
+nav.solid{background:rgba(5,8,34,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.nav-in{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px/1 var(--disp);letter-spacing:.01em}
+.logo img{width:30px;height:auto;filter:drop-shadow(0 0 10px rgba(227,200,120,.35))}
 .nav-sp{flex:1}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;text-decoration:none;font:600 15px/1 var(--disp);letter-spacing:.01em;transition:transform .25s var(--ease),box-shadow .25s,background .25s;border:1px solid transparent;cursor:pointer}
-.btn-gold{background:var(--gold);color:#12102a;box-shadow:0 10px 34px -12px rgba(227,200,120,.7)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(227,200,120,.85)}
-.btn-ghost{border-color:rgba(255,255,255,.2);color:var(--ink)}
-.btn-ghost:hover{background:rgba(255,255,255,.07)}
-.btn-sm{padding:10px 18px;font-size:14px}
+.nl{font:500 14px/1 var(--disp);color:var(--ink2);text-decoration:none;letter-spacing:.02em;transition:color .2s}
+.nl:hover{color:var(--ink)}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:flex-end;padding:132px 0 44px;border-top:0}
-.hero .wrap{width:100%;position:relative}
-h1{margin:20px 0 0;font-weight:500;letter-spacing:-.035em}
-.line{display:block;overflow:hidden}
-.line>span{display:block;transform:translateY(108%)}
-body.ready .line>span{transform:none;transition:transform 1.4s cubic-bezier(.16,1,.3,1) var(--d,0s)}
-.h1a{font-size:clamp(30px,5.2vw,74px);line-height:1.04;font-weight:400;letter-spacing:-.02em}
-.h1b{font-size:clamp(66px,16.4vw,228px);line-height:.9;font-style:italic;padding:.02em .08em .17em 0;margin:0 0 -.1em -.04em;font-variation-settings:"wght" var(--wg,300);transition:font-variation-settings 1.6s cubic-bezier(.16,1,.3,1)}
-.h1b .dot{font-style:italic;color:var(--ink)}
-.gilt{font-style:italic;background:linear-gradient(100deg,#b38b3a 0%,#f3dfa2 20%,#e3c878 38%,#fff8de 50%,#e3c878 62%,#c0974a 82%,#f1dc9d 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;animation:sheen 8s ease-in-out infinite}
-@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-.ld{opacity:0;transform:translateY(26px);filter:blur(8px)}
-body.ready .ld{opacity:1;transform:none;filter:none;transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s),filter 1.1s var(--d,0s)}
-.hero-low{display:grid;grid-template-columns:minmax(0,600px) auto;gap:40px;align-items:end;justify-content:space-between;margin-top:26px}
-.hero p.lead{font-size:19px;max-width:none}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.hero .cta{margin-top:0;justify-content:flex-end}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.facts b{color:var(--ink);font-weight:500}
-.cue{margin-left:auto;display:inline-flex;align-items:center;gap:10px;color:var(--gold);text-decoration:none}
-.cue::after{content:"";width:1px;height:26px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s var(--ease) infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hero{position:relative;min-height:max(680px,92svh);display:flex;align-items:flex-end;padding:0 0 70px;overflow:hidden;isolation:isolate;background:#060a24}
+.hero-art{position:absolute;inset:-3%;z-index:-3;will-change:transform}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:drift 22s var(--ease) both alternate infinite}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(90deg,rgba(4,6,26,.86) 0%,rgba(4,6,26,.6) 34%,rgba(4,6,26,.12) 62%,rgba(4,6,26,0) 80%),linear-gradient(0deg,rgba(5,8,34,.9) 0%,rgba(5,8,34,0) 22%)}
+.hero-c{position:relative;max-width:660px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid rgba(227,200,120,.38);background:rgba(10,12,40,.5);
+  font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;margin:24px 0 22px;font-weight:450}
+.hero h1 em{text-shadow:none}
+.line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.line>span{display:block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+.line:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero .sub{font-size:clamp(17px,1.5vw,19px);color:#ddd8cd;max-width:560px;margin:0 0 32px;opacity:0;animation:fade .8s .35s var(--ease) forwards}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .8s .47s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* the field: a storm of digital minds that falls into orbit around one gold point */
-#field{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:0;display:block;pointer-events:none}
-main,footer{position:relative;z-index:1}
-#sun{position:fixed;left:0;top:0;width:0;height:0;z-index:0;pointer-events:none;opacity:0;will-change:transform,opacity;mix-blend-mode:screen}
-#sun::before{content:"";position:absolute;left:0;top:0;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.42) 0,rgba(227,200,120,.16) 16%,rgba(47,120,255,.07) 42%,transparent 66%)}
-#sun::after{content:"";position:absolute;left:0;top:0;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:#fff6dc;box-shadow:0 0 22px 7px rgba(255,220,140,.9),0 0 90px 28px rgba(227,200,120,.4)}
-#sun span{position:absolute;left:18px;top:14px;font:600 12px/1 var(--mono);letter-spacing:.06em;color:#12102a;background:var(--gold);border-radius:6px;padding:4px 7px;opacity:var(--tag,0);transition:opacity .6s}
-#grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#lamp{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(circle,rgba(227,200,120,.10),transparent 62%);mix-blend-mode:screen;opacity:0;transition:opacity .8s;will-change:transform}
-#prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),#fff3cf);z-index:50;pointer-events:none}
+/* course facts bar (light) */
+.facts{padding:0;position:relative;z-index:2}
+.facts-in{display:grid;grid-template-columns:repeat(6,1fr);background:var(--paper);color:var(--navy);border-radius:22px;margin-top:-52px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);overflow:hidden}
+.facts-in div{padding:24px 22px;border-left:1px solid rgba(11,18,54,.09)}
+.facts-in div:first-child{border-left:0}
+.facts-in span{display:block;font:500 10.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6c7190;margin-bottom:8px}
+.facts-in b{font:500 21px/1.15 var(--serif);letter-spacing:-.01em}
+.facts-in b.g{color:var(--goldd)}
+.facts-wrap{background:linear-gradient(180deg,var(--bg) 0 52px,var(--paper) 52px);padding-bottom:110px}
+.facts-intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:96px;align-items:start}
+.facts-intro p{margin:0 0 16px;color:var(--ink2);font-size:18px}
 
-/* marquee: the promise, in motion */
-.marq{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);padding:20px 0 24px;background:rgba(3,4,26,.5)}
-.marq-in{display:flex;align-items:center;gap:44px;width:max-content;will-change:transform;font:italic 400 clamp(34px,5.6vw,80px)/1.1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
-.marq-in span{color:transparent;-webkit-text-stroke:1px rgba(242,239,232,.5)}
-.marq-in span.f{color:var(--gold);-webkit-text-stroke:0}
-.marq-in i{font:400 18px/1 var(--mono);color:var(--gold);font-style:normal}
+/* reveal once */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
 
-/* the claim: pinned, driven by scroll */
-.claim{height:320vh;padding:0;border-top:0 !important}
-.claim-pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:clip}
-.claim p{margin:0;grid-area:1/1;text-align:center;font-family:var(--serif);will-change:transform,opacity,filter;text-shadow:0 0 60px rgba(3,4,26,.95),0 0 18px rgba(3,4,26,.8)}
-.claim-b .gilt{text-shadow:none}
-.claim-a{font-size:clamp(44px,9.6vw,152px);line-height:.92;font-weight:500;letter-spacing:-.035em}
-.claim-a span{display:block;will-change:transform}
-.claim-b{font-size:clamp(64px,14.5vw,236px);line-height:.92;letter-spacing:-.04em;opacity:0}
-.claim-b em{display:block;padding:0 .08em .12em}
-.claim-b span{display:block;font-size:.4em;font-weight:400;font-style:normal;color:var(--ink);letter-spacing:-.02em;margin-top:-.05em}
-.hud{position:absolute;font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
-.hud.tl{top:96px;left:24px;color:var(--gold)}
-.hud.br{bottom:26px;right:24px;text-align:right}
-.hud.bl{bottom:26px;left:24px}
-.hud b{color:var(--ink);font-weight:500}
+/* glass card base */
+.glass{position:relative;border-radius:22px;background:var(--glass);border:1px solid var(--card-b);box-shadow:0 30px 80px -44px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);isolation:isolate;overflow:hidden}
+.light .glass{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 50px -30px rgba(11,18,54,.28)}
+.glass::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--c,227,200,120),.9),transparent);opacity:.85}
+.glass .glow{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s .05s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(var(--c,227,200,120),.12),transparent 60%)}
+.glass:hover .glow{opacity:1}
 
-/* spotlight on every glass surface */
-.card,.step,.keep,.tile,.city-card{position:relative}
-.card::after,.step::after,.keep::after,.tile::after,.city-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(227,200,120,.16),transparent 62%)}
-.card:hover::after,.step:hover::after,.keep:hover::after,.tile:hover::after,.city-card:hover::after{opacity:1}
+/* partner instead + five keeps (dark) */
+.partner .top{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:end;margin-bottom:56px}
+.partner h2{font-size:clamp(40px,5.4vw,68px)}
+.partner h2 .strike{color:var(--ink3)}
+.keeps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.keep{padding:24px 20px 26px;min-height:270px;transition:transform .4s var(--ease),border-color .3s;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(var(--c),.16),transparent 55%),var(--glass)}
+.keep:hover{transform:translateY(-6px) rotate(-.4deg);border-color:rgba(var(--c),.45)}
+.keep .k{display:inline-block;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgb(var(--c));padding:6px 9px;border-radius:999px;border:1px solid rgba(var(--c),.4)}
+.keep h3{margin:18px 0 10px;font-size:22px}
+.keep p{margin:0;color:var(--ink2);font-size:15px;line-height:1.55;position:relative}
+.keep q{display:block;margin-top:12px;font:italic 400 14px/1.45 var(--serif);color:var(--ink3);quotes:none}
+.keep .n{position:absolute;right:-4px;bottom:-30px;font:500 120px/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(var(--c),.28);pointer-events:none}
 
-/* hero stage: visual prism + #team thread toggle */
-.hero-stage{background:radial-gradient(85% 75% at 52% 42%,rgba(var(--b),.22),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:26px;padding:20px 22px 22px;backdrop-filter:blur(12px);box-shadow:0 40px 90px -40px rgba(0,0,0,.85);position:relative;overflow:hidden}
-.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
-.stage-k{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
-.stage-k i{width:8px;height:8px;border-radius:50%;background:rgb(var(--g));box-shadow:0 0 10px rgb(var(--g))}
-.stage-tabs{display:inline-flex;background:rgba(3,4,26,.65);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.stage-tab{border:0;background:transparent;color:var(--ink3);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
-.stage-tab[aria-selected="true"]{background:var(--gold);color:#12102a;font-weight:600}
-.prism-fig{margin:0;position:relative}
-.prism-svg{width:100%;height:auto;display:block;border-radius:18px;background:radial-gradient(65% 55% at 52% 48%,rgba(227,200,120,.14),rgba(3,4,26,.92) 72%);border:1px solid rgba(255,255,255,.07)}
-.prism-flow{stroke-dasharray:6 6;animation:prismDash 16s linear infinite}
-.prism-beam{stroke-dasharray:10 5;animation:prismDash 10s linear infinite}
-.prism-ring{transform-origin:260px 185px;animation:prismSpin 28s linear infinite}
-@keyframes prismDash{to{stroke-dashoffset:-120}}
-@keyframes prismSpin{to{transform:rotate(360deg)}}
-.prism-badge-wrap{position:absolute;left:50%;top:46.5%;transform:translate(-50%,-50%);width:86px;height:86px;pointer-events:none;display:grid;place-items:center}
-.prism-badge-wrap img{width:78px;height:auto;filter:drop-shadow(0 0 22px rgba(227,200,120,.55)) drop-shadow(0 0 36px rgba(47,120,255,.45))}
-.prism-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.prism-pill{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:9px 11px;text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
-.prism-pill:hover,.prism-pill.active{border-color:rgba(227,200,120,.65);background:rgba(227,200,120,.09);transform:translateY(-1px)}
-.prism-pill b{display:block;font:500 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-.prism-pill span{display:block;font:600 13px/1.25 var(--disp);color:var(--ink)}
-.prism-caption{margin-top:10px;padding:10px 13px;border-radius:12px;background:rgba(3,4,26,.6);border:1px solid rgba(255,255,255,.06);font:400 13px/1.45 var(--body);color:var(--ink2);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.prism-caption code{font:500 11px/1 var(--mono);color:var(--gold);white-space:nowrap}
-.thread-pane[hidden],.prism-pane[hidden]{display:none}
-.msg{display:flex;gap:12px;margin:0 0 16px;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.msg.in{opacity:1;transform:none}
-.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--disp);background:rgba(255,255,255,.1);color:var(--ink2)}
-.msg .who{font:600 14px/1.2 var(--disp);margin-bottom:3px}
-.msg .who span{font:400 11px/1 var(--mono);color:var(--ink3);margin-left:8px}
-.msg .txt{color:var(--ink2);font-size:15.5px;line-height:1.5}
-.tag{color:#12102a;background:var(--gold);border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap}
-.msg.you .av{background:var(--gold);color:#12102a;box-shadow:0 0 0 4px rgba(227,200,120,.18)}
-.thread-note{font:400 11px/1.4 var(--mono);color:var(--ink3);margin-top:6px}
+/* bridge + demo (light) */
+.bridge-stage{position:relative;height:250px;overflow:hidden}
+.sentence{position:absolute;left:0;right:0;top:10px;text-align:center;font:500 clamp(11px,2vw,22px)/1 var(--mono);color:var(--navy);white-space:nowrap}
+.sentence .caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.15em;background:var(--goldd);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ch{display:inline-block;transition:transform 1.4s var(--ease),color 1.2s;will-change:transform}
+.built .ch{color:var(--goldd)}
+.built .sentence .caret{opacity:0}
+.deck{position:absolute;left:50%;bottom:16px;width:min(980px,96%);height:190px;transform:translateX(-50%);pointer-events:none}
+.deck path{fill:none;stroke:rgba(169,118,31,0);stroke-width:1.2;transition:stroke 1.4s .9s}
+.built .deck path{stroke:rgba(169,118,31,.45)}
+.demo-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;margin-top:30px}
+.tool{padding:22px;background:linear-gradient(rgba(255,255,255,.04),rgba(255,255,255,.02)),#0b1236;color:#f3efe6;border:1px solid rgba(11,18,54,.2);box-shadow:0 40px 80px -36px rgba(11,18,54,.55)}
+.tool-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tool-h b{font:600 14px/1.2 var(--disp);letter-spacing:.02em}
+.tool-h span{font:500 10.5px/1 var(--mono);letter-spacing:.16em;color:#8d8fa3;text-transform:uppercase;white-space:nowrap}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:28px 1fr auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent;transition:background .2s,border-color .2s}
+.row:hover{background:rgba(255,255,255,.07)}
+.row.late{border-color:rgba(255,120,90,.3)}
+.row .t{font-size:14.5px}
+.row.done .t{color:#8d8fa3;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+.row .d{font:500 12px/1 var(--mono);color:#c3bfb6;white-space:nowrap}
+.row.late .d{color:#ff9b80}
+.ck{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.35);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s,transform .12s}
+.ck:active{transform:scale(.86)}
+.row.done .ck{background:var(--gold);border-color:var(--gold)}
+.row.done .ck::after{content:"";width:9px;height:5px;border:2px solid #16112a;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.push{font:500 11px/1 var(--mono);letter-spacing:.06em;padding:7px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:transparent;cursor:pointer;color:#c3bfb6;transition:background .15s,color .15s}
+.push:hover{background:rgba(255,255,255,.08);color:#fff}
+.draft{margin-top:16px;padding:18px 18px 16px;border-radius:14px;background:rgba(3,5,24,.7);border:1px solid rgba(255,255,255,.07);font-size:14.5px;line-height:1.6;color:#e7e2d7;min-height:208px}
+.draft .lbl{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.draft p{margin:0 0 8px;border-radius:4px}
+.draft .flash{animation:flash 1.1s var(--ease)}
+@keyframes flash{0%{background:rgba(227,200,120,.28)}100%{background:rgba(227,200,120,0)}}
+.demo-note{margin-top:14px;font-size:13.5px;color:var(--ink3)}
 
-/* the office (hero image): every chair turns to one desk */
-.office{margin:36px 0 0;position:relative;max-width:440px}
-.office svg{display:block;width:100%;height:auto;overflow:visible}
-.office .desk{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.2);stroke-width:1}
-.office .screen{stroke:rgba(255,255,255,.3);stroke-width:2;stroke-linecap:round}
-.office .sh{fill:#1a2052;stroke:rgba(255,255,255,.42);stroke-width:1.1;transition:fill 1.2s .4s,stroke 1.2s .4s}
-.office .hd{fill:#cfd3ea;transition:fill 1.2s .4s}
-.office .back{fill:none;stroke:rgba(255,255,255,.22);stroke-width:2.5;stroke-linecap:round}
-.office .ch{transition:transform 1.5s var(--ease)}
-.office .ch.turned .sh{fill:#262b5e;stroke:rgba(227,200,120,.7)}
-.office .ch.turned .hd{fill:#f4e7bd}
-.office .me .desk{fill:rgba(227,200,120,.2);stroke:var(--gold);stroke-width:1.5}
-.office .me .screen{stroke:var(--gold)}
-.office .me .sh{fill:var(--gold);stroke:#fff3cf}
-.office .me .hd{fill:#fff8e3}
-.office .me .back{stroke:rgba(227,200,120,.6)}
-.office .pool{opacity:0;transition:opacity 2.2s ease}
-.office.lit .pool{opacity:1}
-.office .ring{fill:none;stroke:var(--gold);stroke-width:1;opacity:0}
-.office.lit .ring{animation:ring 3.6s ease-out 1.2s infinite}
-@keyframes ring{0%{opacity:.55;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
-.office .youtag rect{fill:var(--gold)}
-.office .youtag text{font:600 13px var(--disp);fill:#12102a}
-.office figcaption{font:400 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink3);margin-top:10px;text-align:center}
-.thread-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+/* the question comes to you (dark) */
+.ask-g{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+.chat{padding:22px 22px 18px}
+.chat-h{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink3);margin-bottom:16px}
+.chat-h b{color:var(--ink);font-weight:500}
+.msg{display:grid;grid-template-columns:36px 1fr;gap:12px;margin-bottom:14px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.msg.on{opacity:1;transform:none}
+.av{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:600 13px/1 var(--disp);color:#0b1236;background:rgb(var(--c))}
+.msg .who{font:600 13.5px/1.2 var(--disp)}
+.msg .who span{font:500 11px/1 var(--mono);color:var(--ink3);margin-left:8px;letter-spacing:.06em}
+.msg p{margin:4px 0 0;font-size:15.5px;color:#e6e1d6}
+.msg .at{color:var(--gold);font-weight:600}
+.msg.me .av{background:var(--gold);box-shadow:0 0 18px rgba(227,200,120,.55)}
+.typing{display:flex;gap:4px;padding:8px 0 0 48px;height:22px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.proofs div{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.proofs span{display:block;font:500 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.proofs b{display:block;font:500 17px/1.25 var(--serif);margin-top:8px}
+.fine{font-size:13px;color:var(--ink3);margin-top:16px}
 
-/* benefits */
-.ben{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:24px 24px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;transition:transform .35s var(--ease),border-color .35s,background .35s}
-.card:hover{transform:translateY(-3px);border-color:rgba(227,200,120,.42);background:rgba(255,255,255,.07)}
-.card.wide{grid-column:1/-1}
-.card .n{grid-row:span 2;font:italic 400 40px/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(227,200,120,.75);min-width:44px}
-.card h3{font-size:19px;font-weight:600;line-height:1.25}
-.card p{margin:0;color:var(--ink2);font-size:15.5px}
-.grp{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);grid-column:1/-1;margin:22px 0 2px}
+/* outcomes (light) */
+.out-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out{padding:24px 22px}
+.out .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(169,118,31,.12);margin-bottom:14px}
+.out .ic::after{content:"";width:11px;height:6px;border:2px solid var(--goldd);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.out h3{font-size:18px;margin-bottom:6px}
+.out p{margin:0;color:var(--ink2);font-size:15px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.roles span{padding:9px 14px;border-radius:999px;border:1px solid var(--line);font:500 14px/1 var(--disp);color:var(--ink2);background:#fffdf8}
+.promise{margin-top:22px;padding:16px 18px;border-left:3px solid var(--goldd);background:rgba(169,118,31,.07);border-radius:0 12px 12px 0;color:var(--ink2);font-size:15px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.step{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:26px}
-.step .k{font:500 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-.step h3{font-size:22px;margin:14px 0 8px}
+/* weeks (dark) */
+.weeks{background:linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg))}
+.phase{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;color:var(--ink3)}
+.phase b{color:var(--ink);font-weight:500}
+.wk-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.wk{padding:26px 22px 24px;min-height:220px;transition:transform .35s var(--ease),border-color .3s}
+.wk:hover{transform:translateY(-4px);border-color:rgba(227,200,120,.3)}
+.wk .n{position:absolute;right:-6px;bottom:-34px;font:500 128px/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);pointer-events:none}
+.wk .k{font:500 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.wk h3{margin:14px 0 10px;font-size:19px}
+.wk p{margin:0;color:var(--ink2);font-size:15px;line-height:1.55;position:relative}
+.wk .dl{display:inline-block;margin-top:12px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:6px 9px;border-radius:999px;border:1px solid rgba(227,200,120,.35);position:relative}
+.wk.ph2 .k{color:var(--gold)}
+.wk.demo-day{background:linear-gradient(160deg,rgba(227,200,120,.16),rgba(227,200,120,.03) 60%),rgba(8,12,40,.8);border-color:rgba(227,200,120,.35)}
+.wk.demo-day .n{color:var(--gold);-webkit-text-stroke:0;opacity:.9;text-shadow:0 0 30px rgba(227,200,120,.45)}
+
+/* why live (light) */
+.why-g{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.why-list{display:grid;gap:24px}
+.why-i{display:grid;grid-template-columns:52px 1fr;gap:16px}
+.why-i .num{font:italic 400 36px/1 var(--serif);color:var(--goldd)}
+.why-i h3{font-size:19px;margin-bottom:6px}
+.why-i p{margin:0;color:var(--ink2);font-size:16px}
+
+/* fares (dark) */
+.fares{background:radial-gradient(900px 500px at 50% 0%,rgba(227,200,120,.08),transparent 70%),var(--bg)}
+.fare-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.fare{padding:30px 26px 28px;display:flex;flex-direction:column}
+.fare .k{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.fare .p{font:450 58px/1 var(--serif);margin:18px 0 6px;letter-spacing:-.03em}
+.fare .p sup{font-size:.42em;vertical-align:.95em;margin-right:3px;color:var(--ink2)}
+.fare .w{font:500 13px/1.4 var(--mono);color:var(--ink2)}
+.fare ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px;color:var(--ink2);font-size:15px}
+.fare li{padding-left:22px;position:relative}
+.fare li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(227,200,120,.7)}
+.fare .tag{display:none;position:absolute;top:18px;right:18px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.fare.now{border-color:rgba(227,200,120,.55);box-shadow:0 0 0 1px rgba(227,200,120,.25),0 40px 90px -40px rgba(227,200,120,.4)}
+.fare.now .p{color:var(--gold);text-shadow:0 0 30px rgba(227,200,120,.4)}
+.fare.now .tag{display:block;color:#16112a;background:var(--gold)}
+.fare.past{opacity:.45}
+.fare.past .p{text-decoration:line-through;text-decoration-thickness:2px}
+.clock{display:flex;justify-content:center;margin-top:30px;font:500 13px/1.5 var(--mono);letter-spacing:.05em;color:var(--ink2);text-align:center}
+.clock b{color:var(--ink);font-weight:500}
+.costs{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.costs div{padding:22px 20px;border-left:1px solid var(--line)}
+.costs div:first-child{border-left:0}
+.costs b{display:block;font:600 14.5px/1.3 var(--disp);margin-bottom:6px}
+.costs span{color:var(--ink2);font-size:14.5px;line-height:1.5}
+
+/* seat steps + guide (light) */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.step{padding:26px 24px}
+.step .k{font:500 26px/1 var(--serif);font-style:italic;color:var(--goldd)}
+.step h3{margin:14px 0 8px;font-size:19px}
 .step p{margin:0;color:var(--ink2);font-size:15.5px}
+.step a{color:var(--goldd);font-weight:500}
+.guide{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center;margin-top:110px;padding-top:90px;border-top:1px solid var(--line)}
+.portrait{border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 0 0 6px #fffdf8,0 0 0 7px rgba(169,118,31,.35),0 30px 60px -30px rgba(11,18,54,.45)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.cred{display:flex;align-items:center;gap:16px;margin-top:24px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:#fffdf8;max-width:560px}
+.cred img{width:44px;height:auto}
+.cred p{margin:0;font-size:14.5px;color:var(--ink2)}
+.cred a{color:var(--goldd)}
 
-/* weeks */
-.finish{margin-top:30px;padding:30px 32px;border-radius:20px;border:1px solid rgba(227,200,120,.4);background:linear-gradient(135deg,rgba(227,200,120,.14),rgba(227,200,120,.02)),rgba(4,6,30,.7);font:400 clamp(22px,2.9vw,34px)/1.25 var(--serif);letter-spacing:-.015em}
-.wk{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;margin-top:64px;align-items:start}
-.wk-num{position:sticky;top:calc(50svh - 190px);height:380px;display:grid;place-content:center;text-align:center}
-.wk-num b{display:block;font:italic 300 clamp(220px,27vw,372px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--gold);letter-spacing:-.04em;transition:opacity .3s,transform .5s var(--ease),filter .3s;text-shadow:0 0 80px rgba(227,200,120,.25)}
-.wk-num b.flip{opacity:0;transform:translateY(26px) scale(.94);filter:blur(10px)}
-.wk-num small{display:block;margin-top:26px;font:500 11px/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--ink3)}
-.weeks{list-style:none;margin:0;padding:0 0 0 38px;position:relative;counter-reset:wk}
-.weeks::before,.weeks::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
-.weeks::after{background:linear-gradient(var(--gold),#fff3cf);box-shadow:0 0 14px rgba(227,200,120,.8);transform-origin:top;transform:scaleY(var(--wp,0))}
-.weeks li{padding:30px 0 32px;border-bottom:1px solid var(--line);position:relative;counter-increment:wk}
-.weeks li:last-child{border-bottom:0}
-.weeks li::before{content:"";position:absolute;left:-43.5px;top:33px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1px solid rgba(255,255,255,.32);transition:background .4s,border-color .4s,box-shadow .4s}
-.weeks li.on::before,.weeks li.done::before{background:var(--gold);border-color:var(--gold)}
-.weeks li.on::before{box-shadow:0 0 0 7px rgba(227,200,120,.16),0 0 26px rgba(227,200,120,.9)}
-.weeks b{display:block;font:500 11px/1 var(--mono);letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
-.weeks span{display:block;font:400 clamp(20px,2.35vw,29px)/1.28 var(--serif);letter-spacing:-.01em;color:var(--ink3);transition:color .45s}
-.weeks li.done span{color:var(--ink2)}
-.weeks li.on span{color:var(--ink)}
+/* request form (dark) */
+.seat-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.form{padding:32px}
+.f{display:grid;gap:7px;margin-bottom:18px}
+.f label,.f .lab{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.f input[type=text],.f input[type=email],.f textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(3,5,24,.6);font-size:16px;transition:border-color .15s,box-shadow .15s;outline:none}
+.f textarea{min-height:96px;resize:vertical;line-height:1.5}
+.f input:focus,.f textarea:focus{border-color:rgba(227,200,120,.65);box-shadow:0 0 0 4px rgba(227,200,120,.12)}
+.f .hint{font-size:13px;color:var(--ink3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;white-space:nowrap;font:500 14px/1 var(--disp);letter-spacing:.01em;text-transform:none;color:var(--ink2);padding:11px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);cursor:pointer;transition:background .14s,border-color .14s,color .14s}
+.seg input:checked+label{background:rgba(227,200,120,.15);border-color:rgba(227,200,120,.7);color:var(--ink)}
+.seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink2);margin:6px 0 22px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#e3c878;margin-top:2px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%}
+.err{color:#ff9b80;font-size:14.5px;margin:12px 0 0;min-height:1.2em}
+.priv{font-size:13px;color:var(--ink3);margin:14px 0 0;text-align:center}
+.done{display:none;text-align:center;padding:18px 6px 6px}
+.form.ok .fields{display:none}
+.form.ok .done{display:block}
+.done .plank{display:flex;justify-content:center;gap:3px;height:40px;align-items:flex-end;margin-bottom:18px}
+.done .plank i{width:9px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(227,200,120,.6);height:0;animation:plank .5s var(--ease) forwards}
+@keyframes plank{to{height:var(--h)}}
+.done h3{font:500 34px/1.1 var(--serif);margin-bottom:12px}
+.done h3 em{color:var(--gold);font-style:italic}
+.done p{color:var(--ink2);margin:0 auto 10px;max-width:440px}
+.copybox{margin-top:22px;text-align:left;padding:18px;border-radius:14px;background:rgba(3,5,24,.6);border:1px solid var(--line)}
+.copybox p{font-size:14px;margin:0 0 12px;max-width:none}
 
-/* scoreboard */
-.score{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-.tile{border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--glass)}
-.tile .v{font:400 clamp(44px,5.4vw,68px)/1 var(--serif);letter-spacing:-.02em}
-.tile .v.gold{color:var(--gold)}
-.tile .l{font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:12px}
-.asof{font:400 12px/1.5 var(--mono);color:var(--ink3);margin-top:18px}
+/* closing band */
+.close{min-height:620px;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:#0b1236}
+.close .wrap{width:100%}
+.close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
+.close::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,8,34,.86),rgba(5,8,34,.35) 55%,rgba(5,8,34,0)),linear-gradient(0deg,rgba(5,8,34,.5),transparent 30%)}
+.close h2{font-size:clamp(40px,5.6vw,72px);max-width:640px}
 
-/* victor */
-.me{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:center}
-.me img{width:200px;height:200px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.me p{color:var(--ink2);margin:0 0 14px;max-width:640px}
-
-/* faq */
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font:600 19px/1.3 var(--disp);list-style:none;display:flex;justify-content:space-between;gap:16px}
+/* faq (light) */
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font:500 18px/1.35 var(--disp)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-weight:500;transition:transform .3s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--ink2);margin:12px 0 0;max-width:720px}
-
-.end{text-align:center;min-height:100svh;display:grid;place-items:center;padding:150px 0 44px}
-.end-core{height:clamp(110px,19vh,170px)}
-.end h2{font-size:clamp(48px,9.6vw,150px);line-height:.9;letter-spacing:-.04em;margin:0 0 26px}
-.end h2 .gilt{display:block;padding:0 .06em .14em}
-.end p.lead{font-size:20px}
-.end .cta{margin-top:38px}
-.end .cta{justify-content:center}
-footer{padding:36px 0 56px;color:var(--ink3);font:400 12px/1.6 var(--mono);border-top:1px solid var(--line)}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:1.5px solid var(--acc);border-bottom:1.5px solid var(--acc);transform:translateY(-70%) rotate(45deg);transition:transform .22s var(--ease)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p,details ul{margin:0 0 22px;color:var(--ink2);font-size:16px;max-width:640px}
+details ul{padding-left:20px}
+.faq a{color:var(--goldd)}
+footer{padding:48px 0 60px;color:var(--ink3);font-size:14px;background:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 footer a{color:var(--ink2)}
 
-.keeps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
-.keep{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
-.keep b{display:block;font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.keep h3{font-size:19px;line-height:1.25;margin-bottom:8px}
-.keep p{margin:0;color:var(--ink2);font-size:15px;line-height:1.5}
-.keep small{display:block;margin-top:10px;font:400 11px/1.4 var(--mono);color:var(--ink3)}
-.weeks i{display:block;margin-top:14px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--ink3)}
-.weeks i em{font-style:normal;color:var(--gold)}
+.banner{position:fixed;left:50%;top:86px;transform:translateX(-50%);z-index:70;max-width:min(560px,92vw);padding:16px 20px;border-radius:16px;background:rgba(8,12,40,.95);border:1px solid rgba(227,200,120,.5);box-shadow:0 20px 60px -20px rgba(0,0,0,.9);font-size:15px;display:none}
+.banner.show{display:block;animation:fade .5s var(--ease)}
+.banner b{color:var(--gold)}
 
-/* ---- Where and when ---- */
-.route{margin-top:44px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(70% 60% at 30% 35%,rgba(227,200,120,.10),transparent 70%),radial-gradient(60% 60% at 80% 75%,rgba(var(--b),.16),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));padding:18px 18px 8px;position:relative;overflow:hidden}
-.route svg{display:block;width:100%;height:auto}
-.route .grat{stroke:rgba(255,255,255,.06);stroke-width:1}
-.route .gl{font:500 10px var(--mono);fill:var(--ink3);letter-spacing:.1em}
-.route .sea{font:500 11px var(--mono);fill:rgba(140,170,255,.35);letter-spacing:.5em}
-.route .star{fill:#fff}
-.route .arc{fill:none;stroke:url(#arcG);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;filter:url(#glow)}
-.route .arc2{fill:none;stroke:rgba(227,200,120,.18);stroke-width:1;stroke-dasharray:3 7}
-.route.in .arc{animation:draw 2.6s var(--ease) .3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fadein{to{opacity:1}}
-.route .pulse{fill:none;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
-.route.in .pulse{animation:pulse 3.2s var(--ease) infinite}
-.route.in .pulse.d2{animation-delay:1.6s}
-.route .lon .pulse{stroke:rgb(var(--b))}
-.route .dub .pulse{stroke:var(--gold)}
-.route.in .lon .pulse{animation-delay:1.2s}.route.in .lon .pulse.d2{animation-delay:2.8s}
-@keyframes pulse{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
-.route .city{font:600 22px var(--disp);fill:var(--ink)}
-.route .cmeta{font:500 10.5px var(--mono);letter-spacing:.14em;fill:var(--ink3)}
-.route .ctag{font:600 10.5px var(--mono);letter-spacing:.16em}
-.route .pill rect{fill:#12102a;stroke:rgba(227,200,120,.55)}
-.route .pill text{font:600 11px var(--mono);letter-spacing:.14em;fill:var(--gold)}
-.route .comet{opacity:0}.route.in .comet{animation:fadein .6s 2.8s forwards}
-.tracks{margin:6px 4px 14px;display:grid;grid-template-columns:92px repeat(8,1fr);gap:6px;align-items:center;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
-.tracks .h{text-align:center;padding-bottom:4px}
-.tracks .nm{color:var(--ink);font-weight:600}
-.tracks i{height:12px;border-radius:6px;background:rgba(255,255,255,.04);display:block;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.route.in .tracks i{transform:none}
-.tracks i.w{background:linear-gradient(90deg,rgba(var(--b),.55),rgba(227,200,120,.45));box-shadow:0 0 12px rgba(var(--b),.35)}
-.tracks i.j{height:2px;margin:5px 0;background:rgba(255,255,255,.07)}
-.tracks i.k{background:var(--gold);box-shadow:0 0 16px rgba(227,200,120,.7)}
-.tracks .lg{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
-.tracks .lg span::before{content:"";display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:7px;vertical-align:0;background:rgba(var(--b),.45)}
-.tracks .lg span.k::before{background:var(--gold)}
-.cities{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.city-card{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--glass);position:relative;overflow:hidden}
-.city-card.first{border-color:rgba(227,200,120,.45);background:linear-gradient(150deg,rgba(227,200,120,.10),rgba(255,255,255,.02))}
-.city-card .st{font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.city-card.second .st{color:rgb(140,175,255)}
-.city-card h3{font-size:32px;margin:12px 0 16px}
-.city-card dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:15.5px}
-.city-card dt{font:500 11px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.city-card dd{margin:0;color:var(--ink2)}
-.city-card dd b{color:var(--ink);font-weight:600}
-.city-card .tbc{display:inline-block;margin-left:6px;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:4px 8px;vertical-align:2px}
-/* ---- The minds in the room ---- */
-.minds{margin-top:40px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;align-items:stretch}
-.minds .intro p{color:var(--ink2);margin:10px 0 0;font-size:15.5px}
-.mind{position:relative;border-radius:22px;padding:24px 22px;background:rgba(3,4,26,.7);border:1px solid var(--line);overflow:hidden;isolation:isolate}
-.mind::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 55%,var(--c1) 70%,var(--c2) 80%,transparent 90%);animation:spin 7s linear infinite;opacity:.55}
-.mind::after{content:"";position:absolute;inset:1px;border-radius:21px;background:linear-gradient(160deg,#0b0d2e,#04051c);z-index:-1}
-.mind.opus{--c1:rgba(227,200,120,.9);--c2:rgba(255,236,180,.9)}
-.mind.fable{--c1:rgba(47,120,255,.9);--c2:rgba(160,190,255,.9)}
-.mind.fable::before{animation-duration:9s;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.mind .orb{width:54px;height:54px;border-radius:50%;margin-bottom:16px;background:radial-gradient(circle at 35% 30%,#fff,var(--c2) 22%,var(--c1) 55%,transparent 72%);box-shadow:0 0 36px var(--c1);animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 54px var(--c1)}}
-.mind .by{font:500 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
-.mind h3{font-size:26px;margin:8px 0 8px}
-.mind p{margin:0;color:var(--ink2);font-size:15px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
-@media (max-width:900px){
-  .thread-wrap{grid-template-columns:1fr;gap:44px}
-  .hero-low{grid-template-columns:1fr;gap:26px}
-  .hero .cta{justify-content:flex-start}
-  .cue{display:none}
-  .wk{grid-template-columns:1fr;margin-top:40px}
-  .wk-num{display:none}
-  .weeks{padding-left:30px}
-  .weeks li::before{left:-35.5px}
-  .hud.tl{top:84px}
-  .hud.br{display:none}
-  .office{max-width:440px;margin:0 auto;width:100%}
-  .ben,.steps{grid-template-columns:1fr}
-  .keeps{grid-template-columns:1fr}
-  .cities,.minds{grid-template-columns:1fr}
-  .tracks{grid-template-columns:72px repeat(8,1fr);gap:4px;font-size:9px}
-  .route .city{font-size:46px}.route .ctag{font-size:22px;transform:translateY(-24px)}.route .cmeta{font-size:14px}.route .sea{font-size:20px;letter-spacing:.3em}.route .gl,.route .pill{display:none}
-  .score{grid-template-columns:repeat(2,1fr)}
-  .me{grid-template-columns:1fr;gap:24px}
-  section{padding:76px 0}
+@media (max-width:1080px){
+  .keeps{grid-template-columns:repeat(2,1fr)}
+  .keep:last-child{grid-column:1 / -1}
+  .keep{min-height:0}
+  .facts-in{grid-template-columns:repeat(3,1fr)}
+  .facts-in div:nth-child(4){border-left:0}
+  .facts-in div:nth-child(n+4){border-top:1px solid rgba(11,18,54,.09)}
 }
-@media (max-width:700px){.nav-in .btn-ghost{display:none}}
-@media (max-width:480px){.card{grid-template-columns:1fr}.card .n{grid-row:auto}}
-@media (prefers-reduced-motion:reduce){.line>span,.ld{transform:none !important;opacity:1 !important;filter:none !important}.gilt,.cue::after{animation:none}.claim{height:auto}.claim-pin{position:static;height:auto;padding:120px 0;display:block}.claim p{opacity:1 !important;margin:0 auto 40px}#lamp{display:none}.office .ch,.office .pool{transition:none}.office.lit .ring{animation:none}.rv,.msg{opacity:1;transform:none;transition:none}.route .arc{stroke-dashoffset:0;animation:none}.route .pulse,.mind::before,.mind .orb{animation:none}.route .comet{display:none}.tracks i{transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){
+  .partner .top,.facts-intro,.demo-g,.ask-g,.out-g,.why-g,.seat-g,.faq-g{grid-template-columns:1fr;gap:40px}
+  .guide{grid-template-columns:1fr;gap:32px}
+  .guide .portrait{max-width:240px}
+  .wk-g{grid-template-columns:1fr 1fr}
+  .fare-g,.steps{grid-template-columns:1fr}
+  .costs{grid-template-columns:1fr 1fr}
+  .costs div:nth-child(3){border-left:0}
+  .costs div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .wrap{padding:0 20px}
+  section{padding:92px 0}
+  .nl{display:none}
+  .nav-in{height:64px;gap:12px}
+  .hero{min-height:0;padding:50svh 0 84px;align-items:flex-end}
+  .hero-art{inset:0 -3% auto -3%;height:64svh;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+  .hero-art img{object-position:70% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(5,8,34,.5),rgba(5,8,34,0) 16%,rgba(5,8,34,0) 44%,rgba(5,8,34,.5) 58%)}
+  .hero h1{font-size:clamp(42px,12vw,56px);margin:18px 0 16px}
+  .ctas .btn{flex:1 1 100%}
+  .facts-in{grid-template-columns:1fr 1fr}
+  .facts-in div{padding:18px 16px;border-left:0 !important;border-top:1px solid rgba(11,18,54,.09)}
+  .facts-in div:nth-child(-n+2){border-top:0}
+  .facts-in div:nth-child(odd){border-right:1px solid rgba(11,18,54,.09)}
+  .facts-in b{font-size:18px}
+  .facts-intro{margin-top:64px}
+  .keeps,.outs,.wk-g,.proofs{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .form{padding:22px}
+  .row{grid-template-columns:26px 1fr auto;gap:10px}
+  .row .push{grid-column:2 / 4;justify-self:start}
+  .bridge-stage{height:200px}
+  .close{min-height:640px;align-items:flex-start;padding:64px 0 0}
+  .close img{object-position:66% 100%}
+  .close::before{background:linear-gradient(180deg,rgba(5,8,34,.7) 0%,rgba(5,8,34,.35) 50%,rgba(5,8,34,0) 70%)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .line>span,.hero .sub,.ctas{transform:none !important;opacity:1 !important}
+  .rv,.msg{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<canvas id="field" aria-hidden="true"></canvas>
-<div id="sun" aria-hidden="true"><span>@you</span></div>
-<div id="lamp" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
-<div id="prog" aria-hidden="true"></div>
-<noscript><style>.ld,.line>span{opacity:1 !important;transform:none !important;filter:none !important}.claim-b{opacity:1 !important}</style></noscript>
+<div class="banner" id="banner" role="status"></div>
 
 <nav id="nav"><div class="wrap nav-in">
   <a class="logo" href="../"><img src="../assets/img/ai-badge.png" alt="">AI Badge</a>
   <span class="nav-sp"></span>
-  <a class="btn btn-ghost btn-sm" href="#where">Dublin · London</a>
-  <a class="btn btn-ghost btn-sm" href="#weeks">The eight weeks</a>
-  <a class="btn btn-gold btn-sm" href="../">Start Level 1, free</a>
+  <a class="nl" href="#course">The course</a>
+  <a class="nl" href="#weeks">Eight weeks</a>
+  <a class="nl" href="#fares">Fares</a>
+  <a class="nl" href="#faq">Questions</a>
+  <a class="btn btn-gold btn-sm" href="#seat">Request a place</a>
 </div></nav>
 
 <main>
-<section class="hero" data-f="hero"><div class="wrap">
-  <div class="kick ld">AI Badge · In person in Dublin and London</div>
-  <h1><span class="line h1a"><span>In 2027, be the</span></span> <span class="line h1b" id="h1b" style="--d:.14s"><span><em class="gilt">AI person</em><i class="dot">.</i></span></span></h1>
-  <div class="hero-low">
-    <p class="lead ld" style="--d:.7s">The colleague people ask when they wonder what AI could do for their work. Finish AI Badge Level 1, which is free, then apply for a seat in a small group I guide personally for eight weeks. It opens with a kick-off in person, in Dublin or London.</p>
-    <div class="cta ld" style="--d:.85s">
-      <a class="btn btn-gold" href="../">Start Level 1, free</a>
-      <a class="btn btn-ghost" href="#how">How to get a seat</a>
+<header class="hero" id="top">
+  <div class="hero-art" id="heroArt" aria-hidden="true">
+    <img src="../build/art/hero-1600.webp" srcset="../build/art/hero-1600.webp 1600w, ../build/art/hero-2400.webp 2400w" sizes="100vw" alt="" fetchpriority="high" width="2400" height="1350">
+  </div>
+  <div class="wrap" style="width:100%">
+    <div class="hero-c">
+      <span class="pill"><i></i>Live online course · from late January 2027</span>
+      <h1><span class="line"><span>In 2027, be</span></span><span class="line"><span>the <em>AI person</em>.</span></span></h1>
+      <p class="sub">The colleague people ask first. In eight live evenings you type plain English, an AI agent writes the code, and you ship one working tool for your own job.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#seat">Request a place <span class="ar">→</span></a>
+        <a class="btn btn-ghost" href="#weeks">See the eight weeks</a>
+      </div>
     </div>
   </div>
-  <div class="facts ld" style="--d:1s">
-      <span>Dublin <b data-kickoff>late February 2027</b></span>
-      <span>London <b>the same week</b></span>
-      <span><b>8</b> weeks</span>
-      <span><b data-seats>Small</b> group</span>
-      <span>Guided by <b>Victor del Rosal</b></span>
-      <a class="cue" href="#claim">Scroll</a>
-  </div>
-</div></section>
+</header>
 
-<div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
-
-<section class="claim" id="claim" data-f="claim" aria-label="You can't outcompete digital minds. Partner instead.">
-  <div class="claim-pin">
-    <div class="hud tl">Why the AI person, and why now</div>
-    <div class="hud bl" id="hudL">Digital minds · <b>faster with every release</b></div>
-    <div class="hud br" id="hudR">Keep scrolling</div>
-    <p class="claim-a" id="claimA"><span>You can't</span><span>outcompete</span><span>digital minds.</span></p>
-    <p class="claim-b" id="claimB"><em class="gilt">Partner</em><span>instead.</span></p>
+<section class="light facts-wrap facts" id="course">
+  <div class="wrap">
+    <div class="facts-in rv">
+      <div><span>Format</span><b>Live online</b></div>
+      <div><span>Length</span><b>8 weekly evenings</b></div>
+      <div><span>Starts</span><b>Week of 25 Jan 2027</b></div>
+      <div><span>Group</span><b>20 seats</b></div>
+      <div><span>Level</span><b>No coding needed</b></div>
+      <div><span>Fee</span><b class="g" data-fare-now>€295</b></div>
+    </div>
+    <div class="facts-intro">
+      <div class="rv">
+        <span class="kick">About the course</span>
+        <h2>One task from your job, <em>built</em> and running by March.</h2>
+      </div>
+      <div class="rv d1">
+        <p>By March, when your team talks about AI, someone has a working example from their own job. This course makes that you. You bring one task you do by hand every week. In eight live sessions with Victor del Rosal you learn to direct an AI agent in plain English, check what it builds, and put the result on a live link a colleague can use.</p>
+        <p>The first three weeks earn your AI Badge Level 2 certificate. The last five are your project, from the first sketch to demo day.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="partner"><div class="wrap">
-  <div class="kick rv">What you keep</div>
-  <h2 class="rv">Five things stay <em>yours</em></h2>
-  <p class="lead rv">On speed, recall and volume, a model already beats most of us, and each release widens the gap. A job holds more than that. Someone chooses the work, knows what was never written down, signs it off, and gets colleagues to trust the change. Hand the model the part it does best and keep the rest on purpose. For eight weeks you practise that on one task from your own job.</p>
-  <div class="keeps">
-    <div class="keep rv"><b>Keep 1</b><h3>The choice</h3><p>A model answers the question in front of it. You decide which task deserves the week.</p></div>
-    <div class="keep rv"><b>Keep 2</b><h3>The context</h3><p>Which supplier always ships late, and what "quick" means to your manager. The model knows only what you tell it.</p><small>"We can know more than we can tell." Michael Polanyi, 1966</small></div>
-    <div class="keep rv"><b>Keep 3</b><h3>The signature</h3><p>Someone decides what is good enough and answers for it when it goes wrong. That person is you.</p></div>
-    <div class="keep rv"><b>Keep 4</b><h3>The trust</h3><p>Colleagues take up a new way of working after someone they trust has shown it working nearby.</p><small>Opinion leaders, in Everett Rogers' Diffusion of Innovations</small></div>
-    <div class="keep rv"><b>Keep 5</b><h3>The trade</h3><p>The model drafts for almost nothing, so your hours go to the work only you can do. You measure the difference.</p></div>
+<section class="partner" id="partner">
+  <div class="wrap">
+    <div class="top">
+      <div class="rv">
+        <span class="kick">Why the AI person, and why now</span>
+        <h2><span class="strike">You can't outcompete digital minds.</span> <em>Partner instead.</em></h2>
+      </div>
+      <p class="lead rv d1">On speed, recall and volume a model already beats most of us, and each release widens the gap. A job holds more than that. Hand the model the part it does best and keep the rest on purpose. Five things stay yours.</p>
+    </div>
+    <div class="keeps">
+      <div class="glass keep rv" style="--c:245,206,52"><i class="glow"></i><span class="k">Keep 1</span><h3>The choice</h3><p>A model answers the question in front of it. You decide which task deserves the week.</p><span class="n">1</span></div>
+      <div class="glass keep rv d1" style="--c:255,92,34"><i class="glow"></i><span class="k">Keep 2</span><h3>The context</h3><p>Which supplier always ships late. The model knows only what you tell it.</p><q>"We can know more than we can tell." Michael Polanyi, 1966</q><span class="n">2</span></div>
+      <div class="glass keep rv d2" style="--c:47,120,255"><i class="glow"></i><span class="k">Keep 3</span><h3>The signature</h3><p>Someone decides what is good enough and answers for it when it goes wrong. That person is you.</p><span class="n">3</span></div>
+      <div class="glass keep rv d3" style="--c:46,200,110"><i class="glow"></i><span class="k">Keep 4</span><h3>The trust</h3><p>Colleagues adopt a new way of working after someone they trust shows it working nearby.</p><q>After Everett Rogers, Diffusion of Innovations</q><span class="n">4</span></div>
+      <div class="glass keep rv d4" style="--c:150,80,225"><i class="glow"></i><span class="k">Keep 5</span><h3>The trade</h3><p>The model drafts for almost nothing, so your hours go to the work only you can do.</p><span class="n">5</span></div>
+    </div>
   </div>
+</section>
 
-  <div class="minds">
-    <div class="intro rv"><div class="kick">The minds in the room</div><h3 style="font-size:26px;margin-top:12px">Partner with the best digital minds there are</h3><p>You work beside Anthropic's Claude models on a task from your own job. These are the models I build with every day. If a newer one ships before your group starts, you use that one.</p></div>
-    <div class="mind opus rv"><div class="orb"></div><div class="by">Anthropic · Claude</div><h3 data-mind="1">Opus 5.5</h3><p>For the long, careful work: reading your real files, drafting, checking against your rule sheet.</p></div>
-    <div class="mind fable rv"><div class="orb"></div><div class="by">Anthropic · Claude</div><h3 data-mind="2">Fable 5.1</h3><p>The second mind at the table: another model to compare against, so you learn to judge an answer and stop simply accepting it.</p></div>
-  </div>
-</div></section>
-
-<section id="thread-sec"><div class="wrap thread-wrap">
-  <div>
-    <div class="kick rv">What it sounds like</div>
-    <h2 class="rv">The question comes <em>to you</em></h2>
-    <p class="lead rv">By March the conversation about AI in your team has a name in it, and the name is yours.</p>
-    <figure class="office" id="office" aria-label="An office seen from above. Everyone has turned to face one desk, marked you.">
-      <svg viewBox="0 0 520 520" role="img" aria-hidden="true">
-        <defs>
-          <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e3c878" stop-opacity=".42"/><stop offset=".55" stop-color="#e3c878" stop-opacity=".08"/><stop offset="1" stop-color="#e3c878" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g id="floor"></g>
-      </svg>
-      <figcaption>The office, March 2027. Everyone has turned to one desk.</figcaption>
-    </figure>
-  </div>
-  <div class="hero-stage" id="heroStage" aria-label="How one person in the room turns AI questions into tested work">
-    <div class="stage-top">
-      <div class="stage-k"><i></i> <span id="stageTitle">Fig. 01 · Noise in, proof out</span></div>
-      <div class="stage-tabs" role="tablist" aria-label="Hero illustration view">
-        <button type="button" class="stage-tab" role="tab" aria-selected="true" data-stage-tab="prism">The room</button>
-        <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="thread">#team chat</button>
+<section class="light" id="bridge-sec">
+  <div class="wrap">
+    <div class="center rv"><span class="kick">How it works</span><h2>One sentence in. <em>One working thing</em> out.</h2></div>
+    <div class="bridge-stage" id="bridge" aria-label="Make my weekly client update from the project sheet">
+      <div class="sentence" id="sentence"></div>
+      <svg class="deck" viewBox="0 0 980 190" preserveAspectRatio="none" aria-hidden="true"><path d="M10 180 Q490 -20 970 180"/></svg>
+    </div>
+    <div class="demo-g" id="demo">
+      <div class="rv">
+        <h3 style="font:500 30px/1.15 var(--serif);letter-spacing:-.015em">Here is what that sentence built.</h3>
+        <p class="lead" style="margin-top:14px">A small tool that reads a project log and drafts the weekly client update, overdue items called out. Tick a task or push a date and the draft rewrites itself.</p>
+        <p class="demo-note">A made-up example, built the same way you will build yours. Your project comes from your own work.</p>
+      </div>
+      <div class="glass tool rv d1" id="tool">
+        <i class="glow"></i>
+        <div class="tool-h"><b>Harbour Dental · booking site</b><span>Week of 18 Jan</span></div>
+        <div class="rows" id="rows"></div>
+        <div class="draft" aria-live="polite"><span class="lbl">Draft update</span><div id="draft"></div></div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="prism-pane" id="prismPane">
-      <figure class="prism-fig">
-        <svg class="prism-svg" viewBox="0 0 520 350" role="img" aria-label="Diagram: four colleagues with raw AI questions on the left converge through @you and the AI Badge prism in the centre, emerging on the right as a timed workflow, a written rule sheet, and a colleague-run handover.">
-          <defs>
-            <linearGradient id="pIn" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#8a8a9c" stop-opacity="0.28"/>
-              <stop offset="60%" stop-color="#2f78ff" stop-opacity="0.65"/>
-              <stop offset="100%" stop-color="#e3c878" stop-opacity="0.95"/>
-            </linearGradient>
-            <linearGradient id="pOut" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e3c878" stop-opacity="0.98"/>
-              <stop offset="100%" stop-color="#2ec86e" stop-opacity="0.9"/>
-            </linearGradient>
-            <radialGradient id="pGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#e3c878" stop-opacity="0.38"/>
-              <stop offset="65%" stop-color="#2f78ff" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#03041a" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
+<section class="ask" id="ask">
+  <div class="wrap ask-g">
+    <div class="rv">
+      <span class="kick">What it sounds like</span>
+      <h2>The question comes <em>to you</em>.</h2>
+      <p class="lead">By March the conversation about AI in your team has a name in it. You arrive with three things nobody can argue with.</p>
+      <div class="proofs">
+        <div><span>Week 1 to 8</span><b>A timed saving</b></div>
+        <div><span>Week 4</span><b>A rule sheet</b></div>
+        <div><span>Week 7</span><b>A colleague runs it</b></div>
+      </div>
+    </div>
+    <div class="glass chat rv d1" id="chat">
+      <i class="glow"></i>
+      <div class="chat-h"><b>#team</b> · Tuesday, March 2027</div>
+      <div class="msg" style="--c:47,120,255"><span class="av">AO</span><div><div class="who">Aoife<span>Operations</span></div><p>Could AI draft the weekly client updates for us, or is that a bad idea?</p></div></div>
+      <div class="msg" style="--c:46,200,110"><span class="av">DN</span><div><div class="who">Dan<span>Finance</span></div><p>Ask <span class="at">@you</span>. They built ours, and I ran it myself last week.</p></div></div>
+      <div class="msg" style="--c:255,92,34"><span class="av">MR</span><div><div class="who">Maria<span>Team lead</span></div><p><span class="at">@you</span> can you show the team on Thursday?</p></div></div>
+      <div class="msg me"><span class="av">You</span><div><div class="who">You</div><p>Yes. I'll bring the before and after, and the list of what it must never touch.</p></div></div>
+      <div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="fine">Names invented. The three deliverables are real: weeks 1, 4 and 7.</p>
+    </div>
+  </div>
+</section>
 
-          <!-- subtle grid -->
-          <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
-            <line x1="0" y1="70" x2="520" y2="70"/>
-            <line x1="0" y1="175" x2="520" y2="175"/>
-            <line x1="0" y1="280" x2="520" y2="280"/>
-            <line x1="130" y1="0" x2="130" y2="350"/>
-            <line x1="260" y1="0" x2="260" y2="350"/>
-            <line x1="390" y1="0" x2="390" y2="350"/>
-          </g>
+<section class="light" id="outcomes">
+  <div class="wrap out-g">
+    <div class="rv">
+      <span class="kick">What you'll be able to do</span>
+      <h2>By week eight, you <em>can show it</em>.</h2>
+      <p class="lead">Each outcome is something you can do or show. Pay rises and promotions are your employer's to give, so you will find none promised here.</p>
+      <div class="roles"><span>Operations leads</span><span>Managers</span><span>Analysts</span><span>Consultants</span><span>Founders</span><span>Teachers</span></div>
+    </div>
+    <div class="outs">
+      <div class="glass out rv"><i class="ic"></i><h3>Direct an AI agent</h3><p>Describe what you need in plain English, check what it built, and fix it when it's wrong.</p></div>
+      <div class="glass out rv d1"><i class="ic"></i><h3>Ship a working tool</h3><p>One tool for your own job, on a live link a colleague can open.</p></div>
+      <div class="glass out rv d2"><i class="ic"></i><h3>Know what you saved</h3><p>You time the task before and after, so the number is yours and it's real.</p></div>
+      <div class="glass out rv d3"><i class="ic"></i><h3>Know where AI stays out</h3><p>A written rule sheet: what it never touches, and what a person checks every time.</p></div>
+      <div class="glass out rv"><i class="ic"></i><h3>Hand it over</h3><p>A colleague runs your tool without you. That's the test of whether you understand it.</p></div>
+      <div class="glass out rv d1"><i class="ic"></i><h3>Tell a specific story</h3><p>For a review or an interview: the task you changed, how, and what you measured.</p></div>
+    </div>
+  </div>
+</section>
 
-          <!-- zone headers -->
-          <text x="18" y="24" fill="#8a8a9c" font-family="'IBM Plex Mono',monospace" font-size="9.5" letter-spacing="1.4">10 PEOPLE GUESSING</text>
-          <text x="260" y="24" text-anchor="middle" fill="#e3c878" font-family="'IBM Plex Mono',monospace" font-size="9.5" letter-spacing="1.4">@YOU · THE PRISM</text>
-          <text x="502" y="24" text-anchor="end" fill="#2ec86e" font-family="'IBM Plex Mono',monospace" font-size="9.5" letter-spacing="1.4">1 WORKFLOW THAT RUNS</text>
+<section class="weeks" id="weeks">
+  <div class="wrap">
+    <span class="kick rv">Curriculum</span>
+    <h2 class="rv">Certified by week three. <em>Shipped</em> by week eight.</h2>
+    <p class="lead rv">One two-hour session a week, live, evenings Dublin time, with recordings and a catch-up path if you miss one.</p>
+    <div class="phase rv"><span><b>Weeks 1 to 3</b> · Level 2, the terminal agent</span><span><b>Weeks 4 to 8</b> · Level 3, your project</span></div>
+    <div class="wk-g">
+      <div class="glass wk rv"><i class="glow"></i><span class="k">Week 1</span><h3>Your agent, running</h3><p>Install, sign in, first conversation. And you time your task, by hand, once.</p><span class="dl">Before time</span><span class="n">1</span></div>
+      <div class="glass wk rv d1"><i class="glow"></i><span class="k">Week 2</span><h3>Words become files</h3><p>Ask for a small page, change it, break it, fix it. Learn how to check the agent's work.</p><span class="n">2</span></div>
+      <div class="glass wk rv d2"><i class="glow"></i><span class="k">Week 3</span><h3>Level 2, earned</h3><p>Complete the terminal track exercises and request your Level 2 certificate.</p><span class="dl">Certificate</span><span class="n">3</span></div>
+      <div class="glass wk ph2 rv d3"><i class="glow"></i><span class="k">Week 4</span><h3>Pick it, shrink it</h3><p>Choose your task with Victor, cut it to four weeks of work, and write what AI must never touch.</p><span class="dl">Rule sheet</span><span class="n">4</span></div>
+      <div class="glass wk ph2 rv"><i class="glow"></i><span class="k">Week 5</span><h3>Your data in</h3><p>Connect the sheet, the export or the inbox the job depends on.</p><span class="n">5</span></div>
+      <div class="glass wk ph2 rv d1"><i class="glow"></i><span class="k">Week 6</span><h3>Make it useful</h3><p>The output a colleague would trust: the draft, the chart, the alert.</p><span class="n">6</span></div>
+      <div class="glass wk ph2 rv d2"><i class="glow"></i><span class="k">Week 7</span><h3>Live link, handed over</h3><p>Deploy it, and watch a colleague run it without you.</p><span class="dl">Handover</span><span class="n">7</span></div>
+      <div class="glass wk ph2 demo-day rv d3"><i class="glow"></i><span class="k">Week 8</span><h3>Demo day</h3><p>Show the group your tool, your rule sheet and your before and after.</p><span class="n">8</span></div>
+    </div>
+  </div>
+</section>
 
-          <!-- converging noisy questions from the room -->
-          <path class="prism-flow" d="M 148 68 C 194 68, 208 142, 224 162" fill="none" stroke="url(#pIn)" stroke-width="1.8"/>
-          <path class="prism-flow" d="M 154 138 C 192 138, 206 162, 222 170" fill="none" stroke="url(#pIn)" stroke-width="2"/>
-          <path class="prism-flow" d="M 154 212 C 192 212, 206 188, 222 180" fill="none" stroke="url(#pIn)" stroke-width="2"/>
-          <path class="prism-flow" d="M 148 282 C 194 282, 208 208, 224 188" fill="none" stroke="url(#pIn)" stroke-width="1.8"/>
+<section class="light" id="why">
+  <div class="wrap why-g">
+    <div class="rv">
+      <span class="kick">The honest question</span>
+      <h2>"Can't I learn this <em>free</em>?"</h2>
+      <p class="lead">Yes. Most of the material is free, including Victor's own AI Badge lessons. Most people who start a free course alone never finish it, ours included. The fee pays for what gets you to the end.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-i rv d1"><span class="num">i</span><div><h3>Dates in your calendar</h3><p>Eight evenings you've committed to, with a group that expects you there.</p></div></div>
+      <div class="why-i rv d2"><span class="num">ii</span><div><h3>Help when you're stuck</h3><p>Ask live, share your screen, and get unstuck in minutes instead of giving up on a Tuesday night.</p></div></div>
+      <div class="why-i rv d3"><span class="num">iii</span><div><h3>Victor's eyes on your work</h3><p>He reads what you make every week and tells you plainly what he'd change.</p></div></div>
+    </div>
+  </div>
+</section>
 
-          <!-- outgoing coherent proof beams -->
-          <path class="prism-beam" d="M 296 162 C 326 148, 340 84, 368 76" fill="none" stroke="url(#pOut)" stroke-width="2.4"/>
-          <path class="prism-beam" d="M 298 175 L 368 175" fill="none" stroke="url(#pOut)" stroke-width="2.6"/>
-          <path class="prism-beam" d="M 296 188 C 326 202, 340 266, 368 274" fill="none" stroke="url(#pOut)" stroke-width="2.4"/>
+<section class="fares" id="fares">
+  <div class="wrap">
+    <span class="kick rv">Fares</span>
+    <h2 class="rv">The price goes up on set dates. <em>It never comes down.</em></h2>
+    <p class="lead rv">One cohort, one set of dates. Book early and you pay less, and nobody who books later ever pays less than you.</p>
+    <div class="fare-g">
+      <div class="glass fare rv" data-fare="early"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Early fare</span><div class="p"><sup>€</sup>295</div><span class="w">until Sunday 3 January</span>
+        <ul><li>All eight live sessions and recordings</li><li>Level 2 certificate included</li><li>Your project, shipped on a live link</li></ul></div>
+      <div class="glass fare rv d1" data-fare="standard"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Standard fare</span><div class="p"><sup>€</sup>395</div><span class="w">4 to 22 January, then doors close</span>
+        <ul><li>Everything in the course</li><li>Same sessions, same group</li><li>Employer invoice on request</li></ul></div>
+      <div class="glass fare rv d2" data-fare="flex"><i class="glow"></i><span class="tag">On sale now</span><span class="k">Flex fare</span><div class="p"><sup>€</sup>495</div><span class="w">any time until doors close</span>
+        <ul><li>Everything in the course</li><li>One private 45-minute build clinic with Victor</li><li>Free move to the next cohort if life gets in the way</li></ul></div>
+    </div>
+    <p class="clock rv" id="clock"><span>20 seats. A further 13 open only if those fill.</span></p>
+    <div class="costs rv">
+      <div><b>Your time</b><span>About three hours a week, including the two-hour session.</span></div>
+      <div><b>A paid Claude plan</b><span>Pro is about €20 a month at the time of writing. <a href="https://claude.com/pricing" rel="noopener">Check the current price</a>.</span></div>
+      <div><b>Your own laptop</b><span>Mac or Windows. Work machines often block the tools you'll install.</span></div>
+      <div><b>Level 1, free</b><span>Finish AI Badge Level 1 by Sunday 24 January. You can book first.</span></div>
+    </div>
+  </div>
+</section>
 
-          <!-- left nodes: colleagues asking -->
-          <g transform="translate(14,46)">
-            <rect width="134" height="44" rx="11" fill="#0b1033" stroke="#ffffff" stroke-opacity="0.12"/>
-            <circle cx="20" cy="22" r="10" fill="#1b2554"/>
-            <text x="20" y="25.5" text-anchor="middle" fill="#bdb9b0" font-family="'Jost',sans-serif" font-size="9.5" font-weight="600">AO</text>
-            <text x="36" y="19" fill="#f2efe8" font-family="'IBM Plex Sans',sans-serif" font-size="10" font-weight="600">Operations</text>
-            <text x="36" y="33" fill="#8a8a9c" font-family="'IBM Plex Sans',sans-serif" font-size="9.2">“Sort supplier mail?”</text>
-          </g>
-          <g transform="translate(18,116)">
-            <rect width="136" height="44" rx="11" fill="#0b1033" stroke="#ffffff" stroke-opacity="0.12"/>
-            <circle cx="20" cy="22" r="10" fill="#1b2554"/>
-            <text x="20" y="25.5" text-anchor="middle" fill="#bdb9b0" font-family="'Jost',sans-serif" font-size="9.5" font-weight="600">DN</text>
-            <text x="36" y="19" fill="#f2efe8" font-family="'IBM Plex Sans',sans-serif" font-size="10" font-weight="600">Finance</text>
-            <text x="36" y="33" fill="#8a8a9c" font-family="'IBM Plex Sans',sans-serif" font-size="9.2">“Is that figure real?”</text>
-          </g>
-          <g transform="translate(18,190)">
-            <rect width="136" height="44" rx="11" fill="#0b1033" stroke="#e3c878" stroke-opacity="0.4"/>
-            <circle cx="20" cy="22" r="10" fill="#28356e"/>
-            <text x="20" y="25.5" text-anchor="middle" fill="#e3c878" font-family="'Jost',sans-serif" font-size="9.5" font-weight="600">MR</text>
-            <text x="36" y="19" fill="#f2efe8" font-family="'IBM Plex Sans',sans-serif" font-size="10" font-weight="600">Team Lead</text>
-            <text x="36" y="33" fill="#e3c878" font-family="'IBM Plex Mono',monospace" font-size="9">“Ask @you first”</text>
-          </g>
-          <g transform="translate(14,260)">
-            <rect width="134" height="44" rx="11" fill="#0b1033" stroke="#ffffff" stroke-opacity="0.12"/>
-            <circle cx="20" cy="22" r="10" fill="#1b2554"/>
-            <text x="20" y="25.5" text-anchor="middle" fill="#bdb9b0" font-family="'Jost',sans-serif" font-size="9.5" font-weight="600">LK</text>
-            <text x="36" y="19" fill="#f2efe8" font-family="'IBM Plex Sans',sans-serif" font-size="10" font-weight="600">Compliance</text>
-            <text x="36" y="33" fill="#8a8a9c" font-family="'IBM Plex Sans',sans-serif" font-size="9.2">“What stays off-limits?”</text>
-          </g>
+<section class="light" id="how">
+  <div class="wrap">
+    <div class="rv"><span class="kick">How to get a seat</span><h2>Two minutes now. <em>Level 1</em> before we start.</h2></div>
+    <div class="steps">
+      <div class="glass step rv"><span class="k">i</span><h3>Request a place</h3><p>Tell us the task you'd bring. Two minutes, and it commits you to nothing.</p></div>
+      <div class="glass step rv d1"><span class="k">ii</span><h3>Victor replies</h3><p>Personally, with the confirmed dates and your seat link at the fare you asked at.</p></div>
+      <div class="glass step rv d2"><span class="k">iii</span><h3>Finish Level 1, free</h3><p>The self-paced <a href="../">AI Badge Level 1</a>, done by Sunday 24 January.</p></div>
+    </div>
+    <div class="guide">
+      <div class="portrait rv"><img src="../assets/img/VictordelRosal.png" alt="Victor del Rosal" loading="lazy" width="682" height="683"></div>
+      <div class="rv d1">
+        <span class="kick">Your guide</span>
+        <h2>Victor del Rosal, <em>live</em>, every week.</h2>
+        <p class="lead">Victor built AI Badge and founded fiveinnolabs. He teaches people who aren't developers to build with AI agents, and works beside Anthropic's Claude models every day. This is the small room where he does it live, with your project on the screen.</p>
+        <div class="cred"><img src="../assets/img/ai-badge.webp" alt="" loading="lazy" width="44" height="47"><p>Your Level 2 certificate is a verifiable credential (Open Badges 3.0), issued at <a href="https://certs.fiveinnolabs.com" rel="noopener">certs.fiveinnolabs.com</a>, that anyone can check.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <!-- centre prism halo & orbital ring -->
-          <circle cx="260" cy="175" r="76" fill="url(#pGlow)"/>
-          <circle class="prism-ring" cx="260" cy="175" r="56" fill="none" stroke="#e3c878" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 7"/>
-          <polygon points="260,122 306,148 306,202 260,228 214,202 214,148" fill="#060b2e" fill-opacity="0.9" stroke="#e3c878" stroke-width="2"/>
-          <rect x="234" y="236" width="52" height="19" rx="9.5" fill="#e3c878"/>
-          <text x="260" y="249" text-anchor="middle" fill="#12102a" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="600">@you</text>
-
-          <!-- right nodes: the 3 outputs that make you the AI person -->
-          <g transform="translate(368,50)">
-            <rect width="138" height="52" rx="12" fill="#0b1338" stroke="#e3c878" stroke-opacity="0.65" stroke-width="1.4"/>
-            <text x="12" y="19" fill="#e3c878" font-family="'IBM Plex Mono',monospace" font-size="8.5" letter-spacing="1">01 · TIMED SAVING</text>
-            <text x="12" y="37" fill="#f2efe8" font-family="'IBM Plex Mono',monospace" font-size="11.5" font-weight="600">3h 40m → <tspan fill="#2ec86e">22m</tspan></text>
-          </g>
-          <g transform="translate(368,149)">
-            <rect width="138" height="52" rx="12" fill="#0b1338" stroke="#2f78ff" stroke-opacity="0.7" stroke-width="1.4"/>
-            <text x="12" y="19" fill="#7aa8ff" font-family="'IBM Plex Mono',monospace" font-size="8.5" letter-spacing="1">02 · RULE SHEET</text>
-            <text x="12" y="37" fill="#f2efe8" font-family="'IBM Plex Sans',sans-serif" font-size="11" font-weight="600">What AI never touches</text>
-          </g>
-          <g transform="translate(368,248)">
-            <rect width="138" height="52" rx="12" fill="#0b1338" stroke="#2ec86e" stroke-opacity="0.65" stroke-width="1.4"/>
-            <text x="12" y="19" fill="#2ec86e" font-family="'IBM Plex Mono',monospace" font-size="8.5" letter-spacing="1">03 · HANDOVER</text>
-            <text x="12" y="37" fill="#f2efe8" font-family="'IBM Plex Sans',sans-serif" font-size="11" font-weight="600">Colleague runs it solo</text>
-          </g>
-        </svg>
-        <div class="prism-badge-wrap" aria-hidden="true">
-          <img src="../assets/img/ai-badge.webp" alt="">
+<section class="seat" id="seat">
+  <div class="wrap seat-g">
+    <div class="rv">
+      <span class="kick">Request a place</span>
+      <h2>Tell us the task. <em>We'll do the rest.</em></h2>
+      <p class="lead">No payment today. Victor reads every request and replies with the dates and your seat link. Your fare is the one showing when you ask.</p>
+    </div>
+    <form class="glass form rv d1" id="form" novalidate>
+      <i class="glow"></i>
+      <div class="fields">
+        <div class="two">
+          <div class="f"><label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" required></div>
+          <div class="f"><label for="fe">Email</label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email" required></div>
         </div>
-      </figure>
-
-      <div class="prism-legend" role="group" aria-label="Inspect what changes by Week 8">
-        <button type="button" class="prism-pill active" data-proof="timed">
-          <b>Week 1 → 7</b>
-          <span>Timed before &amp; after</span>
-        </button>
-        <button type="button" class="prism-pill" data-proof="rules">
-          <b>Week 4</b>
-          <span>Written rule sheet</span>
-        </button>
-        <button type="button" class="prism-pill" data-proof="handover">
-          <b>Week 6 → 8</b>
-          <span>Run without you</span>
-        </button>
+        <div class="f"><label for="fr">What you do</label><input id="fr" name="role" type="text" placeholder="e.g. operations lead at a design studio"></div>
+        <div class="f"><label for="ft">The task you'd love to stop doing by hand</label><textarea id="ft" name="task" placeholder="Every Friday I copy numbers from three spreadsheets into a client email..."></textarea><span class="hint">Your own words help Victor shape the sessions.</span></div>
+        <div class="f"><span class="lab" id="l1l">AI Badge Level 1</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l1l">
+            <input type="radio" name="l1" id="l1a" value="have"><label for="l1a">I have it</label>
+            <input type="radio" name="l1" id="l1b" value="doing"><label for="l1b">In progress</label>
+            <input type="radio" name="l1" id="l1c" value="not-yet" checked><label for="l1c">Not yet</label>
+          </div></div>
+        <div class="two">
+          <div class="f"><span class="lab" id="pyl">Who pays</span>
+            <div class="seg" role="radiogroup" aria-labelledby="pyl">
+              <input type="radio" name="payer" id="pa" value="me" checked><label for="pa">Me</label>
+              <input type="radio" name="payer" id="pb" value="employer"><label for="pb">My employer</label>
+              <input type="radio" name="payer" id="pc" value="unsure"><label for="pc">Not sure</label>
+            </div></div>
+          <div class="f"><span class="lab" id="frl">Fare</span>
+            <div class="seg" role="radiogroup" aria-labelledby="frl">
+              <input type="radio" name="fare" id="fa" value="now" checked><label for="fa" data-fare-label>Early, €295</label>
+              <input type="radio" name="fare" id="fb" value="flex"><label for="fb">Flex, €495</label>
+            </div></div>
+        </div>
+        <label class="chk"><input type="checkbox" name="liveSession" checked> Invite me to the free live build session in December, where Victor builds a tool from scratch.</label>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-gold" type="submit" id="send">Request my place <span class="ar">→</span></button>
+        <p class="err" id="err" role="alert"></p>
+        <p class="priv">Used only to reply to you about this course. No newsletter, no sharing.</p>
       </div>
-      <div class="prism-caption" id="prismCaption">
-        <span>You time one real weekly task before and after, so the hours saved are measured, not guessed.</span>
-        <code>PROOF 01/03</code>
+      <div class="done" id="done" tabindex="-1">
+        <div class="plank" aria-hidden="true"></div>
+        <h3 id="doneT">Your place is <em>requested</em>.</h3>
+        <p id="doneP">Victor will reply personally with the dates and your seat link. While you wait, start Level 1: it's free and you need it by 24 January.</p>
+        <p style="margin-top:18px"><a class="btn btn-ghost" href="../" id="doneL1">Start Level 1, free <span class="ar">→</span></a></p>
+        <div id="payNow" style="display:none;margin-top:12px"><button class="btn btn-gold" type="button" id="payBtn">Pay now and lock your fare <span class="ar">→</span></button></div>
+        <div class="copybox" id="boss" style="display:none">
+          <p><b>Your employer paying?</b> Here's a note you can send your manager. Edit it as you like.</p>
+          <button class="btn btn-ghost btn-sm" type="button" id="copyBoss">Copy the note</button>
+        </div>
       </div>
+    </form>
+  </div>
+</section>
+
+<section class="close" aria-label="Closing">
+  <img src="../build/art/dawn-1600.webp" alt="" loading="lazy" width="1600" height="900">
+  <div class="wrap">
+    <span class="kick rv">January 2027</span>
+    <h2 class="rv">Be the one who <em>built the bridge</em>.</h2>
+    <p class="lead rv" style="margin-bottom:30px">The person your team asks first, with the tool to show for it.</p>
+    <a class="btn btn-gold rv" href="#seat">Request a place <span class="ar">→</span></a>
+  </div>
+</section>
+
+<section class="light faq" id="faq">
+  <div class="wrap faq-g">
+    <div class="rv"><span class="kick">Questions</span><h2>Before you <em>ask</em>.</h2><p class="lead">Anything else: <a href="mailto:victor@fiveinnolabs.com">victor@fiveinnolabs.com</a></p></div>
+    <div class="rv d1">
+      <details><summary>Do I need to know how to code?</summary><p>No. You type instructions in plain English and the agent writes the code. You learn to describe what you want, to check what it built, and to fix it when it's wrong. That's the skill.</p></details>
+      <details><summary>What's "the terminal" and is it scary?</summary><p>It's a text window on your computer where the AI agent works. Week 1 is about getting comfortable with it, with Victor on screen. Most people stop noticing it by week 2.</p></details>
+      <details><summary>Which AI do we use?</summary><p>Anthropic's Claude, the models Victor builds with every day. If a newer one ships before the course starts, you use that one.</p></details>
+      <details><summary>When exactly are the sessions?</summary><p>One evening a week, 18:30 to 20:30 Dublin time, for eight weeks, starting the week of 25 January 2027. The weekday and all eight dates are confirmed in Victor's reply, before you pay anything.</p></details>
+      <details><summary>What if I miss a session?</summary><p>Every session is recorded, and there's a weekly catch-up path so you can rejoin the next week on track. If you'll miss several, the Flex fare lets you move to the next cohort for free.</p></details>
+      <details><summary>Can my employer pay?</summary><p>Yes. Choose "My employer" in the request and you'll get a note to send your manager. An invoice made out to your company is available on request.</p></details>
+      <details><summary>Why do I need Level 1 first?</summary><p>Level 1 covers the basics of working with AI, so the live sessions can go straight to building. It's free and self-paced. You can request and pay for your place first, as long as Level 1 is done by Sunday 24 January.</p></details>
+      <details id="terms"><summary>Refunds and terms</summary><ul>
+        <li>Full refund for any reason until the day after session 2.</li>
+        <li>The course runs with at least eight ready learners, decided on 22 January. If it doesn't run, you get a full refund or a free move to the next cohort, your choice.</li>
+        <li>If you attend and do the work and your project isn't live by week 8, you join the next cohort free. If no next cohort starts within six months, you get your money back.</li>
+        <li>Prices shown are the full price you pay. Your statutory cancellation rights are not affected.</li>
+        <li>Sessions are recorded for the group. You're asked before any recording that shows you is used anywhere else.</li>
+      </ul></details>
     </div>
-
-    <div class="thread-pane" id="thread" hidden aria-label="Illustration of a team chat">
-      <div class="msg in"><div class="av">A</div><div><div class="who">Aoife <span>Operations</span></div><div class="txt">Could AI sort the supplier emails for us, or is that a bad idea?</div></div></div>
-      <div class="msg in"><div class="av">D</div><div><div class="who">Dan <span>Finance</span></div><div class="txt">Ask <span class="tag">@you</span>. Month-end runs on the one they built, and I ran it myself last week.</div></div></div>
-      <div class="msg in"><div class="av">M</div><div><div class="who">Maria <span>Team lead</span></div><div class="txt"><span class="tag">@you</span> can you show the team on Thursday?</div></div></div>
-      <div class="msg you in"><div class="av">You</div><div><div class="who">You</div><div class="txt">Yes. I'll bring the before and after, and the list of what it must not touch.</div></div></div>
-      <div class="thread-note">A Tuesday in March 2027. The names are invented; the deliverables are weeks 4, 6 and 7.</div>
-    </div>
   </div>
-</div></section>
-
-<section id="benefits"><div class="wrap">
-  <div class="kick rv">What changes for you</div>
-  <h2 class="rv">10 benefits of being <em>the AI person</em></h2>
-  <p class="lead rv">Each one is something you can do or show by week eight. I promise the work and my attention. Pay rises and promotions are your employer's to give, so you will find none promised here.</p>
-  <div class="ben">
-    <div class="grp rv">At work</div>
-    <div class="card rv"><div class="n">01</div><h3>People bring you the question first</h3><p>When a colleague wonders whether AI could do something, you are the one they ask.</p></div>
-    <div class="card rv"><div class="n">02</div><h3>You know what you saved</h3><p>You time one weekly task before and after, so the number is yours and it is real.</p></div>
-    <div class="card rv"><div class="n">03</div><h3>You speak with evidence</h3><p>When your team decides what to do about AI, you bring a working example from your own job.</p></div>
-    <div class="card rv"><div class="n">04</div><h3>You know where AI must stay out</h3><p>You write the rule sheet: what it never touches, and what a person checks every time.</p></div>
-    <div class="card wide rv"><div class="n">05</div><h3>You can hand it over</h3><p>A colleague runs your workflow without you. That is the test of whether you understand it.</p></div>
-    <div class="grp rv">For you</div>
-    <div class="card rv"><div class="n">06</div><h3>Proof anyone can check</h3><p>A verifiable Level 1 certificate, plus a one-page before and after of your own work.</p></div>
-    <div class="card rv"><div class="n">07</div><h3>New tools stop being noise</h3><p>You know what to test, so you can judge a new AI tool in an afternoon.</p></div>
-    <div class="card rv"><div class="n">08</div><h3>A specific story to tell</h3><p>For a review or an interview: the task you changed, how you did it, and what you measured.</p></div>
-    <div class="card rv"><div class="n">09</div><h3>Peers doing the same</h3><p>A small group in other workplaces, working through the same eight weeks alongside you.</p></div>
-    <div class="card wide rv"><div class="n">10</div><h3>My eyes on your work</h3><p>I read what you make every week and tell you plainly what I would change.</p></div>
-  </div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <div class="kick rv">How to get a seat</div>
-  <h2 class="rv">Three steps, and the first is <em>free</em></h2>
-  <div class="steps">
-    <div class="step rv"><div class="k">Step 1 · now</div><h3>Finish Level 1</h3><p>Self-paced and free. It ends in a certificate with an ID anyone can verify.</p></div>
-    <div class="step rv"><div class="k">Step 2 · <span data-apply-when>dates to follow</span></div><h3>Apply with your certificate</h3><p>Four short questions: your certificate, the weekly task you want to change, the colleague who will try it, whether the weekly slot suits you, and which city's kick-off you will attend: Dublin or London.</p></div>
-    <div class="step rv"><div class="k">Step 3 · <span data-kickoff-short>from late February 2027</span></div><h3>Eight weeks with me</h3><p>It opens with a kick-off in person in Dublin or London, then one live session a week online with both cities together. I review your work between sessions. Entry is [price].</p></div>
-  </div>
-</div></section>
-
-<section id="where"><div class="wrap">
-  <div class="kick rv">Where and when</div>
-  <h2 class="rv">Two kick-offs, <em>one</em> group</h2>
-  <p class="lead rv">You start in a room with me, in Dublin or London. Both kick-offs happen in the same week in late February 2027. From week 2, Dublin and London meet as one group online: seven live sessions, on the same dates for everyone.</p>
-  <div class="route rv" role="img" aria-label="A route joining Dublin and London. Both cities kick off in person in the same week, then meet as one online group for seven weekly sessions.">
-    <svg viewBox="0 0 1000 536" aria-hidden="true">
-      <defs>
-        <linearGradient id="arcG" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e3c878"/><stop offset="1" stop-color="#5b8cff"/></linearGradient>
-        <radialGradient id="dubG"><stop offset="0" stop-color="#e3c878" stop-opacity=".55"/><stop offset="1" stop-color="#e3c878" stop-opacity="0"/></radialGradient>
-        <radialGradient id="lonG"><stop offset="0" stop-color="#2f78ff" stop-opacity=".55"/><stop offset="1" stop-color="#2f78ff" stop-opacity="0"/></radialGradient>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <line class="grat" x1="71.4" y1="0" x2="71.4" y2="536"/><text class="gl" x="75.4" y="528">10°W</text><line class="grat" x1="142.9" y1="0" x2="142.9" y2="536"/><line class="grat" x1="214.3" y1="0" x2="214.3" y2="536"/><text class="gl" x="218.3" y="528">8°W</text><line class="grat" x1="285.7" y1="0" x2="285.7" y2="536"/><line class="grat" x1="357.1" y1="0" x2="357.1" y2="536"/><text class="gl" x="361.1" y="528">6°W</text><line class="grat" x1="428.6" y1="0" x2="428.6" y2="536"/><line class="grat" x1="500.0" y1="0" x2="500.0" y2="536"/><text class="gl" x="504.0" y="528">4°W</text><line class="grat" x1="571.4" y1="0" x2="571.4" y2="536"/><line class="grat" x1="642.9" y1="0" x2="642.9" y2="536"/><text class="gl" x="646.9" y="528">2°W</text><line class="grat" x1="714.3" y1="0" x2="714.3" y2="536"/><line class="grat" x1="785.7" y1="0" x2="785.7" y2="536"/><text class="gl" x="789.7" y="528">0°</text><line class="grat" x1="857.1" y1="0" x2="857.1" y2="536"/><line class="grat" x1="928.6" y1="0" x2="928.6" y2="536"/><text class="gl" x="932.6" y="528">2°E</text><line class="grat" x1="0" y1="476.4" x2="1000" y2="476.4"/><text class="gl" x="6" y="471.4">51°N</text><line class="grat" x1="0" y1="357.3" x2="1000" y2="357.3"/><text class="gl" x="6" y="352.3">52°N</text><line class="grat" x1="0" y1="238.2" x2="1000" y2="238.2"/><text class="gl" x="6" y="233.2">53°N</text><line class="grat" x1="0" y1="119.1" x2="1000" y2="119.1"/><text class="gl" x="6" y="114.1">54°N</text><circle class="star" cx="324" cy="81" r="0.6" opacity="0.10"/><circle class="star" cx="536" cy="196" r="0.6" opacity="0.37"/><circle class="star" cx="215" cy="46" r="1.3" opacity="0.10"/><circle class="star" cx="91" cy="228" r="0.6" opacity="0.38"/><circle class="star" cx="631" cy="312" r="0.6" opacity="0.26"/><circle class="star" cx="397" cy="523" r="0.6" opacity="0.26"/><circle class="star" cx="133" cy="225" r="0.6" opacity="0.26"/><circle class="star" cx="560" cy="366" r="0.6" opacity="0.27"/><circle class="star" cx="639" cy="200" r="0.6" opacity="0.26"/><circle class="star" cx="619" cy="266" r="1.3" opacity="0.33"/><circle class="star" cx="466" cy="495" r="1" opacity="0.18"/><circle class="star" cx="794" cy="375" r="0.8" opacity="0.11"/><circle class="star" cx="300" cy="265" r="1" opacity="0.31"/><circle class="star" cx="288" cy="525" r="0.6" opacity="0.24"/><circle class="star" cx="165" cy="183" r="1.3" opacity="0.21"/><circle class="star" cx="962" cy="42" r="1" opacity="0.19"/><circle class="star" cx="350" cy="266" r="1.3" opacity="0.10"/><circle class="star" cx="94" cy="145" r="0.6" opacity="0.10"/><circle class="star" cx="701" cy="347" r="1.3" opacity="0.17"/><circle class="star" cx="386" cy="358" r="0.6" opacity="0.38"/><circle class="star" cx="355" cy="327" r="1.3" opacity="0.10"/><circle class="star" cx="768" cy="69" r="0.8" opacity="0.21"/><circle class="star" cx="917" cy="266" r="0.8" opacity="0.22"/><circle class="star" cx="549" cy="473" r="1.3" opacity="0.36"/><circle class="star" cx="278" cy="223" r="1" opacity="0.30"/><circle class="star" cx="380" cy="124" r="0.6" opacity="0.14"/><circle class="star" cx="232" cy="125" r="1.3" opacity="0.35"/><circle class="star" cx="182" cy="151" r="0.8" opacity="0.21"/><circle class="star" cx="369" cy="304" r="0.8" opacity="0.30"/><circle class="star" cx="515" cy="331" r="0.6" opacity="0.23"/><circle class="star" cx="871" cy="510" r="1.3" opacity="0.21"/><circle class="star" cx="394" cy="258" r="1.3" opacity="0.10"/><circle class="star" cx="67" cy="112" r="0.8" opacity="0.12"/><circle class="star" cx="601" cy="55" r="0.8" opacity="0.25"/><circle class="star" cx="949" cy="329" r="0.6" opacity="0.36"/><circle class="star" cx="614" cy="80" r="1" opacity="0.39"/><circle class="star" cx="602" cy="254" r="0.6" opacity="0.35"/><circle class="star" cx="993" cy="250" r="1.3" opacity="0.18"/><circle class="star" cx="144" cy="402" r="1" opacity="0.23"/><circle class="star" cx="692" cy="277" r="0.8" opacity="0.38"/><circle class="star" cx="528" cy="79" r="0.6" opacity="0.32"/><circle class="star" cx="298" cy="345" r="0.6" opacity="0.30"/><circle class="star" cx="261" cy="197" r="0.8" opacity="0.19"/><circle class="star" cx="223" cy="290" r="1" opacity="0.28"/><circle class="star" cx="613" cy="423" r="0.8" opacity="0.34"/><circle class="star" cx="818" cy="397" r="0.8" opacity="0.14"/><circle class="star" cx="493" cy="392" r="0.6" opacity="0.33"/><circle class="star" cx="472" cy="104" r="1" opacity="0.22"/><circle class="star" cx="937" cy="530" r="1" opacity="0.11"/><circle class="star" cx="102" cy="252" r="1" opacity="0.15"/><circle class="star" cx="624" cy="483" r="0.6" opacity="0.23"/><circle class="star" cx="653" cy="429" r="0.6" opacity="0.35"/><circle class="star" cx="120" cy="208" r="0.8" opacity="0.23"/><circle class="star" cx="179" cy="423" r="1" opacity="0.11"/><circle class="star" cx="946" cy="387" r="1.3" opacity="0.21"/><circle class="star" cx="947" cy="388" r="0.8" opacity="0.40"/><circle class="star" cx="28" cy="317" r="1.3" opacity="0.34"/><circle class="star" cx="146" cy="443" r="1.3" opacity="0.29"/><circle class="star" cx="350" cy="294" r="0.8" opacity="0.09"/><circle class="star" cx="799" cy="389" r="0.6" opacity="0.25"/><circle class="star" cx="934" cy="233" r="0.8" opacity="0.34"/><circle class="star" cx="211" cy="135" r="1" opacity="0.24"/><circle class="star" cx="764" cy="175" r="1.3" opacity="0.35"/><circle class="star" cx="61" cy="397" r="1.3" opacity="0.29"/><circle class="star" cx="815" cy="277" r="0.8" opacity="0.25"/><circle class="star" cx="524" cy="10" r="1.3" opacity="0.33"/><circle class="star" cx="609" cy="416" r="0.8" opacity="0.14"/><circle class="star" cx="473" cy="389" r="0.6" opacity="0.18"/><circle class="star" cx="518" cy="298" r="0.6" opacity="0.36"/><circle class="star" cx="57" cy="103" r="0.6" opacity="0.33"/><circle class="star" cx="508" cy="301" r="0.6" opacity="0.22"/><circle class="star" cx="613" cy="271" r="0.8" opacity="0.30"/><circle class="star" cx="452" cy="286" r="1.3" opacity="0.24"/><circle class="star" cx="248" cy="280" r="1" opacity="0.38"/><circle class="star" cx="893" cy="109" r="1.3" opacity="0.12"/><circle class="star" cx="122" cy="237" r="0.6" opacity="0.29"/><circle class="star" cx="428" cy="114" r="1" opacity="0.33"/><circle class="star" cx="897" cy="83" r="1" opacity="0.13"/><circle class="star" cx="883" cy="519" r="0.8" opacity="0.32"/><circle class="star" cx="94" cy="474" r="0.8" opacity="0.40"/><circle class="star" cx="832" cy="87" r="1.3" opacity="0.40"/><circle class="star" cx="404" cy="226" r="1" opacity="0.18"/><circle class="star" cx="722" cy="10" r="1.3" opacity="0.22"/><circle class="star" cx="18" cy="178" r="1" opacity="0.24"/><circle class="star" cx="64" cy="528" r="0.8" opacity="0.39"/><circle class="star" cx="105" cy="142" r="0.6" opacity="0.37"/><circle class="star" cx="182" cy="405" r="1.3" opacity="0.35"/><circle class="star" cx="676" cy="507" r="1.3" opacity="0.13"/><circle class="star" cx="919" cy="306" r="1" opacity="0.11"/><circle class="star" cx="58" cy="369" r="1.3" opacity="0.37"/>
-      <text class="sea" x="404" y="300">IRISH SEA</text>
-      <path class="arc2" d="M338.6,196.5 Q590,40 776.4,415.7"/>
-      <path class="arc" id="routeArc" d="M338.6,196.5 Q590,40 776.4,415.7"/>
-      <circle class="comet" r="4" fill="#fff" filter="url(#glow)"><animateMotion dur="3.6s" repeatCount="indefinite" path="M338.6,196.5 Q590,40 776.4,415.7"/></circle>
-      <g class="dub"><circle class="pulse" cx="338.6" cy="196.5" r="22"/><circle class="pulse d2" cx="338.6" cy="196.5" r="22"/><circle cx="338.6" cy="196.5" r="26" fill="url(#dubG)"/><circle cx="338.6" cy="196.5" r="5.5" fill="#e3c878"/><circle cx="338.6" cy="196.5" r="2.2" fill="#fff"/></g><g class="lon"><circle class="pulse" cx="776.4" cy="415.7" r="22"/><circle class="pulse d2" cx="776.4" cy="415.7" r="22"/><circle cx="776.4" cy="415.7" r="26" fill="url(#lonG)"/><circle cx="776.4" cy="415.7" r="5.5" fill="#5b8cff"/><circle cx="776.4" cy="415.7" r="2.2" fill="#fff"/></g>
-      <g class="pill"><rect x="512" y="92" width="216" height="28" rx="14"/><text x="620" y="110" text-anchor="middle">SAME WEEK · ONE GROUP</text></g>
-      <text class="ctag" x="310.6" y="122.5" fill="#e3c878" text-anchor="middle">KICK-OFF</text>
-      <text class="city" x="310.6" y="148.5" text-anchor="middle">Dublin</text>
-      <text class="cmeta" x="310.6" y="248.5" text-anchor="middle">53.35°N · 6.26°W</text>
-      <text class="cmeta" x="310.6" y="266.5" text-anchor="middle">LATE FEB 2027</text>
-      <text class="ctag" x="812" y="404" fill="#8cafff">KICK-OFF</text>
-      <text class="city" x="812" y="430">London</text>
-      <text class="cmeta" x="776.4" y="467.7" text-anchor="middle">51.51°N · 0.13°W</text>
-      <text class="cmeta" x="776.4" y="485.7" text-anchor="middle">LATE FEB 2027</text>
-    </svg>
-    <div class="tracks"><span></span><span class="h">W1</span><span class="h">W2</span><span class="h">W3</span><span class="h">W4</span><span class="h">W5</span><span class="h">W6</span><span class="h">W7</span><span class="h">W8</span><span class="nm">Dublin</span><i class="k"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><span class="nm">London</span><i class="k"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><i class="j"></i><span class="nm">Together</span><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><div class="lg"><span class="k">Kick-off in person</span><span>Live session online, everyone together</span></div></div>
-  </div>
-  <div class="cities">
-    <div class="city-card first rv"><div class="st">Kick-off in person</div><h3>Dublin</h3><dl>
-      <dt>Kick-off</dt><dd><b>Late February 2027</b> · [Dublin date]</dd>
-      <dt>Venue</dt><dd><b>WeWork Dublin Landings</b>, near the Point<span class="tbc">To confirm</span></dd>
-      <dt>Seats</dt><dd>[Dublin seats], in a room for up to 12</dd>
-      <dt>Then</dt><dd>Seven live sessions online, with the London group</dd>
-      <dt>Entry</dt><dd>[price], after the free Level 1</dd></dl></div>
-    <div class="city-card second rv"><div class="st">Kick-off in person</div><h3>London</h3><dl>
-      <dt>Kick-off</dt><dd><b>Same week as Dublin</b> · [London date]</dd>
-      <dt>Venue</dt><dd>[London venue]<span class="tbc">To confirm</span></dd>
-      <dt>Seats</dt><dd>[London seats]</dd>
-      <dt>Then</dt><dd>Seven live sessions online, with the Dublin group</dd>
-      <dt>Entry</dt><dd>[price], after the free Level 1</dd></dl></div>
-  </div>
-</div></section>
-
-<section id="weeks"><div class="wrap">
-  <div class="kick rv">The eight weeks</div>
-  <h2 class="rv">One task from your job, <em>changed for good</em></h2>
-  <div class="finish rv">The finish line: one recurring task from your own job runs with AI, and a colleague has run it without you.</div>
-  <div class="wk" id="wk" data-f="weeks">
-  <div class="wk-num" id="wkNum" aria-hidden="true"><div><b id="wkN">1</b><small>Week, of eight</small></div></div>
-  <ol class="weeks" id="wkList">
-    <li class="rv"><b>WEEK 1 · IN PERSON</b><span>Kick-off in Dublin or London. Pick one recurring task and time it the way you do it today.</span><i>You keep <em>the choice</em></i></li>
-    <li class="rv"><b>WEEK 2 · ONLINE, TOGETHER</b><span>Dublin and London meet as one group. Do it with AI by hand on this week's real work. Keep the prompt and the output.</span></li>
-    <li class="rv"><b>WEEK 3</b><span>Use your real files and deliver the result to whoever normally receives it.</span><i>You keep <em>the context</em></i></li>
-    <li class="rv"><b>WEEK 4</b><span>Write your rule sheet: what AI must not touch and what you check.</span><i>You keep <em>the signature</em></i></li>
-    <li class="rv"><b>WEEK 5</b><span>Turn it into a saved workflow with instructions a stranger could follow.</span></li>
-    <li class="rv"><b>WEEK 6</b><span>A colleague runs it alone. You log what broke.</span><i>You keep <em>the trust</em></i></li>
-    <li class="rv"><b>WEEK 7</b><span>Fix it and write your one-page before and after.</span><i>You keep <em>the trade</em></i></li>
-    <li class="rv"><b>WEEK 8</b><span>Demo to the group, then show your team at work.</span></li>
-  </ol>
-  </div>
-</div></section>
-
-<section id="score"><div class="wrap">
-  <div class="kick rv">The campaign, in the open</div>
-  <h2 class="rv">Where it <em>stands</em></h2>
-  <p class="lead rv">Real counts only. A tile stays blank until there is a true number to put in it.</p>
-  <div class="score">
-    <div class="tile rv"><div class="v gold" data-m="days">–</div><div class="l">Days to kickoff</div></div>
-    <div class="tile rv"><div class="v" data-m="certs">–</div><div class="l">Level 1 certificates earned since 16 Nov</div></div>
-    <div class="tile rv"><div class="v" data-m="apps">–</div><div class="l">Applications received</div></div>
-    <div class="tile rv"><div class="v" data-m="seats">–</div><div class="l">Seats taken</div></div>
-  </div>
-  <div class="asof" data-asof>Counting starts when applications open.</div>
-</div></section>
-
-<section id="victor"><div class="wrap me">
-  <img class="rv" src="../assets/img/VictordelRosal.png" alt="Victor del Rosal">
-  <div class="rv">
-    <div class="kick">Who guides it</div>
-    <h2>Victor del Rosal</h2>
-    <p>I lecture at National College of Ireland and I built AI Badge. I keep this group small so that I can read every person's work each week.</p>
-    <p>You become the AI person through work your colleagues can see. We start in the same room, and I stay beside you for the eight weeks while you do it.</p>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <div class="kick rv">Questions</div>
-  <h2 class="rv">Before you <em>start</em></h2>
-  <details class="rv"><summary>What does it cost?</summary><p>Level 1 is free. The eight weeks, kick-off included, cost [price].</p></details>
-  <details class="rv"><summary>Do I need to code?</summary><p>No. This group stays out of the terminal and works on a task from your own job.</p></details>
-  <details class="rv"><summary>What if I miss a week?</summary><p>The weekly online sessions are recorded. Watch the one you missed and post that week's piece of work within seven days. The kick-off is the one session I ask everyone to attend in person.</p></details>
-  <details class="rv"><summary>Can I join the kick-off online?</summary><p>No. The kick-off happens in a room in Dublin or London, because that is where the group meets and you start your task with me beside you. Pick the city you can reach.</p></details>
-  <details class="rv"><summary>Why must I finish Level 1 first?</summary><p>It gives the whole group the same starting point, and it shows me you finish what you start.</p></details>
-  <details class="rv"><summary>How are seats decided?</summary><p>You need a verified Level 1 certificate, a specific task, a named colleague, the weekly slot free and a city you can reach for the kick-off. Applicants who meet all five are seated in the order they applied.</p></details>
-</div></section>
-
-<section class="end" id="start" data-f="end"><div class="wrap">
-  <div class="end-core" id="endCore" aria-hidden="true"></div>
-  <h2 class="rv">In 2027, be the <em class="gilt">AI person.</em></h2>
-  <p class="lead rv" style="margin:0 auto">The first step is free and you can take it today.</p>
-  <div class="cta rv"><a class="btn btn-gold" href="../">Start Level 1, free</a></div>
-</div></section>
+</section>
 </main>
 
-<footer><div class="wrap">AI Badge by <a href="https://fiveinnolabs.com">fiveinnolabs</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></div></footer>
+<footer><div class="wrap">
+  <span>In 2027, be the AI person · AI Badge by <a href="https://fiveinnolabs.com" rel="noopener">fiveinnolabs</a></span>
+  <span><a href="../">AI Badge Level 1, free</a> · <a href="#terms">Terms</a> · <a href="mailto:victor@fiveinnolabs.com">Contact</a></span>
+</div></footer>
 
 <script>
-// One place to set the campaign facts. Leave a value null until it is decided or real.
-const CAMPAIGN = {
-  kickoff: null,     // e.g. '2027-01-12'
-  applyBy: null,     // e.g. '2027-01-05'
-  seats: null,       // e.g. 10
-  countsUrl: null    // public JSON: { certs, apps, seatsTaken, asOf }
-};
+(() => {
+  const API = "https://aibadge-report-mailer.victordelrosal.workers.dev/api/build";
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-(function () {
-  const fmt = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-IE', o);
-  const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
-  if (CAMPAIGN.kickoff) {
-    set('[data-kickoff]', fmt(CAMPAIGN.kickoff, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-    set('[data-kickoff-short]', fmt(CAMPAIGN.kickoff, { day: 'numeric', month: 'long', year: 'numeric' }));
-    const days = Math.ceil((new Date(CAMPAIGN.kickoff + 'T00:00:00') - new Date()) / 864e5);
-    set('[data-m="days"]', days > 0 ? days : 0);
-  }
-  if (CAMPAIGN.applyBy) set('[data-apply-when]', 'by ' + fmt(CAMPAIGN.applyBy, { day: 'numeric', month: 'long' }));
-  if (CAMPAIGN.seats) set('[data-seats]', CAMPAIGN.seats + ' seats, one');
-  if (CAMPAIGN.countsUrl) {
-    fetch(CAMPAIGN.countsUrl, { cache: 'no-cache' }).then(r => r.json()).then(c => {
-      if (Number.isFinite(c.certs)) set('[data-m="certs"]', c.certs);
-      if (Number.isFinite(c.apps)) set('[data-m="apps"]', c.apps);
-      if (Number.isFinite(c.seatsTaken) && CAMPAIGN.seats) set('[data-m="seats"]', c.seatsTaken + ' / ' + CAMPAIGN.seats);
-      if (c.asOf) set('[data-asof]', 'As of ' + c.asOf + '.');
-    }).catch(() => {});
-  }
+  /* fallback mirrors the worker; the worker decides the real price */
+  let info = { fare: Date.now() < Date.parse("2027-01-04T00:00:00Z") ? "early" : (Date.now() < Date.parse("2027-01-23T00:00:00Z") ? "standard" : null),
+    fares: { early: { cents: 29500 }, standard: { cents: 39500 }, flex: { cents: 49500 } },
+    earlyEnds: "2027-01-04T00:00:00Z", doorsClose: "2027-01-23T00:00:00Z", checkoutOpen: false, seats: 20, seatsLeft: 20 };
+  const eur = c => "€" + Math.round(c / 100);
 
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 24);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-
-  // The office: a 5 x 5 floor of desks. After a beat everyone swivels to face the gold one,
-  // nearest first, so the turn spreads outward from "you".
-  (function () {
-    const NS = 'http://www.w3.org/2000/svg', floor = document.getElementById('floor'), fig = document.getElementById('office');
-    const el = (n, a, parent) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (parent || floor).appendChild(e); return e; };
-    const COLS = 5, ROWS = 5, STEP = 100, X0 = 60, Y0 = 46, ME = { c: 3, r: 2 };
-    const pos = (c, r) => ({ x: X0 + c * STEP, y: Y0 + r * STEP });
-    const me = pos(ME.c, ME.r), meChair = { x: me.x, y: me.y + 34 };
-    el('circle', { class: 'pool', cx: me.x, cy: me.y + 16, r: 150, fill: 'url(#pool)' });
-    const ring = el('circle', { class: 'ring', cx: me.x, cy: me.y + 16, r: 44 });
-    ring.style.transformOrigin = me.x + 'px ' + (me.y + 16) + 'px';
-    const chairs = [];
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      const p = pos(c, r), mine = c === ME.c && r === ME.r;
-      const g = el('g', mine ? { class: 'me' } : {});
-      el('rect', { class: 'desk', x: p.x - 30, y: p.y - 13, width: 60, height: 26, rx: 5 }, g);
-      el('line', { class: 'screen', x1: p.x - 11, y1: p.y - 5, x2: p.x + 11, y2: p.y - 5 }, g);
-      const at = el('g', { transform: 'translate(' + p.x + ' ' + (p.y + 34) + ')' }, g);
-      const ch = el('g', { class: 'ch' }, at);            // drawn facing its own desk (up)
-      el('path', { class: 'back', d: 'M-13 9 A16 16 0 0 0 13 9' }, ch);
-      el('ellipse', { class: 'sh', rx: 15, ry: 7.5, cy: 2 }, ch);   // shoulders, seen from above
-      el('circle', { class: 'hd', r: 6.2, cy: -1 }, ch);            // head, a little forward
-      if (!mine) {
-        const dx = meChair.x - p.x, dy = meChair.y - (p.y + 34);
-        let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
-        if (deg > 180) deg -= 360;                         // take the short way round
-        chairs.push({ ch, deg, d: Math.hypot(dx, dy) });
-      }
-    }
-    const tag = el('g', { class: 'youtag', transform: 'translate(' + (me.x + 22) + ' ' + (me.y + 46) + ')' });
-    el('rect', { width: 38, height: 19, rx: 5 }, tag);
-    el('text', { x: 19, y: 14, 'text-anchor': 'middle' }, tag).textContent = '@you';
-    const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const turn = () => { fig.classList.add('lit'); chairs.forEach(o => setTimeout(() => {
-      o.ch.style.transform = 'rotate(' + o.deg.toFixed(1) + 'deg)'; o.ch.classList.add('turned');
-    }, still ? 0 : o.d * 3.2)); };
-    const oio = new IntersectionObserver(es => { if (es[0].isIntersecting) { oio.disconnect(); setTimeout(turn, still ? 0 : 500); } }, { threshold: .35 });
-    oio.observe(fig);
-  })();
-
-  // Stage tabs ("The room" prism diagram + "#team chat") and Week 8 proof pills.
-  const prismPane = document.getElementById('prismPane');
-  const threadPane = document.getElementById('thread');
-  const stageTitle = document.getElementById('stageTitle');
-  document.querySelectorAll('[data-stage-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-stage-tab');
-      document.querySelectorAll('[data-stage-tab]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
-      if (mode === 'thread') {
-        prismPane.hidden = true;
-        threadPane.hidden = false;
-        stageTitle.textContent = '#team · a Tuesday in March 2027';
-      } else {
-        threadPane.hidden = true;
-        prismPane.hidden = false;
-        stageTitle.textContent = 'Fig. 01 · Noise in, proof out';
-      }
-    });
-  });
-
-  const PROOFS = {
-    timed: ['You time one real weekly task before and after, so the hours saved are measured, not guessed.', 'PROOF 01/03'],
-    rules: ['You write the rule sheet for your team: what AI never touches, and what a human checks every time.', 'PROOF 02/03'],
-    handover: ['In Week 6 a colleague runs your workflow without you in the room. What breaks gets fixed in Week 7.', 'PROOF 03/03']
-  };
-  const cap = document.getElementById('prismCaption');
-  document.querySelectorAll('[data-proof]').forEach(pill => {
-    pill.addEventListener('click', () => {
-      const k = pill.getAttribute('data-proof');
-      document.querySelectorAll('[data-proof]').forEach(p => p.classList.toggle('active', p === pill));
-      if (PROOFS[k] && cap) {
-        cap.querySelector('span').textContent = PROOFS[k][0];
-        cap.querySelector('code').textContent = PROOFS[k][1];
-      }
-    });
-  });
-})();
-</script>
-<script>
-// The field. One particle system behind the whole page: a storm of digital minds that,
-// as you scroll, falls into orbit around a single gold point. Raw WebGL, no libraries.
-(function () {
-  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const FINE = matchMedia('(pointer:fine)').matches;
-  const $ = id => document.getElementById(id);
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  const mix = (a, b, k) => a + (b - a) * k;
-
-  const cv = $('field'), sun = $('sun'), lamp = $('lamp'), prog = $('prog');
-  const claim = $('claim'), claimA = $('claimA'), claimB = $('claimB'), hudL = $('hudL'), hudR = $('hudR');
-  const aWords = claimA ? [...claimA.children] : [];
-  const wk = $('wk'), wkNum = $('wkNum'), wkN = $('wkN'), wkList = $('wkList');
-  const wkItems = wkList ? [...wkList.children] : [];
-  const marq = $('marq'), h1b = $('h1b'), endCore = $('endCore');
-  const zones = [...document.querySelectorAll('[data-f]')];
-
-  // marquee content: every phrase is a promise already made on this page
-  if (marq) {
-    const words = ['One task from your own job', 'Timed before and after', 'A written rule sheet', 'A colleague runs it without you', 'Dublin', 'London', 'Eight weeks'];
-    for (let pass = 0; pass < 2; pass++) words.forEach((w, i) => {
-      const sp = document.createElement('span'); sp.textContent = w; if (i % 3 === 1) sp.className = 'f';
-      const st = document.createElement('i'); st.textContent = '✦';
-      marq.append(sp, st);
-    });
-  }
-
-  let W = innerWidth, H = innerHeight, asp = W / H, dpr = Math.min(devicePixelRatio || 1, 1.75);
-  let gl = null, U = {};
-  try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) {}
-
-  const VS = `
-attribute vec4 aSeed;
-uniform float uT,uSt,uAsp,uDpr,uGain,uScroll,uR,uMk;
-uniform float wStorm,wOrbit,wCalm,wCore;
-uniform vec2 uC,uM;
-varying float vGold,vA,vStreak;
-const float TAU=6.2831853;
-void main(){
-  float s1=aSeed.x,s2=aSeed.y,s3=aSeed.z,s4=aSeed.w;
-  // storm: lanes of light racing left to right
-  float sp=0.25+s3*0.95;
-  float sx=fract(s1+uSt*sp);
-  vec2 pS=vec2((sx*2.0-1.0)*(uAsp+0.35),(s2*2.0-1.0)*1.06+0.045*sin(uT*0.7+s4*TAU+sx*7.0));
-  // orbit: a tilted disc, inner lanes faster, some particles gathered into rings
-  float rr=pow(s1,0.62);
-  float band=floor(rr*7.0)/7.0+0.5/7.0;
-  rr=mix(rr,band,step(0.5,s4)*0.72);
-  float r=(0.085+rr*0.80)*uR;
-  float ang=s2*TAU+uT*(0.035+0.085/(0.22+rr*rr*3.2));
-  float depth=sin(ang);
-  vec2 d=vec2(cos(ang)*r,depth*r*0.34+(s3-0.5)*0.03*uR);
-  float ca=cos(-0.30),sa=sin(-0.30);
-  vec2 pO=uC+vec2(ca*d.x-sa*d.y,sa*d.x+ca*d.y);
-  // calm: a slow field of stars with scroll parallax
-  float dz=0.3+s3*0.7;
-  vec2 pK=vec2((s1*2.0-1.0)*uAsp*1.05+0.02*sin(uT*0.2+s4*TAU),fract(s2+uScroll*0.07*dz+uT*0.004*dz)*2.3-1.15);
-  // core: a tight heart with rays streaming outward
-  float isRay=step(0.42,s4);
-  float ray=floor(s2*40.0)/40.0*TAU+0.25*sin(uT*0.1);
-  float cr=mix(0.02+s1*0.15,fract(s1+uT*0.045*(0.4+s3))*1.7,isRay);
-  float cang=mix(s2*TAU+uT*0.5,ray,isRay);
-  vec2 pC=uC+vec2(cos(cang),sin(cang))*cr;
-
-  vec2 p=pS*wStorm+pO*wOrbit+pK*wCalm+pC*wCore;
-  vec2 dm=p-uM; float md=dot(dm,dm);
-  p+=normalize(dm+vec2(1e-5))*uMk*0.11*exp(-md*9.0);
-  gl_Position=vec4(p.x/uAsp,p.y,0.0,1.0);
-
-  float front=depth*0.5+0.5;
-  float aS=(0.20+0.5*s3)*step(0.42,s4);
-  float aO=(0.20+0.62*front)*(0.5+0.5*s4);
-  float aK=(0.10+0.42*dz)*(0.6+0.4*sin(uT*(0.5+s4*1.5)+s1*40.0));
-  float aC=mix(0.85,(1.0-cr/1.7)*0.75,isRay);
-  vA=(aS*wStorm+aO*wOrbit+aK*wCalm+aC*wCore)*uGain;
-  float gO=smoothstep(0.62,0.05,rr)+step(0.93,s3)*0.6;
-  vGold=clamp(gO*wOrbit+step(0.9,s4)*wCalm+wCore*(0.75+0.25*s3)+step(0.985,s1)*wStorm,0.0,1.0);
-  float size=1.15+s4*2.3;
-  size*=mix(1.0,0.7+0.7*front,wOrbit);
-  size*=mix(1.0,0.5+dz,wCalm);
-  gl_PointSize=size*uDpr*mix(1.0,10.0+12.0*s3,wStorm);
-  vStreak=wStorm;
-}`;
-  const FS = `
-precision mediump float;
-varying float vGold,vA,vStreak;
-void main(){
-  vec2 q=gl_PointCoord*2.0-1.0;
-  float tail=mix(1.0,smoothstep(-1.0,0.7,q.x),vStreak);
-  q.y*=mix(1.0,11.0,vStreak);
-  float a=exp(-dot(q,q)*3.6)*tail*mix(1.0,0.6,vStreak)*vA;
-  if(a<0.004) discard;
-  vec3 col=mix(vec3(0.50,0.68,1.0),vec3(1.0,0.83,0.47),vGold);
-  gl_FragColor=vec4(col*a,1.0);
-}`;
-
-  let N = 0;
-  if (gl) {
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
-    const v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS), pr = gl.createProgram();
-    if (v && f) { gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); }
-    if (!v || !f || !gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; }
-    else {
-      gl.useProgram(pr);
-      N = W < 700 ? 9000 : ((navigator.hardwareConcurrency || 8) <= 4 ? 16000 : 28000);
-      const seeds = new Float32Array(N * 4);
-      for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(pr, 'aSeed');
-      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0);
-      ['uT', 'uSt', 'uAsp', 'uDpr', 'uGain', 'uScroll', 'uR', 'uMk', 'wStorm', 'wOrbit', 'wCalm', 'wCore', 'uC', 'uM']
-        .forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
-      gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-      gl.clearColor(3 / 255, 4 / 255, 26 / 255, 1);
-    }
-  }
-  if (!gl) cv.style.display = 'none';
-
-  function resize() {
-    W = innerWidth; H = innerHeight; asp = W / H; dpr = Math.min(devicePixelRatio || 1, 1.75);
-    if (gl) { cv.width = Math.round(W * dpr); cv.height = Math.round(cv.clientHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); }
-  }
-  addEventListener('resize', () => { resize(); if (RM) frame(performance.now()); });
-
-  // state eases toward a target chosen by what is on screen
-  const S = { storm: 0, orbit: 0, calm: 0, core: 0, cx: 0, cy: 0, R: 1, gain: 0, mk: 0 };
-  const T = { storm: 1, orbit: 0, calm: 0, core: 0, cx: 0, cy: 0, R: 1, gain: 1 };
-  let stormPhase = 0, stormSpeed = 0.5, tagOn = false;
-  const mouse = { x: 0, y: 0, lx: 0, ly: 0, on: false };
-
-  function target(now) {
-    const mid = H * 0.5, small = asp < 0.9;
-    let zone = null;
-    for (const z of zones) { const r = z.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { zone = z; break; } }
-    const f = zone ? zone.dataset.f : 'calm';
-    T.storm = T.orbit = T.calm = T.core = 0; stormSpeed = 0.5; let tag = false;
-    if (f === 'hero') {
-      // opening beat: the storm crosses the screen, then bends into orbit
-      const k = RM ? 1 : ss(700, 2400, now);
-      T.storm = 1 - k; T.orbit = k;
-      T.cx = small ? asp * 0.30 : asp * 0.50; T.cy = (small ? 0.50 : 0.36) + scrollY / H * 2; T.R = small ? 0.78 : 1.0; T.gain = small ? 0.8 : 1; tag = k > 0.9;
-      stormSpeed = 0.55;
-    } else if (f === 'claim') {
-      const r = claim.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - H), 0, 1), k = ss(0.40, 0.74, p);
-      T.storm = 1 - k; T.orbit = k; T.cx = 0; T.cy = 0.02; T.R = small ? 0.95 : 1.4; T.gain = 1;
-      stormSpeed = mix(0.62, 0.05, ss(0.25, 0.72, p));
-    } else if (f === 'weeks' && wkNum.offsetParent) {
-      const r = wkNum.getBoundingClientRect();
-      T.orbit = 1; T.cx = ((r.left + r.width / 2) / W * 2 - 1) * asp; T.cy = 1 - (r.top + r.height / 2) / H * 2; T.R = 0.66; T.gain = 0.5;
-    } else if (f === 'end') {
-      const r = endCore.getBoundingClientRect();
-      T.core = 1; T.cx = 0; T.cy = 1 - (r.top + r.height * 0.62) / H * 2; T.R = 1; T.gain = 1;
-    } else { T.calm = 1; T.gain = 0.55; }
-    if (tag !== tagOn) { tagOn = tag; sun.style.setProperty('--tag', tag ? 1 : 0); }
-  }
-
-  function choreo() {
-    const sy = scrollY, max = document.documentElement.scrollHeight - H;
-    prog.style.transform = 'scaleX(' + clamp(sy / max, 0, 1).toFixed(4) + ')';
-    // the claim scene
-    if (claim && !RM) {
-      const r = claim.getBoundingClientRect();
-      if (r.top < H && r.bottom > 0) {
-        const p = clamp(-r.top / (r.height - H), 0, 1);
-        const out = ss(0.34, 0.56, p);
-        claimA.style.opacity = (1 - out).toFixed(3);
-        claimA.style.filter = out > 0.01 ? 'blur(' + (out * 18).toFixed(1) + 'px)' : 'none';
-        aWords.forEach((w, i) => {
-          const e = ss(0.10 + i * 0.05, 0.60, p);
-          w.style.transform = 'translate3d(' + (e * e * (i + 1) * 0.22 * W).toFixed(1) + 'px,0,0) skewX(' + (-e * 16).toFixed(2) + 'deg)';
-        });
-        const inn = ss(0.56, 0.80, p);
-        claimB.style.opacity = inn.toFixed(3);
-        claimB.style.transform = 'scale(' + mix(1.35, 1, inn).toFixed(4) + ')';
-        claimB.style.filter = inn < 0.99 ? 'blur(' + ((1 - inn) * 22).toFixed(1) + 'px)' : 'none';
-        hudR.style.opacity = (1 - ss(0.05, 0.2, p)).toFixed(2);
-        hudL.style.opacity = (1 - ss(0.36, 0.5, p)).toFixed(2);
-      }
-    }
-    // the eight weeks
-    if (wkList) {
-      const r = wkList.getBoundingClientRect();
-      if (r.top < H && r.bottom > 0) {
-        const mid = H * 0.5; let best = 0, bd = 1e9;
-        wkItems.forEach((li, i) => { const q = li.getBoundingClientRect(), d = Math.abs(q.top + q.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
-        wkItems.forEach((li, i) => { li.classList.toggle('on', i === best); li.classList.toggle('done', i < best); });
-        wkList.style.setProperty('--wp', clamp((mid - r.top) / r.height, 0, 1).toFixed(4));
-        if (wkN && wkN.dataset.i !== String(best)) {
-          wkN.dataset.i = String(best);
-          if (RM) wkN.textContent = best + 1;
-          else { wkN.classList.add('flip'); setTimeout(() => { wkN.textContent = best + 1; wkN.classList.remove('flip'); }, 190); }
-        }
-      }
-    }
-  }
-
-  let last = 0, lastSY = scrollY, vel = 0, mx = 0;
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
-    target(now);
-    const k = RM ? 1 : 1 - Math.exp(-dt * 3.0);
-    for (const key of ['storm', 'orbit', 'calm', 'core', 'cx', 'cy', 'R', 'gain']) S[key] += (T[key] - S[key]) * k;
-    S.mk += ((mouse.on ? 1 : 0) - S.mk) * k;
-    stormPhase += dt * stormSpeed;
-    mouse.lx += (mouse.x - mouse.lx) * (RM ? 1 : 0.12); mouse.ly += (mouse.y - mouse.ly) * (RM ? 1 : 0.12);
-
-    const sy = scrollY; vel += ((sy - lastSY) - vel) * 0.2; lastSY = sy;
-    choreo();
-    if (marq && !RM) {
-      const half = marq.scrollWidth / 2;
-      mx = (mx + dt * 46 + Math.abs(vel) * 0.45) % half;
-      marq.style.transform = 'translate3d(' + (-mx).toFixed(1) + 'px,0,0) skewX(' + clamp(-vel * 0.35, -9, 9).toFixed(2) + 'deg)';
-    }
-
-    const sx = (S.cx / asp * 0.5 + 0.5) * W, syy = (0.5 - S.cy * 0.5) * H;
-    sun.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + syy.toFixed(1) + 'px,0)';
-    sun.style.opacity = clamp((S.orbit * S.orbit * 0.95 + S.core) * S.gain, 0, 1).toFixed(3);
-    if (FINE && !RM) lamp.style.transform = 'translate3d(' + mouse.lx.toFixed(1) + 'px,' + mouse.ly.toFixed(1) + 'px,0)';
-
-    if (gl) {
-      const t = RM ? 20 : now / 1000;
-      gl.uniform1f(U.uT, t); gl.uniform1f(U.uSt, RM ? 3.3 : stormPhase); gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uDpr, dpr);
-      gl.uniform1f(U.uGain, S.gain); gl.uniform1f(U.uScroll, sy / H); gl.uniform1f(U.uR, S.R); gl.uniform1f(U.uMk, FINE ? S.mk : 0);
-      gl.uniform1f(U.wStorm, S.storm); gl.uniform1f(U.wOrbit, S.orbit); gl.uniform1f(U.wCalm, S.calm); gl.uniform1f(U.wCore, S.core);
-      gl.uniform2f(U.uC, S.cx, S.cy);
-      gl.uniform2f(U.uM, (mouse.lx / W * 2 - 1) * asp, 1 - mouse.ly / H * 2);
-      gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, N);
-    }
-    if (!RM) requestAnimationFrame(frame);
-  }
-
-  // pointer: cursor light, a bubble in the field, spotlight on cards, kinetic weight on the headline
-  if (FINE) {
-    addEventListener('pointermove', e => {
-      mouse.x = e.clientX; mouse.y = e.clientY;
-      if (!mouse.on) { mouse.on = true; mouse.lx = mouse.x; mouse.ly = mouse.y; lamp.style.opacity = 1; }
-      const c = e.target.closest && e.target.closest('.card,.step,.keep,.tile,.city-card');
-      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
-      if (h1b && !RM && document.body.classList.contains('settled') && scrollY < H) h1b.style.setProperty('--wg', Math.round(mix(380, 760, e.clientX / W)));
+  /* hero parallax on pointer (desktop) */
+  const art = $("#heroArt");
+  if (!RM && matchMedia("(pointer:fine)").matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    addEventListener("pointermove", e => {
+      if (scrollY > innerHeight) return;
+      tx = (e.clientX / innerWidth - .5) * -18; ty = (e.clientY / innerHeight - .5) * -10;
+      if (!raf) raf = requestAnimationFrame(step);
     }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => { mouse.on = false; lamp.style.opacity = 0; });
-    if (!RM) document.querySelectorAll('.btn-gold').forEach(b => {
-      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.28).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.4).toFixed(1) + 'px)'; });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
+    function step() {
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      art.style.transform = `translate3d(${cx.toFixed(2)}px,${cy.toFixed(2)}px,0)`;
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .05 ? requestAnimationFrame(step) : 0;
+    }
   }
 
-  resize();
-  if (RM) { addEventListener('scroll', () => frame(performance.now()), { passive: true }); frame(performance.now()); }
-  else requestAnimationFrame(frame);
+  /* pointer glow on cards */
+  $$(".glass").forEach(g => g.addEventListener("pointermove", e => {
+    const r = g.getBoundingClientRect();
+    g.style.setProperty("--mx", (e.clientX - r.left) + "px"); g.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true }));
 
-  // orchestrated reveal
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    document.body.classList.add('ready');
-    if (h1b) h1b.style.setProperty('--wg', 560);
-    setTimeout(() => { document.body.classList.add('settled'); if (h1b) h1b.style.transitionDuration = '.5s'; }, 2200);
-  }));
+  /* reveal once */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".rv").forEach(el => io.observe(el));
+
+  /* signature moment: the sentence types, then its letters lift into a bridge */
+  const S = "make my weekly client update from the project sheet";
+  const sent = $("#sentence"), bridge = $("#bridge");
+  const chars = [...S].map(c => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? " " : c; s.style.visibility = "hidden"; s.setAttribute("aria-hidden", "true"); sent.appendChild(s); return s; });
+  const caret = document.createElement("span"); caret.className = "caret"; caret.setAttribute("aria-hidden", "true"); sent.appendChild(caret);
+  function buildArc() {
+    const stage = bridge.getBoundingClientRect();
+    const deck = $(".deck").getBoundingClientRect();
+    const x0 = deck.left - stage.left, w = deck.width, yb = deck.top - stage.top + deck.height * .95, peak = deck.height * 1.05;
+    chars.forEach((s, i) => {
+      const t = (i + .5) / chars.length;
+      const r = s.getBoundingClientRect();
+      const ox = r.left - stage.left + r.width / 2, oy = r.top - stage.top + r.height / 2;
+      const x = x0 + w * t, y = yb - 4 * peak * t * (1 - t) * .5 - deck.height * .05;
+      const ang = Math.atan2(-4 * peak * .5 * (1 - 2 * t), w) * 180 / Math.PI;
+      s.style.transform = `translate(${(x - ox).toFixed(1)}px,${(y - oy).toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`;
+      s.style.transitionDelay = (i * 18) + "ms";
+    });
+    bridge.classList.add("built");
+  }
+  function typeIt() {
+    if (RM) { chars.forEach(c => c.style.visibility = "visible"); buildArc(); return; }
+    let i = 0;
+    const tick = () => { if (i < chars.length) { chars[i++].style.visibility = "visible"; setTimeout(tick, 34 + Math.random() * 40); } else setTimeout(buildArc, 650); };
+    tick();
+  }
+  const bio = new IntersectionObserver(es => { if (es[0].isIntersecting) { bio.disconnect(); setTimeout(typeIt, 250); } }, { threshold: .6 });
+  bio.observe(bridge);
+  let rz; addEventListener("resize", () => { if (!bridge.classList.contains("built")) return; clearTimeout(rz); rz = setTimeout(() => { chars.forEach(c => { c.style.transition = "none"; c.style.transform = ""; }); requestAnimationFrame(() => { buildArc(); requestAnimationFrame(() => chars.forEach(c => c.style.transition = "")); }); }, 150); });
+
+  /* the team chat: messages arrive one by one, with typing dots between */
+  const msgs = $$(".msg"), typing = $("#typing");
+  typing.style.visibility = "hidden";
+  const cio = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return; cio.disconnect();
+    if (RM) { msgs.forEach(m => m.classList.add("on")); return; }
+    let i = 0;
+    const next = () => {
+      if (i >= msgs.length) { typing.style.visibility = "hidden"; return; }
+      typing.style.visibility = "visible";
+      setTimeout(() => { typing.style.visibility = "hidden"; msgs[i++].classList.add("on"); setTimeout(next, 380); }, i ? 900 : 500);
+    };
+    next();
+  }, { threshold: .45 });
+  cio.observe($("#chat"));
+
+  /* the demo tool */
+  const D = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
+  const today = D(2027, 1, 18);
+  const tasks = [
+    { t: "Homepage design signed off", due: D(2027, 1, 13), done: true, who: "us" },
+    { t: "Staff photos from the practice", due: D(2027, 1, 15), done: false, who: "you" },
+    { t: "Opening hours and prices", due: D(2027, 1, 19), done: false, who: "you" },
+    { t: "Booking widget tested", due: D(2027, 1, 22), done: false, who: "us" },
+    { t: "Launch checklist", due: D(2027, 1, 29), done: false, who: "us" },
+  ];
+  const fmt = d => d.toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const rowsEl = $("#rows"), draftEl = $("#draft");
+  let last = [];
+  function render(changed) {
+    rowsEl.innerHTML = "";
+    tasks.forEach((k, i) => {
+      const late = !k.done && k.due < today;
+      const r = document.createElement("div"); r.className = "row" + (k.done ? " done" : "") + (late ? " late" : "");
+      r.innerHTML = `<button class="ck" aria-label="${k.done ? "Mark not done" : "Mark done"}: ${k.t}" aria-pressed="${k.done}"></button><span class="t">${k.t}</span><span class="d">${late ? "overdue · " : ""}${fmt(k.due)}</span><button class="push" aria-label="Push ${k.t} back a week">+1 week</button>`;
+      r.querySelector(".ck").onclick = () => { k.done = !k.done; render(i); };
+      r.querySelector(".push").onclick = () => { k.due = new Date(k.due.getTime() + 7 * 864e5); render(i); };
+      rowsEl.appendChild(r);
+    });
+    const done = tasks.filter(k => k.done), late = tasks.filter(k => !k.done && k.due < today), next = tasks.filter(k => !k.done && k.due >= today).sort((a, b) => a.due - b.due);
+    const lines = ["Hi Aoife, here's this week's update on the booking site."];
+    lines.push(done.length ? "Done: " + done.map(k => k.t.toLowerCase()).join("; ") + "." : "Nothing signed off yet this week.");
+    if (late.length) lines.push("Overdue: " + late.map(k => `${k.t.toLowerCase()} (due ${fmt(k.due)}${k.who === "you" ? ", with your team" : ", with us"})`).join("; ") + ".");
+    else lines.push("Nothing is overdue. We're on track.");
+    if (next.length) lines.push("Coming up: " + next.slice(0, 3).map(k => `${k.t.toLowerCase()} by ${fmt(k.due)}`).join("; ") + ".");
+    lines.push("Kind regards, Maeve");
+    draftEl.innerHTML = lines.map((l, i) => `<p class="${changed !== undefined && last[i] !== l ? "flash" : ""}">${l}</p>`).join("");
+    last = lines;
+  }
+  render();
+
+  /* fares, clock and seats from the worker */
+  function applyInfo() {
+    const f = info.fare;
+    $$(".fare").forEach(c => {
+      const k = c.dataset.fare;
+      c.classList.toggle("now", k === f);
+      c.classList.toggle("past", f === "standard" && k === "early");
+    });
+    const cents = f ? info.fares[f].cents : info.fares.standard.cents;
+    $$("[data-fare-now]").forEach(e => e.textContent = "From " + eur(cents));
+    $$("[data-fare-label]").forEach(e => e.textContent = (f === "early" ? "Early, " : "Standard, ") + eur(cents));
+    const end = Date.parse(f === "early" ? info.earlyEnds : info.doorsClose);
+    const clock = $("#clock");
+    const tick = () => {
+      const ms = end - Date.now();
+      if (!f || ms <= 0) { clock.innerHTML = `<span>Doors are closed for January. Request a place and you'll hear first about the next cohort.</span>`; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+      const what = f === "early" ? `The ${eur(info.fares.early.cents)} fare ends in` : "Doors close in";
+      const seats = info.seatsLeft <= 8 ? ` · <b>${info.seatsLeft} of ${info.seats} seats left</b>` : ` · ${info.seats} seats; a further 13 open only if those fill`;
+      clock.innerHTML = `<span>${what} <b>${d} days ${h} h ${m} min</b>${seats}</span>`;
+    };
+    tick(); clearInterval(applyInfo.t); applyInfo.t = setInterval(tick, 30000);
+  }
+  applyInfo();
+  fetch(API + "/info").then(r => r.json()).then(j => { if (j && j.fares) { info = j; applyInfo(); } }).catch(() => {});
+
+  /* attribution: ?ref= and utm_source stay with the visitor for 60 days */
+  const qs = new URLSearchParams(location.search);
+  try {
+    const ref = qs.get("ref"), src = qs.get("utm_source") || qs.get("src");
+    if (ref) localStorage.setItem("build_ref", JSON.stringify({ v: ref, t: Date.now() }));
+    if (src) localStorage.setItem("build_src", JSON.stringify({ v: src, t: Date.now() }));
+  } catch (e) {}
+  const kept = k => { try { const o = JSON.parse(localStorage.getItem(k)); return o && Date.now() - o.t < 60 * 864e5 ? o.v : ""; } catch (e) { return ""; } };
+
+  /* request form */
+  const form = $("#form"), err = $("#err"), send = $("#send");
+  let lastReq = null;
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.textContent = "";
+    const fd = new FormData(form);
+    const body = Object.fromEntries(fd.entries());
+    body.liveSession = fd.get("liveSession") === "on";
+    body.fare = body.fare === "flex" ? "flex" : info.fare;
+    body.ref = kept("build_ref"); body.source = kept("build_src") || document.referrer.replace(/^https?:\/\//, "").split("/")[0];
+    if (!body.name.trim()) { err.textContent = "Please add your name."; $("#fn").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) { err.textContent = "Please check your email address."; $("#fe").focus(); return; }
+    send.disabled = true; send.firstChild.textContent = "Sending ";
+    try {
+      const r = await fetch(API + "/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+      lastReq = body; success(j, body);
+    } catch (x) {
+      err.textContent = x.message === "Failed to fetch" ? "No connection. Check your internet and try again." : x.message;
+      send.disabled = false; send.firstChild.textContent = "Request my place ";
+    }
+  });
+  function success(j, body) {
+    const pl = $(".plank"); pl.innerHTML = "";
+    [14, 20, 26, 31, 35, 38, 40, 38, 35, 31, 26, 20, 14].forEach((h, i) => { const s = document.createElement("i"); s.style.setProperty("--h", h + "px"); s.style.animationDelay = (i * 45) + "ms"; pl.appendChild(s); });
+    const first = body.name.trim().split(/\s+/)[0].replace(/[<>&"]/g, "");
+    if (j.nci) {
+      $("#doneT").innerHTML = `Thanks, <em>${first}</em>.`;
+      $("#doneP").textContent = "This first group is for people outside current NCI programmes. We've noted your interest.";
+      $("#doneL1").style.display = "none";
+    } else {
+      $("#doneT").innerHTML = `${first}, your place is <em>requested</em>.`;
+      if (body.l1 === "have") { $("#doneP").textContent = "Victor will reply personally with the dates and your seat link. You already have Level 1, so you're ready."; $("#doneL1").style.display = "none"; }
+      if (info.checkoutOpen) $("#payNow").style.display = "block";
+      if (body.payer !== "me") $("#boss").style.display = "block";
+    }
+    form.classList.add("ok"); $("#done").focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+  }
+  $("#payBtn").addEventListener("click", async () => {
+    const b = $("#payBtn"); b.disabled = true; b.firstChild.textContent = "Opening secure checkout ";
+    try {
+      const r = await fetch(API + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: lastReq.email, name: lastReq.name, fare: lastReq.fare === "flex" ? "flex" : "now" }) });
+      const j = await r.json();
+      if (j.checkoutUrl) { location.href = j.checkoutUrl; return; }
+      throw new Error(j.closed ? "Payments open in Victor's reply." : (j.error || "Checkout could not start."));
+    } catch (x) { b.firstChild.textContent = x.message + " "; }
+  });
+  $("#copyBoss").addEventListener("click", async () => {
+    const f = info.fare, std = eur(info.fares.standard.cents), now = eur(f ? info.fares[f].cents : info.fares.standard.cents);
+    const task = (lastReq && lastReq.task.trim()) ? ` I'd bring this task from our work: ${lastReq.task.trim()}` : "";
+    const txt = `Hi,\n\nI'd like to join "In 2027, be the AI person", a live online course from AI Badge: eight weekly evening sessions starting late January 2027, where people who aren't developers build one working tool for their own job with an AI agent and put it on a live link.${task}\n\nThe fee is ${now}${f === "early" ? ` (the early fare, until 3 January; ${std} after)` : ""}, with a full refund until the day after the second session, and an invoice can be made out to the company. Would our training budget cover it?\n\nDetails: https://aibadge.fiveinnolabs.com/be-the-AI-person/\n\nThanks`;
+    try { await navigator.clipboard.writeText(txt); $("#copyBoss").textContent = "Copied. Paste it into an email"; }
+    catch (e) { prompt("Copy this note:", txt); }
+  });
+
+  /* back from Stripe */
+  const banner = $("#banner");
+  const show = h => { banner.innerHTML = h; banner.classList.add("show"); setTimeout(() => banner.classList.remove("show"), 12000); };
+  if (qs.get("paid")) {
+    fetch(API + "/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId: qs.get("paid") }) })
+      .then(r => r.json()).then(j => show(j.paid ? `<b>Your seat is confirmed.</b> A receipt is on its way from Stripe, and Victor will be in touch with the joining details.` : `We couldn't confirm the payment yet. If you were charged, email victor@fiveinnolabs.com and it will be sorted the same day.`))
+      .catch(() => show(`We couldn't reach the server to confirm. If you were charged, email victor@fiveinnolabs.com.`));
+    history.replaceState(null, "", location.pathname);
+  } else if (qs.get("cancelled")) { show(`No payment was taken. Your fare is kept in Victor's reply.`); history.replaceState(null, "", location.pathname + "#seat"); }
 })();
-
 </script>
 </body>
 </html>
