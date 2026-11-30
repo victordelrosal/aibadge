@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- AI Badge design system (from /be-the-AI-person/: navy and paper, Fraunces with gold italic, Jost, Plex) carrying
      the SAIBL DEL hub's ideas: progress strip, ring and whose-move cards, week cards that open into a sheet, one thread. -->
 <style>
@@ -83,7 +83,7 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 .hero{padding:0;min-height:min(860px,96vh);display:flex;align-items:center;overflow:hidden}
 .hero .art{position:absolute;inset:0;background:url(/build/art/hero-1600.webp) 70% 50%/cover no-repeat}
 .hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,34,.96) 0%,rgba(5,8,34,.82) 40%,rgba(5,8,34,.25) 75%,rgba(5,8,34,.45)),linear-gradient(180deg,transparent 60%,var(--bg))}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:end;padding:120px 0 170px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:56px;align-items:end;padding:120px 0 170px}
 .chip{display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;border:1px solid rgba(227,200,120,.4);background:rgba(5,8,34,.5);font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:26px}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .hero h1{font-size:clamp(50px,8vw,96px);line-height:.98}
@@ -183,8 +183,8 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 .rules div b{display:block;font:600 16px var(--disp);color:var(--ink);margin-bottom:6px}
 @media (max-width:860px){.rules{grid-template-columns:1fr}}
 
-/* the fee: course-page price cards, three ways to pay */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+/* the fee: course-page price cards, two ways to pay */
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
 .plan{--c:var(--c1);position:relative;isolation:isolate;overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;padding:28px 28px 26px;border-radius:24px;
   background:var(--glassbg);border:1px solid var(--card-b);color:var(--ink);font:inherit;transition:transform .2s cubic-bezier(.34,1.4,.5,1),border-color .25s,box-shadow .25s}
 .plan::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--c),.9),transparent);opacity:.5;transition:opacity .25s}
@@ -270,6 +270,21 @@ footer span:last-child{margin-left:auto}
 @media (max-width:860px){.hero{min-height:0}.hero .wrap{grid-template-columns:1fr;gap:30px;padding:48px 0 150px}
   .portrait{order:-1;width:168px;aspect-ratio:4/5}.portrait b{font-size:20px}.portrait span{font-size:12px}.portrait figcaption{left:14px;right:12px;bottom:12px}.hero h1{font-size:clamp(46px,13vw,66px)}.chip{font-size:10.5px;letter-spacing:.12em}}
 @media (max-width:560px){.facts div{padding:16px 16px 18px}.facts b{font-size:19px}.cta a{flex:1 1 100%;justify-content:center}}
+/* Arial for about 90% of the text (Victor, 30 Nov 2026); IBM Plex Mono stays only on the small labels */
+:root{--serif:Arial,"Helvetica Neue",Helvetica,sans-serif;--disp:Arial,"Helvetica Neue",Helvetica,sans-serif;--body:Arial,"Helvetica Neue",Helvetica,sans-serif}
+h1,h2{font-weight:700;letter-spacing:-.025em;font-variation-settings:normal}
+h1 em,h2 em{font-weight:700}
+.facts b,.portrait b,.build h3,.sheet h3,.hard b,.steps i,.ringn{font-weight:700;letter-spacing:-.01em}
+.amt{font-weight:700;letter-spacing:-.03em}.amt small{font-weight:400}
+.wk h3,.move b,.rules div b,.keeps b,.brand b,.msg b{font-weight:700}
+/* round portrait like a LinkedIn profile, smaller, caption below (Victor, 30 Nov 2026) */
+.portrait{aspect-ratio:auto;overflow:visible;border-radius:0;box-shadow:none;text-align:center;align-self:center}
+.portrait::after{display:none}
+.portrait img{width:184px;height:184px;margin:0 auto;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(227,200,120,.85),0 0 0 9px rgba(5,8,34,.55),0 24px 60px rgba(0,0,0,.55)}
+.portrait figcaption{position:static;margin-top:20px}
+.portrait b{font-size:22px}
+@media (max-width:860px){.portrait{width:auto!important;aspect-ratio:auto!important;display:flex;align-items:center;gap:16px;text-align:left}
+  .portrait img{width:96px;height:96px;margin:0;flex:none}.portrait figcaption{margin:0}.portrait b{font-size:20px}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
@@ -383,7 +398,7 @@ footer span:last-child{margin-left:auto}
   <section id="fee">
     <div class="wrap">
       <p class="k rv">The fee</p>
-      <h2 class="rv">One fee, <em>three ways</em> to pay.</h2>
+      <h2 class="rv">One fee, <em>two ways</em> to pay.</h2>
       <p class="lede rv">The same eight weeks whichever you choose. Paying in full saves you €140.</p>
       <div class="plans rv" role="radiogroup" aria-label="How you'd like to pay">
         <button class="plan" type="button" role="radio" aria-checked="true" data-plan="full" data-amt="3860" style="--c:var(--c1)">
@@ -391,7 +406,7 @@ footer span:last-child{margin-left:auto}
           <span class="amt"><sup>€</sup>3,860</span>
           <span class="sub"><s>€4,000</s> · 3.5% off</span>
           <span class="rail"><i style="--d:0"></i></span>
-          <span class="when">One payment, before week 1</span>
+          <span class="when">One payment, on acceptance</span>
           <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>
         </button>
         <button class="plan" type="button" role="radio" aria-checked="false" data-plan="half" data-amt="2000" style="--c:var(--c3)">
@@ -399,15 +414,7 @@ footer span:last-child{margin-left:auto}
           <span class="amt"><sup>€</sup>2,000<small>+ €2,000</small></span>
           <span class="sub">€4,000 in total</span>
           <span class="rail"><i style="--d:0"></i><em></em><i style="--d:1"></i></span>
-          <span class="when">Before week 1, then at week 5</span>
-          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>
-        </button>
-        <button class="plan" type="button" role="radio" aria-checked="false" data-plan="spread" data-amt="2000" style="--c:var(--c4)">
-          <span class="pk">Spread it</span><span class="badge soft">Same total</span>
-          <span class="amt"><sup>€</sup>2,000<small>+ 4 × €500</small></span>
-          <span class="sub">€4,000 in total</span>
-          <span class="rail"><i style="--d:0"></i><em></em><i class="s" style="--d:1"></i><em></em><i class="s" style="--d:2"></i><em></em><i class="s" style="--d:3"></i><em></em><i class="s" style="--d:4"></i></span>
-          <span class="when">Before week 1, then €500 a month for four months</span>
+          <span class="when">On acceptance, then Wednesday 30 December</span>
           <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>
         </button>
       </div>
@@ -492,11 +499,10 @@ document.addEventListener('click', e => { const o = e.target.closest('[data-open
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
 $('#sheetClose').onclick = closeS; $('#veil').onclick = closeS;
 
-/* three ways to pay: by Revolut or bank transfer, no card fees; Victor sends the request with the agreement */
+/* two ways to pay: by Revolut or bank transfer, no card fees; Victor sends the request with the agreement */
 const NOTE = {
-  full: 'One transfer of €3,860 by Revolut or bank transfer, before week 1. All in: no VAT or extras on top.',
-  half: '€2,000 before week 1 and €2,000 at week 5, by Revolut or bank transfer. All in: no VAT or extras on top.',
-  spread: '€2,000 before week 1, then a €500 standing order for four months, by Revolut or bank transfer. All in.' };
+  full: 'One transfer of €3,860 by Revolut or bank transfer, on acceptance. All in: no VAT or extras on top.',
+  half: '€2,000 on acceptance and €2,000 on Wednesday 30 December, by Revolut or bank transfer. All in: no VAT or extras on top.' };
 let plan = 'full', shown = 3860, raf = 0;
 $('#payNote').textContent = NOTE.full;
 function rollTo(v) {
@@ -513,7 +519,7 @@ document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click'
 }));
 document.querySelector('.plans').addEventListener('keydown', e => {
   const all = [...document.querySelectorAll('[data-plan]')], i = all.findIndex(x => x.dataset.plan === plan);
-  const j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % 3 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + 2) % 3 : -1;
+  const j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % all.length : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + all.length - 1) % all.length : -1;
   if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
 });
 $('#payGo').addEventListener('click', () => toast('Noted. Victor sends your payment details with the agreement. Nothing is charged here.'));
