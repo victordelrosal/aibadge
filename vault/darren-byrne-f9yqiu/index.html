@@ -558,11 +558,11 @@ $('#sheetClose').onclick = closeS; $('#veil').onclick = closeS;
 
 /* two ways to pay: by Revolut or bank transfer, no card fees; Victor sends the request with the agreement */
 const NOTE = {
-  full: 'One Revolut transfer of €3,860 on acceptance, no fees either side. No Revolut? A bank transfer works too. All in: no VAT or extras on top.',
+  full: 'Opens my Revolut page (@victordelrosal) with €3,860 filled in: pay from your Revolut app, free between Revolut accounts, or by card there. All in: no VAT or extras on top.',
   half: 'By card through Stripe: €2,000 today, and the second €2,000 taken from the same card on Wednesday 30 December. All in: no VAT or extras on top.' };
 /* where each option pays: full by Revolut (revolut.me link), half and half by Stripe (Payment Link that saves the card;
    the 30 December charge is scheduled from the DarrenByrne stripe/ scripts). Empty until the links exist. */
-const PAY = { full: '', half: '' };
+const PAY = { full: 'https://revolut.me/victordelrosal?amount=386000&currency=EUR', half: '' };
 const VIA = { full: ['Pay', 'with Revolut'], half: ['Pay', 'today by card'] };
 let plan = 'full', shown = 3860, raf = 0;
 $('#payNote').textContent = NOTE.full;
