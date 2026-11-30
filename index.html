@@ -6,17 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Badge: Get good at AI, then prove it</title>
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://aibadge.fiveinnolabs.com/">
+<meta property="og:url" content="https://aibadge.app/">
 <meta property="og:site_name" content="AI Badge">
 <meta property="og:title" content="AI Badge: Get good at AI, then prove it">
 <meta property="og:description" content="Short video tutorials for working professionals. Build something real in each one, submit it, and earn a signed credential anyone can verify. Level 1 is free for everyone.">
-<meta property="og:image" content="https://aibadge.fiveinnolabs.com/assets/img/og-aibadge.jpg">
+<meta property="og:image" content="https://aibadge.app/assets/img/og-aibadge.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Badge: Get good at AI, then prove it">
 <meta name="twitter:description" content="Short video tutorials, real exercises, and a signed credential anyone can verify. Level 1 is free for everyone.">
-<meta name="twitter:image" content="https://aibadge.fiveinnolabs.com/assets/img/og-aibadge.jpg">
+<meta name="twitter:image" content="https://aibadge.app/assets/img/og-aibadge.jpg">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="description" content="A self-paced path to AI fluency for the future of work. Learn through beautiful tutorials, submit your real work, and earn a verifiable AI Badge cert when it meets the bar. Level 1 is free for everyone.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%231a1a4e'/><stop offset='100%25' stop-color='%23243b8e'/></linearGradient></defs><polygon points='50,3 93,28 93,72 50,97 7,72 7,28' fill='url(%23g)' rx='6'/><text x='50' y='58' text-anchor='middle' font-family='-apple-system,sans-serif' font-size='36' font-weight='700' fill='white'>AI</text></svg>">
@@ -5401,7 +5401,7 @@ const slide=document.getElementById('hero');
 const stage=slide.querySelector('.aib-stage'), canvas=stage.querySelector('canvas'), img=stage.querySelector(':scope > img'), cert=stage.querySelector('.aib-cert');
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Clicking the badge must not advance the deck (reckoning.js advances on stage click).
-   Clicking the certificate side opens aibadge.fiveinnolabs.com in a new tab. */
+   Clicking the certificate side opens aibadge.app in a new tab. */
 const certShowing=()=>getComputedStyle(cert).visibility==='visible';
 stage.addEventListener('click',e=>{if(certShowing())window.open('https://certs.fiveinnolabs.com/y5u85','_blank','noopener');});
 stage.addEventListener('pointerenter',()=>{if(!stage.classList.contains('aib-3d'))stage.classList.add('aib-flat-flip');});
@@ -8192,7 +8192,7 @@ try{
             var gcalParams = new URLSearchParams({
               action: 'TEMPLATE', text: 'AI Badge Coaching',
               dates: gcalStart + '/' + gcalEnd,
-              details: 'AI Badge coaching session with Victor del Rosal.\n20 minutes. Meeting link sent before your first session.\n\nhttps://aibadge.fiveinnolabs.com',
+              details: 'AI Badge coaching session with Victor del Rosal.\n20 minutes. Meeting link sent before your first session.\n\nhttps://aibadge.app',
               recur: 'RRULE:FREQ=WEEKLY;COUNT=6', ctz: 'Europe/Dublin'
             });
             var gcBtn = document.getElementById('gcalBtn');

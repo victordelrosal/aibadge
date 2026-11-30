@@ -1,0 +1,5 @@
+name = "aibadge-old-domain-redirect"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "aibadge.fiveinnolabs.com", custom_domain = true }]

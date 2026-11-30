@@ -494,7 +494,7 @@ async function registerNciAccessRequest(opts) {
    quarantined the verification emails. Kept in code in case we revive it.
    -------------------------------------------------------------------------- */
 
-const NCI_SIGNIN_RETURN_URL = "https://aibadge.fiveinnolabs.com/verify.html";
+const NCI_SIGNIN_RETURN_URL = "https://aibadge.app/verify.html";
 const NCI_EMAIL_STORAGE_KEY = "aibadge.nciSignInEmail";
 
 async function sendNciSignInLink(email) {

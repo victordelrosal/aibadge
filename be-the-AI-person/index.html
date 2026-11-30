@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="In 2027, be the AI person">
 <meta property="og:description" content="Eight live evenings from late January 2027. You ship one working tool for your own job, and your team starts asking you first.">
-<meta property="og:url" content="https://aibadge.fiveinnolabs.com/be-the-AI-person/">
-<meta property="og:image" content="https://aibadge.fiveinnolabs.com/build/art/og-batp.jpg">
+<meta property="og:url" content="https://aibadge.app/be-the-AI-person/">
+<meta property="og:image" content="https://aibadge.app/build/art/og-batp.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="In 2027, be the AI person">
-<meta name="twitter:image" content="https://aibadge.fiveinnolabs.com/build/art/og-batp.jpg">
+<meta name="twitter:image" content="https://aibadge.app/build/art/og-batp.jpg">
 <link rel="icon" href="../assets/img/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="../build/art/hero-1600.webp" imagesrcset="../build/art/hero-1600.webp 1600w, ../build/art/hero-2400.webp 2400w" imagesizes="100vw">
@@ -1019,7 +1019,7 @@ footer a{color:var(--ink2)}
   const copyNote = async (btn) => {
     const f = info.fare, std = eur(info.fares.standard.cents), now = eur(f ? info.fares[f].cents : info.fares.standard.cents);
     const task = (lastReq && lastReq.task.trim()) ? ` I'd bring this task from our work: ${lastReq.task.trim()}` : "";
-    const txt = `Hi,\n\nI'd like to join "In 2027, be the AI person", a live online course from AI Badge: eight weekly evening sessions starting late January 2027, where people who aren't developers build one working tool for their own work with an AI agent and put it on a live link.${task}\n\nThe fee is ${now}${f === "early" ? ` (the early fare, until 3 January; ${std} after)` : ""}, with a full refund until the day after the second session, and one invoice can cover several people; requests made by 3 January keep the €295 price. Would our training budget cover it?\n\nDetails: https://aibadge.fiveinnolabs.com/be-the-AI-person/\n\nThanks`;
+    const txt = `Hi,\n\nI'd like to join "In 2027, be the AI person", a live online course from AI Badge: eight weekly evening sessions starting late January 2027, where people who aren't developers build one working tool for their own work with an AI agent and put it on a live link.${task}\n\nThe fee is ${now}${f === "early" ? ` (the early fare, until 3 January; ${std} after)` : ""}, with a full refund until the day after the second session, and one invoice can cover several people; requests made by 3 January keep the €295 price. Would our training budget cover it?\n\nDetails: https://aibadge.app/be-the-AI-person/\n\nThanks`;
     try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied. Paste it into an email"; }
     catch (e) { prompt("Copy this note:", txt); }
   };
