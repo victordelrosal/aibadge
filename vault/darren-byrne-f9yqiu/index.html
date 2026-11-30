@@ -214,7 +214,7 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 .plan[aria-checked="true"] .tick{transform:scale(1)}
 .paybar{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:26px 0 0}
 .paybar .gbtn{height:60px;padding:0 30px;font-size:17px}
-.paybar .gbtn b{font-weight:600;display:inline-block;min-width:4.3ch;font-variant-numeric:tabular-nums}
+.paybar .gbtn i{font-style:normal}.paybar .gbtn b{font-weight:600;display:inline-block;min-width:4.3ch;font-variant-numeric:tabular-nums}
 .paybar .gbtn{position:relative;overflow:hidden}
 .paybar .gbtn::after{content:"";position:absolute;top:-40%;bottom:-40%;width:30%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-160%) skewX(-14deg);pointer-events:none}
 .paybar .gbtn.glint::after{transition:transform .7s cubic-bezier(.3,.7,.2,1);transform:translateX(480%) skewX(-14deg)}
@@ -419,7 +419,7 @@ h1 em,h2 em{font-weight:700}
         </button>
       </div>
       <div class="paybar">
-        <button class="gbtn" id="payGo" type="button"><span>Choose <b id="payAmt">€3,860</b></span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        <button class="gbtn" id="payGo" type="button"><span><i id="payVerb">Pay</i> <b id="payAmt">€3,860</b> <i id="payVia">with Revolut</i></span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
         <p class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span id="payNote"></span></p>
       </div>
       <div class="keeps">
@@ -501,8 +501,12 @@ $('#sheetClose').onclick = closeS; $('#veil').onclick = closeS;
 
 /* two ways to pay: by Revolut or bank transfer, no card fees; Victor sends the request with the agreement */
 const NOTE = {
-  full: 'One transfer of €3,860 by Revolut or bank transfer, on acceptance. All in: no VAT or extras on top.',
-  half: '€2,000 on acceptance and €2,000 on Wednesday 30 December, by Revolut or bank transfer. All in: no VAT or extras on top.' };
+  full: 'One Revolut transfer of €3,860 on acceptance, no fees either side. No Revolut? A bank transfer works too. All in: no VAT or extras on top.',
+  half: 'By card through Stripe: €2,000 today, and the second €2,000 taken from the same card on Wednesday 30 December. All in: no VAT or extras on top.' };
+/* where each option pays: full by Revolut (revolut.me link), half and half by Stripe (Payment Link that saves the card;
+   the 30 December charge is scheduled from the DarrenByrne stripe/ scripts). Empty until the links exist. */
+const PAY = { full: '', half: '' };
+const VIA = { full: ['Pay', 'with Revolut'], half: ['Pay', 'today by card'] };
 let plan = 'full', shown = 3860, raf = 0;
 $('#payNote').textContent = NOTE.full;
 function rollTo(v) {
@@ -514,7 +518,7 @@ function rollTo(v) {
 document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
   if (plan === b.dataset.plan) return; plan = b.dataset.plan;
   document.querySelectorAll('[data-plan]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-  $('#payNote').textContent = NOTE[plan]; rollTo(+b.dataset.amt);
+  $('#payNote').textContent = NOTE[plan]; $('#payVerb').textContent = VIA[plan][0]; $('#payVia').textContent = VIA[plan][1]; rollTo(+b.dataset.amt);
   const g = $('#payGo'); g.classList.remove('glint'); void g.offsetWidth; g.classList.add('glint');
 }));
 document.querySelector('.plans').addEventListener('keydown', e => {
@@ -522,7 +526,10 @@ document.querySelector('.plans').addEventListener('keydown', e => {
   const j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % all.length : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + all.length - 1) % all.length : -1;
   if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
 });
-$('#payGo').addEventListener('click', () => toast("Noted. I'll send you the payment details with the agreement. Nothing is charged here."));
+$('#payGo').addEventListener('click', () => {
+  if (PAY[plan]) { window.open(PAY[plan], '_blank', 'noopener'); return; }
+  toast(plan === 'full' ? "Noted. I'll send you my Revolut details with the agreement. Nothing is charged here." : "Noted. I'll send you the secure card link with the agreement. Nothing is charged here.");
+});
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3600); }
 
 /* staged rise as sections arrive */
