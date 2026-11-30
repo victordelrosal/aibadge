@@ -331,12 +331,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .peek:hover{color:var(--ink)}
 .locked.open + .paywall{margin-top:0}.locked.open + .paywall .unlockline,.locked.open + .paywall .peek{display:none}
 /* the small print (30 Nov 2026, Ciaran with Lars, Soren and Rian) */
-.accept{margin:26px 0 0;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);max-width:900px}
+.accept{margin:24px 0 0}
 .keyterms{margin:0 0 12px;font-size:14.5px;color:var(--ink2)}.keyterms b{color:var(--ink)}
 .tick2{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.55;color:var(--ink)}
 .tick2 input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:#e3c878;cursor:pointer}
 #payGo[aria-disabled="true"]{filter:saturate(.4) brightness(.8)}
-.terms{margin-top:44px;padding:32px 34px;border-radius:24px;background:rgba(8,12,40,.72);border:1px solid var(--card-b)}
+.terms{margin-top:28px;padding:6px 26px;border-radius:24px;background:rgba(8,12,40,.72);border:1px solid var(--card-b)}
 .terms h3{font:700 30px/1.15 var(--serif);margin:0 0 10px;letter-spacing:-.02em}.terms h3 em{color:var(--gold)}
 .terms .tl{color:var(--ink2);margin:0 0 18px;max-width:70ch;font-size:15.5px}
 .terms details{border-top:1px solid var(--line)}
@@ -344,6 +344,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .terms summary::-webkit-details-marker{display:none}
 .terms summary::after{content:"+";font:400 22px var(--body);color:var(--gold);transition:transform .2s}
 .terms details[open] summary::after{transform:rotate(45deg)}
+.terms details p b{color:var(--ink)}
+.terms details{border-top:0}
 .terms details p{margin:0 0 12px;color:var(--ink2);font-size:15px;max-width:76ch}
 .terms pre{white-space:pre-wrap;font:400 14px/1.6 var(--body);color:var(--ink2);background:rgba(255,255,255,.04);border:1px dashed var(--line-2);border-radius:14px;padding:16px 18px;margin:0 0 16px}
 
@@ -514,9 +516,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
         </button>
       </div>
       <div class="accept">
-        <p class="keyterms"><b>Key terms:</b> €4,000, or €3,860 paid in full · 8 weekly sessions starting the week after you accept (open until Thursday 10 December 2026) · half and half: €2,000 now, then €2,000 to the same card 30 days later · 14-day right to cancel · full refund for any reason until the end of the day after session 2 · <a href="#terms">read the small print</a></p>
-        <label class="tick2"><input type="checkbox" id="agree"><span>I have read the small print and agree to it.</span></label>
-        <label class="tick2" style="margin-top:10px"><input type="checkbox" id="early"><span>I would like my sessions to start before the 14-day cancellation period ends. I understand that if I cancel in that period I pay only for sessions delivered, and that I lose the right to cancel once all eight sessions have been delivered. (Optional: if you leave this unticked, week 1 starts after the 14 days.)</span></label>
+        <label class="tick2"><input type="checkbox" id="agree"><span>I agree to the <a href="#terms">terms and conditions</a>.</span></label>
       </div>
       <div class="paybar">
         <button class="gbtn" id="payGo" type="button"><span><i id="payVerb">Pay</i> <b id="payAmt">€3,860</b> <i id="payVia">with Revolut</i></span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
@@ -530,48 +530,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
       </div>
 
       <div class="terms rv" id="terms">
-        <p class="k">The small print</p>
-        <h3>Plain terms, <em>before you pay.</em></h3>
-        <p class="tl">Everything below is part of our agreement, in English. You can check and correct your choice before paying, and nothing is charged on this page itself. Once you choose how to pay, I email you a copy to keep, before your first session. Nothing here takes away your statutory rights as a consumer.</p>
-        <details open><summary>Who you're dealing with</summary>
-          <p>Victor del Rosal, trading as fiveinnolabs. Phone: 087 150 4000. Email: victor@fiveinnolabs.com.</p></details>
-        <details><summary>What you get, and for how long</summary>
-          <p>Eight live one-to-one sessions, one a week, starting the week after you accept and finishing eight weeks later. This offer is open until Thursday 10 December 2026. It comes with a free 15-minute setup check before any payment to get Claude Code running on your laptop; if we can't get it running, you don't pay and nothing is owed. Between sessions, up to 2 hours of message support, with replies within two working days. Your hub, files and messages stay open to you for 365 days after your last session. I provide all of it with reasonable care and skill, as the law requires.</p></details>
-        <details><summary>The price</summary>
-          <p>€4,000 in total for everything on this page. That is the full price you pay: no VAT or extras on top. If you pay in full up front, it is €3,860 (3.5% off), whichever way you pay: from a Revolut account or by card, both through my Revolut page. Your own Claude plan is separate and paid directly to Anthropic.</p></details>
-        <details><summary>The second payment (half and half)</summary>
-          <p>If you choose half and half, you pay €2,000 by card through Stripe when you accept, and you agree that I charge the same card €2,000 thirty days after your first payment (so between 30 December 2026 and 9 January 2027, depending on the day you accept). I email you a reminder three days before. You can withdraw that consent at any time before the charge by emailing me, and then pay the second half another way. If the charge fails, I send you a payment link; you have 7 days, there are no fees, and if it is still unpaid after that, sessions pause until it is.</p></details>
-        <details><summary>Your right to cancel (14 days)</summary>
-          <p>You have the right to cancel this contract within 14 days without giving any reason. The cancellation period will expire after 14 days from the day of the conclusion of the contract, which is the day you pay and I confirm by email. To exercise the right to cancel, you must inform me (Victor del Rosal, trading as fiveinnolabs, phone 087 150 4000, victor@fiveinnolabs.com) of your decision to cancel this contract by an unequivocal statement, such as an email or a letter sent by post. You may use the form below but it is not obligatory. It is enough to send it before the 14 days end. The right ends when the 14 days are up, or earlier if all eight sessions have been delivered at your request.</p>
-          <p>If you cancel, I refund everything you paid, without undue delay and within 14 days of hearing from you, using the same payment method, at no cost to you.</p>
-          <p>Your first session will fall inside those 14 days, so before you pay I ask you to confirm that you want to start early, and that you understand you lose the right to cancel once all eight sessions have been delivered. If you then cancel within the 14 days, you would pay only for sessions delivered: €500 each (€482.50 on the pay-in-full price). My refund promise below gives you a full refund, with nothing deducted, until the end of the day after session 2; after that the 14-day right still runs as described here. The setup check never costs anything.</p></details>
-        <details><summary>My refund promise, on top of that</summary>
-          <p>Full refund for any reason until the end of the day after session 2. On half and half, I also cancel the second charge.</p></details>
-        <details><summary>If you stop later, or I can't deliver</summary>
-          <p>After that, if you need to stop, you pay only for the sessions we have held (€500 each, or €482.50 on the pay-in-full price), and I refund or cancel the rest within 14 days. If you'd rather pause instead, for example because a new job starts, we can pause once for up to 4 weeks.</p>
-          <p>If I have to move a session, I give you the same notice and we reschedule it. If I can't deliver the programme, I refund every session not delivered.</p></details>
-        <details><summary>Sessions</summary>
-          <p>One live session a week, online, at a fixed weekly time we agree. Either of us can move a session with 24 hours' notice, and we find a new time within the 8 weeks or straight after. If you miss a session without notice, we catch up in the next one or in an extra slot before the end date; it never costs extra, and I only ever count sessions actually delivered. I record a session only with your OK on the day; recordings are for your learning, shared only with you, and deleted after 90 days, once you have had the chance to download your copy. Your two-minute demo recording is yours to keep.</p></details>
-        <details><summary>The AI Badge</summary>
-          <p>AI Badge Levels 1 and 2 are awarded on the evidence you submit against the published AI Badge criteria, not on attendance. Your credential is issued in your name, and you can ask me to take it down at any time.</p></details>
-        <details><summary>Your data</summary>
-          <p>I am the controller of the personal data used for this programme: your name and email, your sign-in details from Google or LinkedIn, our messages, session recordings if you agree to them, and payment confirmations from Revolut or Stripe (I never see your full card number). I use them to deliver the programme and keep my records, because the contract needs them; recordings only with your consent, which you can withdraw. I keep messages and records while your hub stays open (365 days after your last session), then delete them. The services I use to run it are Google (Firebase sign-in and message storage), LinkedIn (if you sign in with it), my own fiveinnolabs sign-in service at aireckon.ing, GitHub (hosting this page), Stripe and Revolut (payments), the video call service we use (sessions and recordings), and certs.fiveinnolabs.com (your credential); some may handle data outside the EEA under the EU Standard Contractual Clauses or the EU-US Data Privacy Framework. I keep payment records for six years, as tax law requires. You can ask for a copy, a correction, deletion, restriction or a portable copy, or object, at any time, and you can complain to the Data Protection Commission (dataprotection.ie).</p></details>
-        <details><summary>Your work and your employer's data</summary>
-          <p>The code and automations you build are yours. My templates and practice data are licensed to you for your own use and portfolio, not for resale. We use practice data only: never data from any employer, past or future. Nothing we build acts without your named approval. I can't promise a job outcome; I promise the teaching, the reviews and the tests on this page.</p></details>
-        <details><summary>Complaints and the law</summary>
-          <p>If something isn't right, email me and I reply within 5 working days. If we can't sort it out, the Competition and Consumer Protection Commission (ccpc.ie, 01 402 5555) can advise you, and the Small Claims procedure covers claims up to €2,000. This agreement is under Irish law, and you can bring any claim in the Irish courts. Nothing in these terms limits the rights you have by law.</p></details>
-        <details class="form"><summary>Cancellation form (use only if you want to cancel)</summary>
-          <pre>To: Victor del Rosal, trading as fiveinnolabs, victor@fiveinnolabs.com
-
-I hereby give notice that I cancel my contract for the
-provision of the following service: one-to-one AI
-automation programme (8 weekly sessions).
-
-Ordered on:
-Name of consumer:
-Address of consumer:
-Signature (only if sent on paper):
-Date:</pre></details>
+        <details><summary>Terms and conditions</summary>
+          <p><b>Who.</b> Victor del Rosal, trading as fiveinnolabs. Phone 087 150 4000, victor@fiveinnolabs.com.</p>
+          <p><b>The programme.</b> Eight weekly one-to-one sessions online, starting the week after you accept, plus up to 2 hours of message support. Your hub stays open for 365 days after your last session. This offer is open until Thursday 10 December 2026.</p>
+          <p><b>Price.</b> €4,000 all in, or €3,860 if you pay in full. On half and half, €2,000 now and €2,000 charged to the same card 30 days later; I remind you a few days before.</p>
+          <p><b>Changing your mind.</b> Full refund for any reason until the day after session 2. After that, if you need to stop, you pay only for the sessions we've had. You also have the standard 14-day right to cancel; just email me.</p>
+          <p><b>Sessions.</b> Either of us can move a session with 24 hours' notice. I only record a session if you're happy for me to.</p>
+          <p><b>Your work and data.</b> What you build is yours. We only use practice data, never an employer's. I keep your details just to run the programme, and delete them when your hub closes.</p>
+          <p><b>The small stuff.</b> Irish law applies, and nothing here affects your rights as a consumer. Any issue, email me and I'll reply within 5 working days.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -654,7 +621,7 @@ document.querySelector('.plans').addEventListener('keydown', e => {
   if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
 });
 $('#payGo').addEventListener('click', () => {
-  if (!$('#agree').checked) { toast('Please tick the box above first, so we both have the terms agreed.'); $('#agree').focus(); return; }
+  if (!$('#agree').checked) { toast('Please tick the box to agree to the terms first.'); $('#agree').focus(); return; }
   unlock(false);
   if (PAY[plan]) { window.open(PAY[plan], '_blank', 'noopener'); return; }
   toast(plan === 'full' ? "Noted. I'll send you my Revolut details with the agreement. Nothing is charged here." : "Noted. I'll send you the secure card link with the agreement. Nothing is charged here.");
@@ -674,6 +641,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   const t = document.querySelector(a.getAttribute('href'));
   if (t && locked.contains(t) && !locked.classList.contains('open')) { e.preventDefault(); $('#fee').scrollIntoView({ behavior: 'smooth' }); }
 }));
+
+document.querySelectorAll('a[href="#terms"]').forEach(l => l.addEventListener('click', () => { const d = document.querySelector('#terms details'); if (d) d.open = true; }));
 
 /* staged rise as sections arrive */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
