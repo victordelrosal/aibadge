@@ -1,63 +1,44 @@
-// The private hub accepts a guest booking. A browser receipt restores its Meet link.
+// Opening the availability preview reads the calendar. Payment is independent.
 (() => {
-  const api = 'https://book.vdr.me/api/setup-hub/darren-byrne-f9yqiu';
-  const select = document.querySelector('#setup-time');
-  const retry = document.querySelector('#setup-retry');
-  const status = document.querySelector('#setup-status');
-  const payments = document.querySelector('#payment-options');
-  const display = new Intl.DateTimeFormat('en-IE', {
-    timeZone: 'Europe/Dublin', weekday: 'short', day: 'numeric', month: 'short',
-    hour: '2-digit', minute: '2-digit', hour12: false
-  });
-  let receipt = crypto.randomUUID();
-  try {
-    receipt = localStorage.getItem('darren-setup-receipt') || receipt;
-    localStorage.setItem('darren-setup-receipt', receipt);
-  } catch { /* Booking also works with browser storage disabled. */ }
-
-  async function load(start) {
-    payments.disabled = select.disabled = true;
-    retry.hidden = true;
-    status.textContent = start ? 'Booking your time…' : 'Checking my calendar…';
+  const details = document.querySelector('#availability');
+  const list = document.querySelector('#available-times');
+  const format = options => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', ...options });
+  const day = format({ weekday: 'short', day: 'numeric', month: 'short' });
+  const time = format({ hour: '2-digit', minute: '2-digit', hour12: false });
+  let loading = false;
+  async function refresh() {
+    if (document.hidden || loading) return;
+    loading = true;
     try {
-      const headers = { 'X-Setup-Receipt': receipt };
-      const request = { headers, cache: 'no-store' };
-      if (start) {
-        headers['Content-Type'] = 'application/json';
-        Object.assign(request, { method: 'POST', body: JSON.stringify({ start }) });
+      const response = await fetch('https://book.vdr.me/api/setup-hub/darren-byrne-f9yqiu', { cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const { slots } = await response.json();
+      const days = new Map();
+      for (const slot of slots) {
+        const date = new Date(slot), key = day.format(date);
+        if (!days.has(key)) days.set(key, []);
+        days.get(key).push(time.format(date));
       }
-      const response = await fetch(api, request);
-      const data = await response.json();
-      if (response.status === 409 && start) {
-        await load();
-        if (!select.disabled) status.textContent = 'That time has gone. Please pick another.';
-        return;
+      const first = slots.length ? new Date(slots[0]) : null;
+      details.querySelector('summary').textContent = first
+        ? 'Next opening · ' + day.format(first) + ' at ' + time.format(first) + ' Dublin time · View all'
+        : 'Setup check availability';
+      list.replaceChildren();
+      for (const [date, times] of days) {
+        const row = document.createElement('p');
+        row.textContent = date + ' · ' + times.join(', ');
+        list.append(row);
       }
-      if (!response.ok) throw new Error(data.message || 'Couldn’t reach my calendar.');
-      if (data.booking) {
-        const when = display.format(new Date(data.booking.start));
-        select.replaceChildren(new Option(when, data.booking.start));
-        status.textContent = 'Booked for ' + when + ' Dublin time. Choose how to pay below.';
-        if (data.booking.meet?.startsWith('https://meet.google.com/')) {
-          const link = document.createElement('a');
-          link.href = data.booking.meet;
-          link.textContent = 'Join Google Meet';
-          status.append(' ', link);
-        }
-        payments.disabled = false;
-        return;
-      }
-      select.replaceChildren(new Option('Choose a time', ''));
-      for (const time of data.slots) select.add(new Option(display.format(new Date(time)), time));
-      select.disabled = !data.slots.length;
-      status.textContent = data.slots.length ? '' : 'Email victor@fiveinnolabs.com to arrange a time.';
-    } catch (error) {
-      select.replaceChildren(new Option('Calendar unavailable', ''));
-      status.textContent = error.message;
-      retry.hidden = false;
+      if (!days.size) list.textContent = 'Email me to arrange a time.';
+    } catch {
+      details.querySelector('summary').textContent = 'Setup check availability';
+      list.textContent = 'My calendar is unavailable. Email me for times.';
+    } finally {
+      loading = false;
     }
   }
-  select.addEventListener('change', () => { if (select.value) load(select.value); });
-  retry.addEventListener('click', () => load());
-  load();
+  details.addEventListener('toggle', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  refresh();
+  setInterval(refresh, 60000);
 })();

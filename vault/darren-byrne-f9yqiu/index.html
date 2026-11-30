@@ -367,15 +367,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 <style>
-.setup-box{margin:1rem 0 3rem;padding:clamp(20px,4vw,42px);border:1px solid rgba(227,200,120,.45);border-radius:18px;background:#0c2039}
-.setup-box h2{font-size:clamp(30px,5vw,56px);margin:.4em 0}
-.setup-box p{max-width:62ch;line-height:1.55}
-.setup-box label{display:block;font-weight:700;margin:1.25em 0 .45em}
-.setup-box select{font:inherit;color:#10243b;background:#fff;border:1px solid #d6bf80;border-radius:8px;max-width:100%;padding:12px}
-.setup-box .gbtn{margin:.5em 0 .5em .5em}.setup-box button:disabled{opacity:.58}
-#payment-options{min-width:0;margin:0;padding:0;border:0}#payment-options:disabled{opacity:.48}
-#setup-status{margin:.5em 0 0} .setup-box [hidden]{display:none}
-@media(max-width:600px){.setup-box select{width:100%}.setup-box .gbtn{margin:.8em 0 0}}
+#payment-options{min-width:0;margin:0;padding:0;border:0}
+.availability{margin:1.3rem 0;color:var(--ink);line-height:1.5}
+.availability a,.availability summary{color:var(--gold);cursor:pointer}
+.availability details{margin-top:.6rem}
+#available-times{margin:.8rem 0;max-height:14rem;overflow:auto}
+#available-times p{margin:.25rem 0;font-variant-numeric:tabular-nums}
 </style></head>
 <body>
 <div class="ground" aria-hidden="true"><i class="wash"></i><i class="pat"></i></div>
@@ -398,7 +395,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
         <h1 class="rv">Towards RPA,<br><em>and past it.</em></h1>
         <p class="lede rv">Eight weeks, one-to-one with me, to take you past summarising and data analysis: finance automations that read messy documents, handle exceptions and explain their work, built, checked and run by you. This page is the proposal today, and your hub from week 1.</p>
         <div class="cta rv">
-          <a class="gbtn" href="#fee">Book my free setup check <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="gbtn" href="#fee">See payment options <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="obtn" href="#arc">See the eight weeks</a>
         </div>
       </div>
@@ -434,7 +431,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
           <p>of the programme done<br>0 of 8 weeks · 0 of 3 automations</p>
         </div>
         <div class="moves">
-          <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>Next: the free 15-minute setup check. Claude Code on your laptop, then we set the date for week 1.</p></div></div>
+          <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>Choose how to pay, then pick a time for our free setup check.</p></div></div>
           <div class="move glass" style="--who:47,120,255"><span class="av"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><em>Your coach</em><p>Next: I build your practice finance pack (bank statements, ledger extract, supplier invoices, FX) with its planted exceptions.</p></div></div>
         </div>
       </div>
@@ -483,7 +480,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
     <div class="wrap">
       <p class="k rv">What it needs</p>
       <h2 class="rv">Your laptop, your plan, <em>never your employer's data.</em></h2>
-      <div class="hard rv"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20M7 9l2.5 2L7 13M12 13h4"/></svg><div><small>Hard requirement</small><b>Claude Code on your own laptop, Mac or Windows. Book your free 15-minute setup check before choosing how to pay.</b></div></div>
+      <div class="hard rv"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20M7 9l2.5 2L7 13M12 13h4"/></svg><div><small>Hard requirement</small><b>Claude Code on your own laptop, Mac or Windows. We’ll set it up together in a free 15-minute call after payment.</b></div></div>
       <div class="rules">
         <div class="glass rv"><b>Your own Claude plan</b>Paid directly to Anthropic and not included in the fee.</div>
         <div class="glass rv"><b>Practice data only</b>No employer data, ever. Every exercise uses finance data built for you.</div>
@@ -497,7 +494,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
     <div class="wrap">
       <p class="k rv">Next steps</p>
       <h2 class="rv">Three steps <em>to week one.</em></h2>
-      <ol class="steps rv"><li><i>1</i>Your yes</li><li><i>2</i>Setup check and dates</li><li><i>3</i>Agreement and first payment</li></ol>
+      <ol class="steps rv"><li><i>1</i>Choose how to pay</li><li><i>2</i>Pick your setup time</li><li><i>3</i>Meet for the setup check</li></ol>
     </div>
   </section>
 
@@ -517,18 +514,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
   <section id="fee" class="paywall">
     <div class="wrap">
       <p class="unlockline rv"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>The rest of your hub opens when you choose how to start.</p>
-      <div class="setup-box" id="setup">
-        <p class="k">Before you pay</p>
-        <h2>Book your free <em>setup check.</em></h2>
-        <p>Pick 15 minutes with me to get Claude Code running on your laptop. Choosing a time books it and opens both payment options.</p>
-        <label for="setup-time">Available times in Dublin</label>
-        <select id="setup-time" disabled><option>Checking my calendar…</option></select>
-        <button type="button" class="gbtn" id="setup-retry" hidden>Check again</button>
-        <p role="status" id="setup-status" aria-live="polite"></p>
-      </div>
       <h2 class="rv">One fee, <em>two ways</em> to pay.</h2>
       <p class="lede rv">The same eight weeks whichever you choose. Paying in full saves you €140.</p>
-      <fieldset id="payment-options" disabled aria-label="Payment options after booking"><div class="plans rv" role="radiogroup" aria-label="How you'd like to pay">
+      <div class="availability">
+        <p>After payment, <a href="mailto:victor@fiveinnolabs.com?subject=My%20setup%20check">email me your preferred time</a> and I’ll reserve it for our 15-minute setup check.</p>
+        <details id="availability"><summary>View live availability · Dublin time</summary><div id="available-times">Checking my calendar…</div></details>
+      </div>
+      <fieldset id="payment-options" aria-label="Payment options"><div class="plans rv" role="radiogroup" aria-label="How you'd like to pay">
         <button class="plan" type="button" role="radio" aria-checked="true" data-plan="full" data-amt="3860" style="--c:var(--c1)">
           <span class="pk">Pay in full</span><span class="badge">Save €140</span>
           <span class="amt"><sup>€</sup>3,860</span>
@@ -651,7 +643,6 @@ document.querySelector('.plans').addEventListener('keydown', e => {
   if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
 });
 $('#payGo').addEventListener('click', () => {
-  if ($('#payment-options').disabled) return;
   unlock(false);
   if (PAY[plan]) { window.open(PAY[plan], '_blank', 'noopener'); return; }
   toast(plan === 'full' ? "Noted. I'll send you my Revolut details with the agreement. Nothing is charged here." : "Noted. I'll send you the secure card link with the agreement. Nothing is charged here.");
@@ -710,6 +701,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="/assets/js/linkedin-signin.js?v=4" defer></script>
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
 <script src="db-account.js?v=3" defer></script>
-<script src="setup.js?v=guest1" defer></script>
+<script src="setup.js?v=preview1" defer></script>
 </body>
 </html>
