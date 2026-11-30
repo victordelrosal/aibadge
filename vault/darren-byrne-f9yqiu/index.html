@@ -312,6 +312,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .player .play,.player .len{z-index:2}
 .player .len{position:absolute;right:14px;bottom:12px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(5,8,34,.6);padding:5px 10px;border-radius:999px}
 .player.on::before,.player.on .play,.player.on .len{opacity:0;pointer-events:none}
+/* muted autoplay, sound on tap, grows to the hero's full width on hover (30 Nov 2026) */
+.player{transform-origin:0 0;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;will-change:transform}
+.player.big{z-index:20;box-shadow:0 0 0 1px rgba(227,200,120,.7),0 40px 120px rgba(0,0,0,.75),0 0 120px rgba(227,200,120,.18)}
+.intro{z-index:5}
+.player .snd{position:absolute;left:14px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;padding:9px 15px 9px 12px;border-radius:999px;
+  font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#1a1400;background:linear-gradient(180deg,#f0d98f,#d9b75e);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(227,200,120,.18);animation:sndpulse 2.4s ease-in-out infinite}
+.player .snd svg{width:18px;height:18px;fill:#1a1400}
+@keyframes sndpulse{50%{box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 11px rgba(227,200,120,.08)}}
+.player .snd,.player .len{transform:scale(var(--inv,1));transition:transform .45s cubic-bezier(.22,1,.36,1)}.player .snd{transform-origin:0 100%}.player .len{transform-origin:100% 100%}
+.player.auto .play,.player.auto::before{opacity:0;pointer-events:none}
+.player:not(.auto) .snd,.player.sound .snd{display:none}
+@media (prefers-reduced-motion:reduce){.player{transition:none}.player .snd{animation:none}}
 .intro .portrait{position:static;display:flex;align-items:center;gap:14px;text-align:left;margin-top:18px}
 .intro .portrait img{width:64px!important;height:64px!important;margin:0!important;flex:none;box-shadow:0 0 0 2px rgba(227,200,120,.85),0 10px 30px rgba(0,0,0,.45)!important}
 .intro .portrait figcaption{margin:0!important;padding:8px 14px 8px 0}
@@ -382,8 +394,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
       </div>
       <div class="intro rv">
         <div class="player" id="player">
-          <video id="introVid" src="media/intro.mp4" poster="media/intro-poster.jpg" preload="metadata" playsinline controlslist="nodownload" aria-label="A short hello from me, walking you through this page"></video>
+          <video id="introVid" src="media/intro.mp4" poster="media/intro-poster.jpg" preload="auto" autoplay muted loop playsinline controlslist="nodownload" aria-label="A short hello from me, walking you through this page"></video>
           <button class="play" id="playBtn" type="button" aria-label="Play the intro"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <button class="snd" id="sndBtn" type="button" aria-label="Turn the sound on and start from the beginning"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Tap for sound</button>
           <span class="len">1:28 · a hello from me</span>
         </div>
         <figure class="portrait"><img src="img/darren.jpg" alt="Darren Byrne"><figcaption><small>Prepared for</small><b>Darren Byrne</b><span>by Victor del Rosal, fiveinnolabs</span></figcaption></figure>
@@ -630,8 +643,30 @@ function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('o
 
 /* intro video */
 const vid = $('#introVid'), pl = $('#player');
-$('#playBtn').addEventListener('click', () => { vid.controls = true; pl.classList.add('on'); vid.play(); });
-vid.addEventListener('play', () => pl.classList.add('on'));
+function withSound() { vid.muted = false; vid.loop = false; vid.currentTime = 0; vid.controls = true; pl.classList.add('on', 'sound'); vid.play(); }
+$('#playBtn').addEventListener('click', withSound);
+$('#sndBtn').addEventListener('click', withSound);
+/* muted autoplay: if the browser allows it, the sound pill shows; if not, the big play button stays */
+vid.muted = true;
+const ap = vid.play();
+if (ap && ap.then) ap.then(() => pl.classList.add('auto')).catch(() => {});
+vid.addEventListener('play', () => { if (!vid.muted) pl.classList.add('on'); });
+/* hover: the player grows to the hero's full width (desktop pointers only) */
+const heroWrap = document.querySelector('.hero .wrap');
+function grow() {
+  if (!matchMedia('(hover:hover) and (min-width:861px)').matches) return;
+  pl.style.transform = '';
+  const p = pl.getBoundingClientRect(), w = heroWrap.getBoundingClientRect();
+  const s = Math.min(w.width / p.width, (innerHeight * .9) / p.height);
+  if (s <= 1.02) return;
+  const nh = p.height * s, top = Math.max(16 - p.top, Math.min((p.height - nh) / 2, innerHeight - 16 - p.top - nh));
+  pl.style.setProperty('--inv', 1 / s);
+  pl.style.transform = `translate(${w.left - p.left}px,${top}px) scale(${s})`;
+  pl.classList.add('big');
+}
+function shrink() { pl.style.transform = ''; pl.style.removeProperty('--inv'); pl.classList.remove('big'); }
+pl.addEventListener('mouseenter', grow);
+pl.addEventListener('mouseleave', shrink);
 /* paywall: the second half opens with "read the rest", or once a way to pay is chosen */
 const locked = $('#locked');
 function unlock(scrollTo) { locked.classList.add('open'); try { localStorage.setItem('db-open', '1'); } catch (e) {} if (scrollTo) locked.scrollIntoView({ behavior: 'smooth' }); }
