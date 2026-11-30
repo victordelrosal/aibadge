@@ -379,7 +379,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 </style></head>
 <body>
 <div class="ground" aria-hidden="true"><i class="wash"></i><i class="pat"></i></div>
-<div class="pbar"><b>Private</b><span>Darren's hub. Open for now, so please don't share the link: sign in with LinkedIn or Google to secure it.</span></div>
+<div class="pbar"><b>Private</b><span>Darren’s private link. You can connect LinkedIn or Google whenever you like.</span></div>
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>· Darren Byrne</span></a>
@@ -520,10 +520,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
       <div class="setup-box" id="setup">
         <p class="k">Before you pay</p>
         <h2>Book your free <em>setup check.</em></h2>
-        <p>Pick 15 minutes with me to get Claude Code running on your laptop. Your calendar invitation includes the Google Meet link.</p>
+        <p>Pick 15 minutes with me to get Claude Code running on your laptop. Choosing a time books it and opens both payment options.</p>
         <label for="setup-time">Available times in Dublin</label>
         <select id="setup-time" disabled><option>Checking my calendar…</option></select>
-        <button type="button" class="gbtn" id="setup-confirm" disabled>Confirm my time</button>
+        <button type="button" class="gbtn" id="setup-retry" hidden>Check again</button>
         <p role="status" id="setup-status" aria-live="polite"></p>
       </div>
       <h2 class="rv">One fee, <em>two ways</em> to pay.</h2>
@@ -547,7 +547,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
         </button>
       </div>
       <div class="accept">
-        <label class="tick2"><input type="checkbox" id="agree"><span>I agree to the <a href="#terms">terms and conditions</a>.</span></label>
+        <p class="tick2">By choosing Pay, you agree to the&nbsp;<a href="#terms">terms and conditions</a>.</p>
       </div>
       <div class="paybar">
         <button class="gbtn" id="payGo" type="button"><span><i id="payVerb">Pay</i> <b id="payAmt">€3,860</b> <i id="payVia">with Revolut</i></span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
@@ -633,8 +633,6 @@ const PAY = { full: 'https://revolut.me/victordelrosal?amount=386000&currency=EU
 const VIA = { full: ['Pay', 'with Revolut'], half: ['Pay', 'today by card'] };
 let plan = 'full', shown = 3860, raf = 0;
 $('#payNote').textContent = NOTE.full;
-$('#payGo').setAttribute('aria-disabled', 'true');
-$('#agree').addEventListener('change', e => $('#payGo').setAttribute('aria-disabled', String(!e.target.checked)));
 function rollTo(v) {
   cancelAnimationFrame(raf); const from = shown, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
   const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
@@ -654,7 +652,6 @@ document.querySelector('.plans').addEventListener('keydown', e => {
 });
 $('#payGo').addEventListener('click', () => {
   if ($('#payment-options').disabled) return;
-  if (!$('#agree').checked) { toast('Please tick the box to agree to the terms first.'); $('#agree').focus(); return; }
   unlock(false);
   if (PAY[plan]) { window.open(PAY[plan], '_blank', 'noopener'); return; }
   toast(plan === 'full' ? "Noted. I'll send you my Revolut details with the agreement. Nothing is charged here." : "Noted. I'll send you the secure card link with the agreement. Nothing is charged here.");
@@ -713,6 +710,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="/assets/js/linkedin-signin.js?v=4" defer></script>
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
 <script src="db-account.js?v=3" defer></script>
-<script src="setup.js" defer></script>
+<script src="setup.js?v=guest1" defer></script>
 </body>
 </html>
