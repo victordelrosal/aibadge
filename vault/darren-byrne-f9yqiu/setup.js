@@ -22,7 +22,7 @@
       const first = slots.length ? new Date(slots[0]) : null;
       details.querySelector('summary').textContent = first
         ? 'Next opening · ' + day.format(first) + ' at ' + time.format(first) + ' Dublin time · View all'
-        : 'Setup check availability';
+        : 'One-hour session availability';
       list.replaceChildren();
       for (const [date, times] of days) {
         const row = document.createElement('p');
@@ -31,7 +31,7 @@
       }
       if (!days.size) list.textContent = 'Email me to arrange a time.';
     } catch {
-      details.querySelector('summary').textContent = 'Setup check availability';
+      details.querySelector('summary').textContent = 'One-hour session availability';
       list.textContent = 'My calendar is unavailable. Email me for times.';
     } finally {
       loading = false;

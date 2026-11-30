@@ -45,12 +45,12 @@
       if (data.booking) {
         booked=true;
         const at=new Date(data.booking.start);
-        status.textContent='Booked for '+day.format(at)+' at '+time.format(at)+' Dublin time. Your calendar invitation has the joining details.';
+        status.textContent='Your one-hour session is booked for '+day.format(at)+' at '+time.format(at)+' Dublin time. Your calendar invitation has the joining details.';
         const join=document.querySelector('#welcome-meet');
         if (data.booking.meet?.startsWith('https://meet.google.com/')) {join.href=data.booking.meet;join.hidden=false;}
         return;
       }
-      status.textContent=data.slots.length?'Welcome, Darren. Choose a time for our 15-minute setup check. All times are in Dublin time.':'My listed times are taken. Email victor@fiveinnolabs.com and we’ll arrange a time.';
+      status.textContent=data.slots.length?'Welcome, Darren. Choose a time for our first one-hour session. All times are in Dublin time.':'My listed times are taken. Email victor@fiveinnolabs.com and we’ll arrange a time.';
       let group, previous;
       for (const slot of data.slots) {
         const at=new Date(slot), label=day.format(at);
