@@ -597,7 +597,7 @@ const NOTE = {
   half: 'By card through Stripe: €2,000 today, and the second €2,000 taken from the same card 30 days later. All in: no VAT or extras on top.' };
 /* where each option pays: full by Revolut (revolut.me link), half and half by Stripe (Payment Link that saves the card;
    the charge 30 days later is scheduled from the DarrenByrne stripe/ scripts). Empty until the links exist. */
-const PAY = { full: 'https://revolut.me/victordelrosal?amount=386000&currency=EUR&note=' + encodeURIComponent('AI Competency Programme: Darren Byrne FCA CPA MBA'), half: '' };
+const PAY = { full: 'https://revolut.me/victordelrosal?amount=386000&currency=EUR&note=' + encodeURIComponent('AI Competency Programme: Darren Byrne FCA CPA MBA'), half: 'https://buy.stripe.com/bJeeVd5D11hrc8M2NVfw40d' };
 const VIA = { full: ['Pay', 'with Revolut'], half: ['Pay', 'today by card'] };
 let plan = 'full', shown = 3860, raf = 0;
 $('#payNote').textContent = NOTE.full;
@@ -643,6 +643,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 }));
 
 document.querySelectorAll('a[href="#terms"]').forEach(l => l.addEventListener('click', () => { const d = document.querySelector('#terms details'); if (d) d.open = true; }));
+
+/* back from Stripe */
+if (/[?&]paid=half/.test(location.search)) { try { localStorage.setItem('db-open', '1'); } catch (e) {} locked.classList.add('open'); setTimeout(() => toast("Thank you, Darren. Your first payment is in; I'll email you a confirmation."), 600); }
 
 /* staged rise as sections arrive */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
