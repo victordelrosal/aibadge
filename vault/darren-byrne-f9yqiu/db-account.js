@@ -162,7 +162,7 @@
     var head = card.querySelector('.db-head');
     head.replaceChildren(); head.hidden = true;
     var intro = document.createElement('div');
-    intro.innerHTML = '<p class="db-k">Secure your hub</p><h3>Make this hub yours</h3><p class="db-why">Sign in with LinkedIn or Google to tie this hub to your own fiveinnolabs account. Victor then locks it, so only the two of you can open it.</p>';
+    intro.innerHTML = '<p class="db-k">Secure your hub</p><h3>Make this hub yours</h3><p class="db-why">Sign in with LinkedIn or Google to tie this hub to your own fiveinnolabs account. I then lock it, so only the two of us can open it.</p>';
     var blk = signInBlock(); intro.append(blk);
     ways.hidden = true; card.querySelector('.db-out').hidden = true;
     card.querySelector('.db-signin').replaceChildren(intro); card.dataset.signin = '1';

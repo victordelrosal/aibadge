@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Darren Byrne · AI Automation Coaching · AI Badge</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Eight weeks, one-to-one with Victor del Rosal: finance automations you build, check and run yourself.">
+<meta name="description" content="Eight weeks, one-to-one with me: finance automations you build, check and run yourself.">
 <meta property="og:title" content="Darren Byrne · AI Automation Coaching">
 <meta property="og:description" content="Eight weeks, one-to-one: towards RPA, and past it.">
 <meta property="og:image" content="https://aibadge.fiveinnolabs.com/vault/darren-byrne-f9yqiu/img/og-darren.png">
@@ -308,7 +308,7 @@ h1 em,h2 em{font-weight:700}
       <div>
         <p class="chip rv"><i></i>For decision · one-to-one · 30 November 2026</p>
         <h1 class="rv">Towards RPA,<br><em>and past it.</em></h1>
-        <p class="lede rv">Eight weeks with Victor del Rosal to take you past summarising and data analysis: finance automations that read messy documents, handle exceptions and explain their work, built, checked and run by you. This page is the proposal today, and your hub from week 1.</p>
+        <p class="lede rv">Eight weeks, one-to-one with me, to take you past summarising and data analysis: finance automations that read messy documents, handle exceptions and explain their work, built, checked and run by you. This page is the proposal today, and your hub from week 1.</p>
         <div class="cta rv">
           <a class="gbtn" href="#fee">Choose how to start <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="obtn" href="#arc">See the eight weeks</a>
@@ -339,7 +339,7 @@ h1 em,h2 em{font-weight:700}
         </div>
         <div class="moves">
           <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>Next: the free 15-minute setup check. Claude Code on your laptop, then we set the date for week 1.</p></div></div>
-          <div class="move glass" style="--who:47,120,255"><span class="av"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><em>Your coach</em><p>Next: build your practice finance pack (bank statements, ledger extract, supplier invoices, FX) with its planted exceptions.</p></div></div>
+          <div class="move glass" style="--who:47,120,255"><span class="av"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><em>Your coach</em><p>Next: I build your practice finance pack (bank statements, ledger extract, supplier invoices, FX) with its planted exceptions.</p></div></div>
         </div>
       </div>
     </div>
@@ -443,7 +443,7 @@ h1 em,h2 em{font-weight:700}
     <div class="wrap">
       <p class="k rv">From week 1 · Messages</p>
       <h2 class="rv">One place <em>to ask.</em></h2>
-      <p class="lede rv">Questions between sessions go here, not email. Victor replies within two working days.</p>
+      <p class="lede rv">Questions between sessions go here, not email. I'll reply within two working days.</p>
       <div class="thread glass rv">
         <div class="msg"><span class="av" style="--who:47,120,255"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><span class="smp">Sample</span><p>Welcome, Darren. Your practice pack goes up on the week 2 card before we meet. Before week 1, jot down the three month-end tasks that eat most of your time; we'll start from those.</p></div></div>
         <div class="msg"><span class="av" style="--who:227,200,120"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><span class="smp">Sample</span><p>Bank recs, supplier invoice matching and the variance commentary for the pack.</p></div></div>
@@ -451,7 +451,7 @@ h1 em,h2 em{font-weight:700}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>One-to-one AI Automation Coaching with Victor del Rosal, fiveinnolabs</span><span>Private to Darren and Victor · practice data only</span></div></footer>
+<footer><div class="wrap"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>One-to-one AI Automation Coaching with Victor del Rosal, fiveinnolabs</span><span>Private to the two of us · practice data only</span></div></footer>
 
 <div class="veil" id="veil" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
@@ -490,7 +490,7 @@ function openS(n) {
   const s = S[n]; $('#sheet').style.setProperty('--c', 'var(' + C[n] + ')');
   $('#sheetKicker').textContent = s.n ? 'Week ' + s.n + ' · ' + s.tag : 'Before week 1 · ' + s.tag;
   $('#sheetTitle').textContent = s.t; $('#sheetQ').textContent = s.q;
-  $('#sheetBody').innerHTML = `<h4>In the session</h4><p>${s.plan}</p><h4>Homework</h4><p>${s.hw}</p><h4>Pass test</h4><p>${s.test}</p><h4>After the session</h4><p>The recording, the files and Victor's notes appear here.</p>`;
+  $('#sheetBody').innerHTML = `<h4>In the session</h4><p>${s.plan}</p><h4>Homework</h4><p>${s.hw}</p><h4>Pass test</h4><p>${s.test}</p><h4>After the session</h4><p>The recording, the files and my notes appear here.</p>`;
   $('#veil').hidden = $('#sheet').hidden = false; document.body.classList.add('locked');
   requestAnimationFrame(() => { $('#veil').classList.add('on'); $('#sheet').classList.add('on'); });
 }
@@ -522,7 +522,7 @@ document.querySelector('.plans').addEventListener('keydown', e => {
   const j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % all.length : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + all.length - 1) % all.length : -1;
   if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
 });
-$('#payGo').addEventListener('click', () => toast('Noted. Victor sends your payment details with the agreement. Nothing is charged here.'));
+$('#payGo').addEventListener('click', () => toast("Noted. I'll send you the payment details with the agreement. Nothing is charged here."));
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3600); }
 
 /* staged rise as sections arrive */
@@ -535,6 +535,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="fil-firebase.js" defer></script>
 <script src="/assets/js/linkedin-signin.js?v=4" defer></script>
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
-<script src="db-account.js?v=2" defer></script>
+<script src="db-account.js?v=3" defer></script>
 </body>
 </html>
