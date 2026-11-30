@@ -373,6 +373,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .availability details{margin-top:.6rem}
 #available-times{margin:.8rem 0;max-height:14rem;overflow:auto}
 #available-times p{margin:.25rem 0;font-variant-numeric:tabular-nums}
+#paid-welcome{position:relative;isolation:isolate;overflow:hidden;background:#0e2136;color:#fff}
+#paid-welcome [hidden],#paid-welcome[hidden]{display:none}
+.welcome-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c2036 5%,rgba(12,32,54,.95) 45%,rgba(12,32,54,.55)),url(img/welcome-bridge.jpg) center/cover}
+.welcome-content{padding-block:clamp(40px,7vw,95px);min-height:320px}
+.welcome-content h2{font:clamp(40px,6vw,76px)/1.05 Georgia,serif;color:white;margin:12px 0}
+.welcome-content h2 em{color:#ecce87}.welcome-content p{line-height:1.55}
+#welcome-times{max-width:660px;max-height:46vh;overflow:auto}
+#welcome-times fieldset{display:flex;flex-wrap:wrap;gap:9px;border:0;padding:10px 0;margin:12px 0}
+#welcome-times legend{color:#edd6a3;font-weight:700}
+#welcome-times button{font:600 16px Arial;color:#102237;background:#f2deac;border:0;border-radius:24px;padding:11px 19px;cursor:pointer}
+#welcome-times button:focus-visible{outline:3px solid white;outline-offset:2px}
+body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 </style></head>
 <body>
 <div class="ground" aria-hidden="true"><i class="wash"></i><i class="pat"></i></div>
@@ -387,6 +399,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 </nav>
 
 <main id="top">
+  <section id="paid-welcome" hidden aria-labelledby="welcome-heading">
+    <div class="welcome-art" aria-hidden="true"></div>
+    <div class="wrap welcome-content">
+      <p class="k">AI Competency Programme</p>
+      <h2 id="welcome-heading">Your first <em>session.</em></h2>
+      <p id="welcome-state" role="status">Checking your payment…</p>
+      <div id="welcome-times" aria-label="Available appointments in Dublin time"></div>
+      <a id="welcome-meet" class="gbtn" hidden target="_blank" rel="noopener">Join on Google Meet</a>
+    </div>
+  </section>
   <section class="hero">
     <div class="art" aria-hidden="true"></div>
     <div class="wrap">
@@ -517,7 +539,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
       <h2 class="rv">One fee, <em>two ways</em> to pay.</h2>
       <p class="lede rv">The same eight weeks whichever you choose. Paying in full saves you €140.</p>
       <div class="availability">
-        <p>After payment, <a href="mailto:victor@fiveinnolabs.com?subject=My%20setup%20check">email me your preferred time</a> and I’ll reserve it for our 15-minute setup check.</p>
+        <p>See my available times below. After payment, pick one here for our 15-minute setup check.</p>
         <details id="availability"><summary>View live availability · Dublin time</summary><div id="available-times">Checking my calendar…</div></details>
       </div>
       <fieldset id="payment-options" aria-label="Payment options"><div class="plans rv" role="radiogroup" aria-label="How you'd like to pay">
@@ -617,7 +639,7 @@ $('#sheetClose').onclick = closeS; $('#veil').onclick = closeS;
 
 /* two ways to pay: full by Revolut (account or card, same price), half and half by Stripe card */
 const NOTE = {
-  full: 'Opens my Revolut page (@victordelrosal) with €3,860 filled in: pay from your Revolut account or by card there, at no fee to you. All in: no VAT or extras on top.',
+  full: 'Opens my Revolut page with €3,860 filled in. When I confirm your transfer, I’ll email your private booking link.',
   half: 'By card through Stripe: €2,000 today, and the second €2,000 taken from the same card 30 days later. All in: no VAT or extras on top.' };
 /* where each option pays: full by Revolut (revolut.me link), half and half by Stripe (Payment Link that saves the card;
    the charge 30 days later is scheduled from the DarrenByrne stripe/ scripts). Empty until the links exist. */
@@ -688,7 +710,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 document.querySelectorAll('a[href="#terms"]').forEach(l => l.addEventListener('click', () => { const d = document.querySelector('#terms details'); if (d) d.open = true; }));
 
 /* back from Stripe */
-if (/[?&]paid=half/.test(location.search)) { try { localStorage.setItem('db-open', '1'); } catch (e) {} locked.classList.add('open'); setTimeout(() => toast("Thank you, Darren. Your first payment is in; I'll email you a confirmation."), 600); }
+
 
 /* staged rise as sections arrive */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -702,5 +724,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
 <script src="db-account.js?v=3" defer></script>
 <script src="setup.js?v=preview1" defer></script>
+<script src="welcome.js" defer></script>
 </body>
 </html>
