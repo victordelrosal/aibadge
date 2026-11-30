@@ -299,6 +299,37 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .paper{isolation:isolate}
 .paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/fil-tile-ink.png) 80px 40px/320px 320px repeat;opacity:.025;-webkit-mask:radial-gradient(90% 80% at 70% 50%,#000 20%,transparent 80%);mask:radial-gradient(90% 80% at 70% 50%,#000 20%,transparent 80%)}
 .fil{display:inline-flex;align-items:center;gap:8px;color:var(--ink3)}.fil img{width:22px;height:22px;opacity:.75}
+/* intro video in the hero (30 Nov 2026) */
+@media (min-width:861px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:52px;align-items:center}.hero h1{font-size:clamp(50px,5.3vw,78px)}}
+.intro{position:relative}
+.player{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px rgba(227,200,120,.5),0 30px 80px rgba(0,0,0,.6),0 0 80px rgba(227,200,120,.12)}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+.player .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(180deg,#f0d98f,#d9b75e);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 10px rgba(227,200,120,.18);transition:transform .2s cubic-bezier(.34,1.5,.5,1),box-shadow .2s}
+.player .play:hover{transform:scale(1.07);box-shadow:0 18px 48px rgba(0,0,0,.55),0 0 0 14px rgba(227,200,120,.22)}
+.player .play svg{width:34px;height:34px;fill:#1a1400;margin-left:5px}
+.player::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(5,8,34,.55));transition:opacity .3s}
+.player .play,.player .len{z-index:2}
+.player .len{position:absolute;right:14px;bottom:12px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(5,8,34,.6);padding:5px 10px;border-radius:999px}
+.player.on::before,.player.on .play,.player.on .len{opacity:0;pointer-events:none}
+.intro .portrait{position:static;display:flex;align-items:center;gap:14px;text-align:left;margin-top:18px}
+.intro .portrait img{width:64px!important;height:64px!important;margin:0!important;flex:none;box-shadow:0 0 0 2px rgba(227,200,120,.85),0 10px 30px rgba(0,0,0,.45)!important}
+.intro .portrait figcaption{margin:0!important;padding:8px 14px 8px 0}
+.intro .portrait b{font-size:17px;margin-top:2px}.intro .portrait small{font-size:10px}.intro .portrait span{font-size:12.5px}
+@media (max-width:860px){.intro{order:-1;width:100%}.player .play{width:68px;height:68px}}
+/* the paywall: the second half fades out, the payment rises over it (Irish Times style) */
+.locked{position:relative;max-height:760px;overflow:hidden;transition:max-height .8s var(--ease)}
+.locked::after{content:"";position:absolute;left:0;right:0;bottom:0;height:85%;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,34,0) 0%,rgba(5,8,34,.75) 40%,var(--bg) 78%);transition:opacity .5s}
+.locked.open{max-height:none}.locked.open::after{opacity:0}
+.paywall{margin-top:-260px;padding-top:0!important;z-index:2}
+.paywall::before{content:"";position:absolute;left:50%;top:-40px;width:min(1180px,calc(100% - 24px));height:calc(100% + 40px);transform:translateX(-50%);border-radius:32px 32px 0 0;
+  background:linear-gradient(180deg,rgba(10,16,52,.96),rgba(5,8,34,.98) 30%);border:1px solid rgba(227,200,120,.28);border-bottom:0;box-shadow:0 -30px 90px rgba(0,0,0,.6),0 -1px 0 rgba(227,200,120,.4);z-index:-1}
+.paywall .wrap{padding-top:56px}
+.unlockline{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 34px;font:400 15px var(--body);color:var(--gold2)}
+.unlockline svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.8}
+.peek{display:block;margin:18px 0 0;background:none;border:0;padding:6px 0;cursor:pointer;font:400 14px var(--body);color:var(--ink3);text-decoration:underline;text-underline-offset:4px}
+.peek:hover{color:var(--ink)}
+.locked.open + .paywall{margin-top:0}.locked.open + .paywall .unlockline,.locked.open + .paywall .peek{display:none}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
@@ -329,7 +360,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
           <a class="obtn" href="#arc">See the eight weeks</a>
         </div>
       </div>
-      <figure class="portrait rv"><img src="img/darren.jpg" alt="Darren Byrne"><figcaption><small>Prepared for</small><b>Darren Byrne</b><span>by Victor del Rosal, fiveinnolabs</span></figcaption></figure>
+      <div class="intro rv">
+        <div class="player" id="player">
+          <video id="introVid" src="media/intro.mp4" poster="media/intro-poster.jpg" preload="metadata" playsinline controlslist="nodownload" aria-label="A short hello from me, walking you through this page"></video>
+          <button class="play" id="playBtn" type="button" aria-label="Play the intro"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          <span class="len">1:28 · a hello from me</span>
+        </div>
+        <figure class="portrait"><img src="img/darren.jpg" alt="Darren Byrne"><figcaption><small>Prepared for</small><b>Darren Byrne</b><span>by Victor del Rosal, fiveinnolabs</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -383,6 +421,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
     </div>
   </section>
 
+  <div class="locked" id="locked">
   <section class="paper" id="build">
     <div class="wrap">
       <div class="two">
@@ -410,9 +449,32 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
     </div>
   </section>
 
-  <section id="fee">
+  <section class="dawn" id="next">
+    <div class="art" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="k rv">The fee</p>
+      <p class="k rv">Next steps</p>
+      <h2 class="rv">Three steps <em>to week one.</em></h2>
+      <ol class="steps rv"><li><i>1</i>Your yes</li><li><i>2</i>Setup check and dates</li><li><i>3</i>Agreement and first payment</li></ol>
+    </div>
+  </section>
+
+  <section id="thread">
+    <div class="wrap">
+      <p class="k rv">From week 1 · Messages</p>
+      <h2 class="rv">One place <em>to ask.</em></h2>
+      <p class="lede rv">Questions between sessions go here, not email. I'll reply within two working days.</p>
+      <div class="thread glass rv">
+        <div class="msg"><span class="av" style="--who:47,120,255"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><span class="smp">Sample</span><p>Welcome, Darren. Your practice pack goes up on the week 2 card before we meet. Before week 1, jot down the three month-end tasks that eat most of your time; we'll start from those.</p></div></div>
+        <div class="msg"><span class="av" style="--who:227,200,120"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><span class="smp">Sample</span><p>Bank recs, supplier invoice matching and the variance commentary for the pack.</p></div></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section id="fee" class="paywall">
+    <div class="wrap">
+      <p class="unlockline rv"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>The rest of your hub opens when you choose how to start.</p>
+      <p class="k rv">Your hub, opened</p>
       <h2 class="rv">One fee, <em>two ways</em> to pay.</h2>
       <p class="lede rv">The same eight weeks whichever you choose. Paying in full saves you €140.</p>
       <div class="plans rv" role="radiogroup" aria-label="How you'd like to pay">
@@ -437,31 +499,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
         <button class="gbtn" id="payGo" type="button"><span><i id="payVerb">Pay</i> <b id="payAmt">€3,860</b> <i id="payVia">with Revolut</i></span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
         <p class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span id="payNote"></span></p>
       </div>
+      <button class="peek" id="peek" type="button">Read the rest of the proposal first</button>
       <div class="keeps">
         <div class="glass rv"><b>What you keep</b><p>Three working automations with their READMEs, the demo recording and the 90-day one-pager.</p></div>
         <div class="glass rv"><b>All in</b><p>No VAT or extras on top. Your Claude plan is the only other cost.</p></div>
         <div class="glass rv"><b>Not included</b><p>UiPath or Power Automate platform training: a separate scope if your next role needs it.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dawn" id="next">
-    <div class="art" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="k rv">Next steps</p>
-      <h2 class="rv">Three steps <em>to week one.</em></h2>
-      <ol class="steps rv"><li><i>1</i>Your yes</li><li><i>2</i>Setup check and dates</li><li><i>3</i>Agreement and first payment</li></ol>
-    </div>
-  </section>
-
-  <section id="thread">
-    <div class="wrap">
-      <p class="k rv">From week 1 · Messages</p>
-      <h2 class="rv">One place <em>to ask.</em></h2>
-      <p class="lede rv">Questions between sessions go here, not email. I'll reply within two working days.</p>
-      <div class="thread glass rv">
-        <div class="msg"><span class="av" style="--who:47,120,255"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><span class="smp">Sample</span><p>Welcome, Darren. Your practice pack goes up on the week 2 card before we meet. Before week 1, jot down the three month-end tasks that eat most of your time; we'll start from those.</p></div></div>
-        <div class="msg"><span class="av" style="--who:227,200,120"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><span class="smp">Sample</span><p>Bank recs, supplier invoice matching and the variance commentary for the pack.</p></div></div>
       </div>
     </div>
   </section>
@@ -542,10 +584,25 @@ document.querySelector('.plans').addEventListener('keydown', e => {
   if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
 });
 $('#payGo').addEventListener('click', () => {
+  unlock(false);
   if (PAY[plan]) { window.open(PAY[plan], '_blank', 'noopener'); return; }
   toast(plan === 'full' ? "Noted. I'll send you my Revolut details with the agreement. Nothing is charged here." : "Noted. I'll send you the secure card link with the agreement. Nothing is charged here.");
 });
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3600); }
+
+/* intro video */
+const vid = $('#introVid'), pl = $('#player');
+$('#playBtn').addEventListener('click', () => { vid.controls = true; pl.classList.add('on'); vid.play(); });
+vid.addEventListener('play', () => pl.classList.add('on'));
+/* paywall: the second half opens with "read the rest", or once a way to pay is chosen */
+const locked = $('#locked');
+function unlock(scrollTo) { locked.classList.add('open'); try { localStorage.setItem('db-open', '1'); } catch (e) {} if (scrollTo) locked.scrollIntoView({ behavior: 'smooth' }); }
+try { if (localStorage.getItem('db-open') === '1') locked.classList.add('open'); } catch (e) {}
+$('#peek').addEventListener('click', () => unlock(true));
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t && locked.contains(t) && !locked.classList.contains('open')) { e.preventDefault(); $('#fee').scrollIntoView({ behavior: 'smooth' }); }
+}));
 
 /* staged rise as sections arrive */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
