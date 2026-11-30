@@ -285,12 +285,27 @@ h1 em,h2 em{font-weight:700}
 .portrait b{font-size:22px}
 @media (max-width:860px){.portrait{width:auto!important;aspect-ratio:auto!important;display:flex;align-items:center;gap:16px;text-align:left}
   .portrait img{width:96px;height:96px;margin:0;flex:none}.portrait figcaption{margin:0}.portrait b{font-size:20px}}
+/* the ground, after MexNet (/ie/): a slow gold and blue wash, the fiveinnolabs mark as a diffused drifting pattern,
+   film grain on top. Moves by transform only; reduced motion stops it (Victor, 30 Nov 2026: "lovely gradient and the
+   diffused logo scrolling in background ... fiveinnolabs, subtle understated but yes patterned") */
+.ground{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+main,footer{position:relative;z-index:1}
+.ground .wash{position:absolute;inset:-20%;will-change:transform;background:radial-gradient(34% 30% at 20% 28%,rgba(227,200,120,.16),transparent 72%),radial-gradient(36% 32% at 82% 74%,rgba(47,120,255,.22),transparent 72%),radial-gradient(16% 14% at 64% 20%,rgba(120,90,255,.10),transparent 70%);animation:gfloat 38s ease-in-out infinite alternate}
+@keyframes gfloat{to{transform:translate3d(4%,-3%,0) scale(1.06)}}
+.ground .pat{position:absolute;inset:0;-webkit-mask:radial-gradient(120% 90% at 50% 40%,#000 30%,transparent 85%);mask:radial-gradient(120% 90% at 50% 40%,#000 30%,transparent 85%)}
+.ground .pat::before{content:"";position:absolute;left:-640px;top:-1280px;right:-640px;bottom:-640px;background:url(img/fil-tile.png) 0 0/320px 320px repeat;opacity:.035;animation:gdrift 160s linear infinite;will-change:transform}
+@keyframes gdrift{to{transform:translate3d(320px,640px,0)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper{isolation:isolate}
+.paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/fil-tile-ink.png) 80px 40px/320px 320px repeat;opacity:.025;-webkit-mask:radial-gradient(90% 80% at 70% 50%,#000 20%,transparent 80%);mask:radial-gradient(90% 80% at 70% 50%,#000 20%,transparent 80%)}
+.fil{display:inline-flex;align-items:center;gap:8px;color:var(--ink3)}.fil img{width:22px;height:22px;opacity:.75}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="ground" aria-hidden="true"><i class="wash"></i><i class="pat"></i></div>
 <div class="pbar"><b>Private</b><span>Darren's hub. Open for now, so please don't share the link: sign in with LinkedIn or Google to secure it.</span></div>
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
@@ -451,7 +466,7 @@ h1 em,h2 em{font-weight:700}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>One-to-one AI Automation Coaching with Victor del Rosal, fiveinnolabs</span><span>Private to the two of us · practice data only</span></div></footer>
+<footer><div class="wrap"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span class="fil">by <img src="img/fil-mark.png" alt=""> fiveinnolabs</span><span>One-to-one AI Automation Coaching with Victor del Rosal</span><span>Private to the two of us · practice data only</span></div></footer>
 
 <div class="veil" id="veil" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
