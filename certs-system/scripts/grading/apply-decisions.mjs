@@ -6,7 +6,8 @@
 //   "uid": "...", "decision": "approve" | "resubmit" | "hold",
 //   "items": { "<exerciseId>": { "verdict": "PASS"|"REPEAT", "feedback": "..." } | "drop" },
 //   "notes": ["learner-facing to-do", ...],
-//   "name": "...", "nameSource": "..." (optional: only used when the profile has no name) } ] }
+//   "name": "...", "nameSource": "..." (optional: only used when the profile has no name),
+//   "nameOverride": "..." (optional, needs nameSource: replaces the profile name on Victor's say-so) } ] }
 //
 // approve  -> issue Level 1 on certs (emails the learner), then cert-resolve "pass".
 //             Every kept item must be PASS; "drop" leaves an item out of the record.
@@ -69,8 +70,9 @@ try {
       if (!(meta.emailProven && meta.emailProven.method === "code" && String(meta.emailProven.email).toLowerCase() === email)) { r.error = "email not proven"; results.push(r); continue; }
       const user = await (await fetch(`${fs}/users/${l.uid}`, { headers: { Authorization: "Bearer " + token } })).json();
       // l.name overrides an empty profile name; l.nameSource must say where it came from (the learner's own page).
-      const name = String(user.fields?.displayName?.stringValue || (l.nameSource ? l.name : "") || "").normalize("NFC").trim();
-      if (l.name && !user.fields?.displayName?.stringValue) r.nameSource = l.nameSource;
+      // l.nameOverride (Victor's call, with nameSource) replaces the profile name, e.g. an agent-named account.
+      const name = String((l.nameOverride && l.nameSource ? l.nameOverride : "") || user.fields?.displayName?.stringValue || (l.nameSource ? l.name : "") || "").normalize("NFC").trim();
+      if (l.nameOverride || (l.name && !user.fields?.displayName?.stringValue)) r.nameSource = l.nameSource;
       if (name.length < 2 || name.includes("@")) { r.error = "no usable profile name"; results.push(r); continue; }
       r.name = name;
       if (DRY) { r.wouldIssue = true; results.push(r); continue; }
