@@ -4054,7 +4054,7 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
         <div>
           <template x-for="t in items" :key="t.id">
             <div class="tm-adm-row">
-              <div class="tm-adm-meta"><span class="tm-pill" :class="t.status" x-text="t.status"></span><span x-text="who(t)"></span> &middot; shown as <b x-text="t.display"></b><span x-show="t.role" x-text="', ' + t.role"></span><a x-show="t.nameMode === 'linkedin'" :href="t.linkedin" target="_blank" rel="noopener" style="margin-left:6px;">LinkedIn ↗</a></div>
+              <div class="tm-adm-meta"><span class="tm-pill" :class="t.status" x-text="t.status"></span><span x-text="who(t)"></span> &middot; shown as <b x-text="t.display"></b><span x-show="t.role" x-text="', ' + t.role"></span><a x-show="t.nameMode === 'linkedin' && TM_LI.test(t.linkedin || '')" :href="TM_LI.test(t.linkedin || '') ? t.linkedin : null" target="_blank" rel="noopener" style="margin-left:6px;">LinkedIn ↗</a></div>
               <p x-text="quote(t)"></p>
               <button class="go" x-show="t.status !== 'approved'" @click="setStatus(t, 'approved')">Approve for home page</button>
               <button x-show="t.status !== 'hidden'" @click="setStatus(t, 'hidden')">Hide</button>

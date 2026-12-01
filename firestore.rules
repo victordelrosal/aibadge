@@ -191,8 +191,9 @@ service cloud.firestore {
           && request.resource.data.display is string && request.resource.data.display.size() >= 2 && request.resource.data.display.size() <= 80
           && request.resource.data.nameMode in ['short', 'full', 'linkedin']
           && request.resource.data.linkedin is string
-          && (request.resource.data.nameMode != 'linkedin'
-              || request.resource.data.linkedin.matches('^https://([a-z]{2,3}[.])?linkedin[.]com/in/[A-Za-z0-9_%-]+/?$'));
+          && (request.resource.data.nameMode == 'linkedin'
+              ? request.resource.data.linkedin.matches('^https://([a-z]{2,3}[.])?linkedin[.]com/in/[A-Za-z0-9_%-]+/?$')
+              : request.resource.data.linkedin == '');
       allow update: if isAdmin();
       allow delete: if isOwner(uid) || isAdmin();
     }
