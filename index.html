@@ -3263,6 +3263,16 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
           <p x-show="$store.review.status === 'pending' && $store.review.data && $store.review.data.rereviewAt" style="margin:14px 0 0;font:600 14px/1.45 -apple-system,sans-serif;color:#1d4d8c;">Your fixes are in the queue to be marked again.</p>
         </section>
 
+        <!-- Share your story (1 Dec 2026, Victor: "a way for users to leave the testimonial that can go to ... the landing page") -->
+        <section class="tm-card" x-show="$store.auth.isLoggedIn && !$store.auth.viewingAs" style="display:none;">
+          <div class="tm-card-ico" aria-hidden="true">&#128172;</div>
+          <div class="tm-card-body">
+            <div class="tm-card-title" x-text="$store.testi.doc ? ($store.testi.doc.status === 'approved' ? 'Your story is on the AI Badge home page' : 'Thank you. Your story is with Victor') : 'Has AI Badge helped you?'"></div>
+            <div class="tm-card-sub" x-text="$store.testi.doc ? ($store.testi.doc.status === 'approved' ? 'People deciding whether to start can read it. You can edit it any time.' : 'He reads each one before it goes on the home page. You can still edit it.') : 'Share a few lines about what changed for you. With your permission, it goes on the home page to help others decide.'"></div>
+          </div>
+          <button type="button" class="tm-card-btn" @click="$store.ui.showModal('testimonial')" x-text="$store.testi.doc ? 'Edit your story' : 'Share your story'"></button>
+        </section>
+
         <!-- ===== LEVEL 2 · AI on the Terminal (optional, not required for the cert) ===== -->
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0 14px;padding-top:22px;border-top:1px solid rgba(0,0,54,0.08);">
           <div>
@@ -4034,6 +4044,26 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
     <h1 class="lms-heading" style="margin-bottom:4px;">Activity &amp; Analytics</h1>
     <p class="lms-subheading" style="margin-bottom:20px;" x-text="users.length + ' learner' + (users.length !== 1 ? 's' : '') + (matrixLoading ? ' · loading progress…' : '')"></p>
 
+    <!-- Learner stories queue (1 Dec 2026): approve puts one on the home page -->
+    <section class="tm-adm" x-data="testimonialAdmin()" x-init="$watch('$store.ui.view', v => { if (v === 'admin') load() }); if ($store.ui.view === 'admin') load()" x-show="loaded && items.length">
+      <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" @click="open = !open">
+        <strong style="font:700 16px/1.3 -apple-system,sans-serif;" x-text="'Learner stories · ' + pending + ' waiting for you'"></strong>
+        <span x-text="open ? 'Hide' : 'Show'" style="font:600 13px/1 -apple-system,sans-serif;color:#1d4d8c;"></span>
+      </div>
+      <template x-if="open">
+        <div>
+          <template x-for="t in items" :key="t.id">
+            <div class="tm-adm-row">
+              <div class="tm-adm-meta"><span class="tm-pill" :class="t.status" x-text="t.status"></span><span x-text="who(t)"></span> &middot; shown as <b x-text="t.display"></b><span x-show="t.role" x-text="', ' + t.role"></span><a x-show="t.nameMode === 'linkedin'" :href="t.linkedin" target="_blank" rel="noopener" style="margin-left:6px;">LinkedIn ↗</a></div>
+              <p x-text="quote(t)"></p>
+              <button class="go" x-show="t.status !== 'approved'" @click="setStatus(t, 'approved')">Approve for home page</button>
+              <button x-show="t.status !== 'hidden'" @click="setStatus(t, 'hidden')">Hide</button>
+            </div>
+          </template>
+        </div>
+      </template>
+    </section>
+
     <!-- KPI cards -->
     <div class="amx-kpis" x-show="!loading">
       <div class="amx-kpi"><div class="amx-kpi-val" x-text="kpis.total"></div><div class="amx-kpi-lab">Learners</div></div>
@@ -4718,6 +4748,61 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
   </div>
 </div>
 
+<!-- ===================== TESTIMONIAL MODAL (1 Dec 2026) ===================== -->
+<div x-show="$store.ui.activeModal === 'testimonial'" x-transition.opacity.duration.200ms
+     @keydown.escape.window="$store.ui.closeModal()"
+     style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);"
+     @click.self="$store.ui.closeModal()">
+  <div x-data="testimonialForm()" x-init="$watch('$store.ui.activeModal', v => { if (v === 'testimonial') fill() })" class="modal-scroll tm-modal" role="dialog" aria-modal="true" aria-labelledby="tm-h">
+    <button type="button" class="tm-x" @click="$store.ui.closeModal()" aria-label="Close">&times;</button>
+    <h2 id="tm-h" class="tm-h">Share your AI Badge story</h2>
+    <p class="tm-lead">A few honest lines help someone else decide whether to start. Answer the first question; the others are optional.</p>
+
+    <form @submit.prevent="save()" novalidate>
+      <label class="tm-q" for="tm-impact">How has AI Badge changed your confidence, your AI literacy or what you can do with AI?</label>
+      <textarea id="tm-impact" class="tm-in" rows="3" maxlength="600" x-model="impact" placeholder="Before AI Badge I ... Now I ..."></textarea>
+      <div class="tm-count" x-text="impact.trim().length + ' / 600'"></div>
+
+      <label class="tm-q" for="tm-built">Did you build something or solve a problem with it? <span>Optional</span></label>
+      <textarea id="tm-built" class="tm-in" rows="2" maxlength="400" x-model="built" placeholder="A website for my business, a report that used to take a day ..."></textarea>
+
+      <label class="tm-q" for="tm-rec">Why would you recommend it? What can people expect, at work or in their career? <span>Optional</span></label>
+      <textarea id="tm-rec" class="tm-in" rows="2" maxlength="400" x-model="recommend"></textarea>
+
+      <label class="tm-q" for="tm-role">Your role, as you would like it shown <span>Optional</span></label>
+      <input id="tm-role" class="tm-in" type="text" maxlength="80" x-model="role" placeholder="MSc Data Analytics student, Marketing manager ...">
+
+      <fieldset class="tm-names">
+        <legend class="tm-q">How should your name appear?</legend>
+        <label class="tm-opt"><input type="radio" value="short" x-model="nameMode"><span>First name and initial <b x-text="'(' + shortName() + ')'"></b></span></label>
+        <label class="tm-opt"><input type="radio" value="full" x-model="nameMode"><span>Full name</span></label>
+        <label class="tm-opt"><input type="radio" value="linkedin" x-model="nameMode"><span>Full name, linked to my LinkedIn profile</span></label>
+      </fieldset>
+      <div x-show="nameMode !== 'short' || !name.trim()">
+        <label class="tm-q" for="tm-name">Your full name</label>
+        <input id="tm-name" class="tm-in" type="text" maxlength="80" x-model="name" autocomplete="name">
+      </div>
+      <div x-show="nameMode === 'linkedin'">
+        <label class="tm-q" for="tm-li">Your LinkedIn profile link</label>
+        <input id="tm-li" class="tm-in" type="url" maxlength="200" x-model="linkedin" placeholder="https://www.linkedin.com/in/your-name">
+      </div>
+
+      <div class="tm-prev" x-show="impact.trim().length >= 20">
+        <div class="tm-prev-k">Preview</div>
+        <p class="tm-prev-q" x-text="quote()"></p>
+        <div class="tm-prev-a"><strong x-text="display()"></strong><span x-show="role.trim()" x-text="', ' + role.trim()"></span><span x-show="nameMode === 'linkedin'"> &middot; LinkedIn</span></div>
+      </div>
+
+      <label class="tm-consent"><input type="checkbox" x-model="consent"><span>I agree that fiveinnolabs may show this on aibadge.app and in AI Badge promotion. I can edit or remove it any time.</span></label>
+
+      <p class="tm-err" x-show="err" x-text="err" role="alert"></p>
+      <button type="submit" class="tm-send" :disabled="busy" x-text="busy ? 'Saving…' : ($store.testi.doc ? 'Save changes' : 'Send my story')"></button>
+      <button type="button" class="tm-del" x-show="$store.testi.doc" @click="remove()" :disabled="busy">Remove my story</button>
+      <p class="tm-note">Victor reads every story before it goes on the home page. Editing an approved story sends it back to him first.</p>
+    </form>
+  </div>
+</div>
+
 <!-- ===================== UPGRADE MODAL (freemium lock) ===================== -->
 
 <div x-show="$store.ui.activeModal === 'upgrade'"
@@ -4980,11 +5065,12 @@ document.querySelectorAll('#navLinks a').forEach(a => {
   }
 
   let current = 0;
-  const originalCount = slides.length;
 
+  // live count: approved learner testimonials are added after load (1 Dec 2026)
   function totalPages() {
-    return Math.ceil(originalCount / slidesPerView());
+    return Math.ceil(track.children.length / slidesPerView());
   }
+  window.aibTestimonialsRefresh = () => { current = 0; buildDots(); goTo(0); };
 
   function buildDots() {
     dotsContainer.innerHTML = '';
@@ -8249,6 +8335,194 @@ try{
 })();
 </script>
 
+<script>
+/* Testimonials (1 Dec 2026, Victor: "a way for users to leave the testimonial that can go to ... the landing page ...
+   first name and the first letter of their surname, their full name or ... link ... to their own LinkedIn profile").
+   One doc per learner at testimonials/{uid}; learner saves are always 'pending'; Victor approves in #/admin;
+   approved stories join the home-page carousel. Rules: firestore.rules match /testimonials. */
+var TM_LI = /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9_%-]+\/?$/;
+function tmShort(n) {
+  var w = String(n || '').trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return '';
+  return w.length > 1 ? w[0] + ' ' + w[w.length - 1].charAt(0).toUpperCase() + '.' : w[0];
+}
+function tmQuote(t) {
+  return [t.impact, t.built, t.recommend].map(function (x) { x = String(x || '').trim(); return x && !/[.!?]$/.test(x) ? x + '.' : x; }).filter(Boolean).join(' ');
+}
+document.addEventListener('alpine:init', function () {
+  Alpine.store('testi', {
+    doc: null, uid: null,
+    init() {
+      var self = this;
+      Alpine.effect(function () {
+        var a = Alpine.store('auth'), u = a.user && !a.viewingAs ? a.user.uid : null;
+        if (u === self.uid) return;
+        self.uid = u; self.doc = null;
+        if (!u) return;
+        db.collection('testimonials').doc(u).get().then(function (d) { if (self.uid === u) self.doc = d.exists ? d.data() : null; }).catch(function () {});
+      });
+    }
+  });
+});
+function testimonialForm() {
+  return {
+    impact: '', built: '', recommend: '', role: '', name: '', nameMode: 'short', linkedin: '', consent: false, busy: false, err: '',
+    fill() {
+      var d = Alpine.store('testi').doc, a = Alpine.store('auth');
+      this.err = '';
+      this.name = a.certNameDraft || '';
+      if (d) {
+        this.impact = d.impact || ''; this.built = d.built || ''; this.recommend = d.recommend || ''; this.role = d.role || '';
+        this.nameMode = d.nameMode || 'short'; this.linkedin = d.linkedin || ''; this.consent = true;
+        if (d.nameMode !== 'short' && d.display) this.name = d.display;
+      }
+    },
+    shortName() { return tmShort(this.name) || 'Your name'; },
+    display() { return this.nameMode === 'short' ? this.shortName() : (this.name.trim() || 'Your name'); },
+    quote() { return tmQuote(this); },
+    cleanLi() {
+      var v = String(this.linkedin || '').trim().split(/[?#]/)[0];
+      if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+      return v.replace(/^http:/i, 'https:');
+    },
+    async save() {
+      this.err = '';
+      var a = Alpine.store('auth'), uid = a.user && a.user.uid;
+      if (!uid || a.viewingAs) { this.err = 'Sign in again, then send your story.'; return; }
+      if (this.impact.trim().length < 20) { this.err = 'Write at least a sentence for the first question.'; return; }
+      var nm = String(this.name || '').replace(/\s+/g, ' ').trim();
+      if (nm.length < 2 || /[@<>]/.test(nm)) { this.err = 'Type your name as you want it shown.'; return; }
+      if (this.nameMode !== 'short' && !/\s/.test(nm)) { this.err = 'Add your surname for the full-name option.'; return; }
+      var li = this.nameMode === 'linkedin' ? this.cleanLi() : '';
+      if (this.nameMode === 'linkedin' && !TM_LI.test(li)) { this.err = 'Paste your LinkedIn profile link, like https://www.linkedin.com/in/your-name'; return; }
+      if (!this.consent) { this.err = 'Tick the box so we may show your story.'; return; }
+      var doc = {
+        uid: uid, impact: this.impact.trim(), built: this.built.trim(), recommend: this.recommend.trim(), role: this.role.trim(),
+        nameMode: this.nameMode, display: this.nameMode === 'short' ? tmShort(nm) : nm, linkedin: li,
+        status: 'pending', consent: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      this.busy = true;
+      try {
+        await db.collection('testimonials').doc(uid).set(doc);
+        Alpine.store('testi').doc = Object.assign({}, doc, { updatedAt: null });
+        Alpine.store('ui').closeModal();
+      } catch (e) { this.err = 'Could not save your story. Try again in a moment.'; }
+      this.busy = false;
+    },
+    async remove() {
+      var a = Alpine.store('auth'), uid = a.user && a.user.uid;
+      if (!uid || !confirm('Remove your story from AI Badge?')) return;
+      this.busy = true;
+      try { await db.collection('testimonials').doc(uid).delete(); Alpine.store('testi').doc = null; Alpine.store('ui').closeModal(); }
+      catch (e) { this.err = 'Could not remove it. Try again in a moment.'; }
+      this.busy = false;
+    }
+  };
+}
+/* Victor's queue in #/admin: approve puts a story on the home page, hide takes it off */
+function testimonialAdmin() {
+  return {
+    items: [], open: true, loaded: false,
+    async load() {
+      try {
+        var snap = await db.collection('testimonials').get();
+        var rank = { pending: 0, approved: 1, hidden: 2 };
+        this.items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); })
+          .sort(function (x, y) { return (rank[x.status] - rank[y.status]) || ((y.updatedAt && y.updatedAt.seconds || 0) - (x.updatedAt && x.updatedAt.seconds || 0)); });
+      } catch (e) {}
+      this.loaded = true;
+    },
+    quote(t) { return tmQuote(t); },
+    who(t) {
+      var us = (typeof this.users !== 'undefined' && this.users) || [], u = us.find(function (x) { return x.id === t.id; });
+      return u ? (u.fullName || u.displayName || u.email || t.id) : t.id;
+    },
+    get pending() { return this.items.filter(function (t) { return t.status === 'pending'; }).length; },
+    async setStatus(t, st) {
+      var patch = { status: st };
+      if (st === 'approved') patch.approvedAt = firebase.firestore.FieldValue.serverTimestamp();
+      try { await db.collection('testimonials').doc(t.id).update(patch); t.status = st; this.items = this.items.slice(); }
+      catch (e) { alert('Could not update: ' + e.message); }
+    }
+  };
+}
+/* Home page: approved learner stories go first in the "In their words" carousel */
+(function () {
+  function run() {
+    var track = document.getElementById('testimonials-track');
+    if (!track || typeof db === 'undefined' || !db) return;
+    db.collection('testimonials').where('status', '==', 'approved').limit(24).get().then(function (snap) {
+      var rows = snap.docs.map(function (d) { return d.data(); })
+        .sort(function (x, y) { return (y.approvedAt && y.approvedAt.seconds || 0) - (x.approvedAt && x.approvedAt.seconds || 0); });
+      if (!rows.length) return;
+      var first = track.firstChild;
+      rows.forEach(function (t) {
+        var slide = document.createElement('article'); slide.className = 'carousel-slide';
+        var box = document.createElement('div'); box.className = 'testimonial';
+        var q = document.createElement('p'); q.className = 'testimonial-quote'; q.textContent = tmQuote(t);
+        var by = document.createElement('div'); by.className = 'testimonial-author';
+        var nm;
+        if (t.nameMode === 'linkedin' && TM_LI.test(t.linkedin || '')) {
+          nm = document.createElement('a'); nm.href = t.linkedin; nm.target = '_blank'; nm.rel = 'noopener nofollow'; nm.className = 'tm-li';
+          var st = document.createElement('strong'); st.textContent = t.display; nm.appendChild(st);
+        } else { nm = document.createElement('strong'); nm.textContent = t.display; }
+        by.appendChild(nm);
+        by.appendChild(document.createTextNode(', ' + (t.role ? t.role + ' · ' : '') + 'AI Badge learner'));
+        box.appendChild(q); box.appendChild(by); slide.appendChild(box);
+        track.insertBefore(slide, first);
+      });
+      if (window.aibTestimonialsRefresh) window.aibTestimonialsRefresh();
+    }).catch(function () {});
+  }
+  window.aibTestimonialsLoad = run;
+  if (document.readyState === 'complete') setTimeout(run, 0); else window.addEventListener('load', function () { setTimeout(run, 0); });
+})();
+</script>
+<style>
+.tm-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 0;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,54,0.08);box-shadow:0 1px 2px rgba(0,0,54,0.04),0 14px 30px -22px rgba(0,0,54,0.3)}
+.tm-card-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:rgba(29,77,140,0.10)}
+.tm-card-body{flex:1;min-width:200px}
+.tm-card-title{font:700 16px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:#000036}
+.tm-card-sub{font:400 13.5px/1.45 -apple-system,sans-serif;color:rgba(60,60,67,0.7);margin-top:3px}
+.tm-card-btn{flex:0 0 auto;height:42px;padding:0 18px;border:none;border-radius:12px;background:#1d4d8c;color:#fff;font:600 14px/1 -apple-system,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(29,77,140,0.25)}
+.tm-card-btn:hover{transform:translateY(-1px)}
+.lms-dark .tm-card{background:#0b0f2a;border-color:rgba(255,255,255,0.08)}
+.lms-dark .tm-card-title{color:#f5f5f5}.lms-dark .tm-card-sub{color:rgba(235,235,245,0.6)}
+.tm-modal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:20px;max-width:520px;width:calc(100% - 32px);max-height:90vh;overflow:hidden auto;padding:26px 24px 22px;box-shadow:0 24px 70px rgba(0,0,0,0.32)}
+.tm-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border:none;border-radius:50%;background:#F2F2F7;font-size:18px;line-height:1;cursor:pointer;color:#3c3c43}
+.tm-h{font:700 21px/1.25 -apple-system,BlinkMacSystemFont,sans-serif;color:#000036;margin:0 36px 6px 0}
+.tm-lead{font:400 14px/1.5 -apple-system,sans-serif;color:rgba(60,60,67,0.75);margin:0 0 14px}
+.tm-q{display:block;font:600 13.5px/1.4 -apple-system,sans-serif;color:#000036;margin:14px 0 6px;padding:0}
+.tm-q span{font-weight:400;color:rgba(60,60,67,0.5);margin-left:4px}
+.tm-in{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid rgba(0,0,54,0.15);border-radius:12px;font:400 15px/1.45 -apple-system,sans-serif;color:#000036;background:#fbfbfd;resize:vertical}
+.tm-in:focus{outline:none;border-color:#1d4d8c;box-shadow:0 0 0 3px rgba(29,77,140,0.15);background:#fff}
+.tm-count{text-align:right;font:400 11.5px/1 -apple-system,sans-serif;color:rgba(60,60,67,0.45);margin-top:4px}
+.tm-names{border:none;margin:14px 0 0;padding:0}.tm-names legend{margin:0 0 2px}
+.tm-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-top:6px;border:1px solid rgba(0,0,54,0.1);border-radius:12px;font:400 14px/1.35 -apple-system,sans-serif;color:#000036;cursor:pointer}
+.tm-opt:has(input:checked){border-color:#1d4d8c;background:rgba(29,77,140,0.06)}
+.tm-opt b{font-weight:600;color:rgba(60,60,67,0.6)}
+.tm-prev{margin-top:16px;padding:14px 16px;border-radius:14px;background:#F2F2F7}
+.tm-prev-k{font:700 10.5px/1 -apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(60,60,67,0.5);margin-bottom:8px}
+.tm-prev-q{font:italic 400 15px/1.55 Georgia,serif;color:#000036;margin:0 0 8px}
+.tm-prev-a{font:400 13px/1.4 -apple-system,sans-serif;color:rgba(60,60,67,0.75)}
+.tm-consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font:400 13px/1.45 -apple-system,sans-serif;color:rgba(60,60,67,0.85);cursor:pointer}
+.tm-consent input{margin-top:3px}
+.tm-err{margin:12px 0 0;font:600 13.5px/1.4 -apple-system,sans-serif;color:#b42318}
+.tm-send{width:100%;margin-top:16px;height:48px;border:none;border-radius:14px;background:#1d4d8c;color:#fff;font:600 15px/1 -apple-system,sans-serif;cursor:pointer}
+.tm-send:disabled,.tm-del:disabled{opacity:.6;cursor:default}
+.tm-del{display:block;margin:10px auto 0;background:none;border:none;color:#b42318;font:500 13.5px/1.4 -apple-system,sans-serif;cursor:pointer;padding:6px}
+.tm-note{margin:10px 0 0;text-align:center;font:400 12px/1.45 -apple-system,sans-serif;color:rgba(60,60,67,0.5)}
+.testimonial-author a.tm-li{color:inherit;text-decoration:none;border-bottom:1px solid rgba(10,102,194,0.4)}
+.tm-adm{margin:0 0 22px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,54,0.08)}
+.tm-adm-row{padding:14px 0;border-top:1px solid rgba(0,0,54,0.07)}
+.tm-adm-row p{margin:4px 0 8px;font:italic 400 14.5px/1.5 Georgia,serif;color:#000036}
+.tm-adm-meta{font:400 12.5px/1.4 -apple-system,sans-serif;color:rgba(60,60,67,0.65)}
+.tm-pill{display:inline-block;padding:3px 9px;border-radius:999px;font:700 11px/1.3 -apple-system,sans-serif;margin-right:6px}
+.tm-pill.pending{background:rgba(255,149,0,0.15);color:#9a5a00}.tm-pill.approved{background:rgba(52,199,89,0.15);color:#1d6e36}.tm-pill.hidden{background:#F2F2F7;color:#636366}
+.tm-adm button{height:32px;padding:0 14px;border-radius:10px;border:1px solid rgba(0,0,54,0.15);background:#fff;font:600 13px/1 -apple-system,sans-serif;cursor:pointer;margin-right:6px}
+.tm-adm button.go{background:#1d4d8c;color:#fff;border-color:#1d4d8c}
+.lms-dark .tm-adm{background:#0b0f2a;border-color:rgba(255,255,255,0.08)}.lms-dark .tm-adm-row p{color:#f5f5f5}
+</style>
 <script>
 /* Fair membership loader (14 Oct 2026). Asks the worker whether THIS account may see the offer, and only then
    loads assets/js/fair-membership.js. Skipped outright for NCI accounts and on any device that has used an NCI

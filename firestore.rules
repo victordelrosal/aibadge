@@ -173,6 +173,31 @@ service cloud.firestore {
     }
 
     // ----------------------------------------------------------------
+    // Testimonials (1 Dec 2026, Victor: "a way for users to leave the testimonial that can go to ... the landing page").
+    // One per learner, doc id = uid. Learner writes always land as 'pending'; only admin approves or hides.
+    // Approved docs are public (landing carousel), so they hold only the public name line, never an email.
+    // ----------------------------------------------------------------
+    match /testimonials/{uid} {
+      allow read: if resource.data.status == 'approved' || isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+          && request.resource.data.uid == uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.keys().hasOnly(['uid', 'impact', 'built', 'recommend', 'role', 'nameMode', 'display', 'linkedin', 'status', 'consent', 'updatedAt'])
+          && request.resource.data.consent == true
+          && request.resource.data.impact is string && request.resource.data.impact.size() >= 20 && request.resource.data.impact.size() <= 600
+          && request.resource.data.built is string && request.resource.data.built.size() <= 400
+          && request.resource.data.recommend is string && request.resource.data.recommend.size() <= 400
+          && request.resource.data.role is string && request.resource.data.role.size() <= 80
+          && request.resource.data.display is string && request.resource.data.display.size() >= 2 && request.resource.data.display.size() <= 80
+          && request.resource.data.nameMode in ['short', 'full', 'linkedin']
+          && request.resource.data.linkedin is string
+          && (request.resource.data.nameMode != 'linkedin'
+              || request.resource.data.linkedin.matches('^https://([a-z]{2,3}[.])?linkedin[.]com/in/[A-Za-z0-9_%-]+/?$'));
+      allow update: if isAdmin();
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    // ----------------------------------------------------------------
     // Default deny
     // ----------------------------------------------------------------
     match /{document=**} {
