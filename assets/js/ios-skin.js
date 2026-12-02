@@ -5,12 +5,20 @@
   var KEY = 'aib-skin', m = /[?&]skin=(ios|off)\b/.exec(location.search);
   try { if (m) m[1] === 'ios' ? localStorage.setItem(KEY, 'ios') : localStorage.removeItem(KEY); } catch (e) {}
   var on; try { on = localStorage.getItem(KEY) === 'ios'; } catch (e) { on = false; }
-  if (!on) return;
 
   var root = document.documentElement;
-  root.classList.add('ios');
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=7';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=9';
   document.head.appendChild(css);
+
+  // The level navbar runs for every learner, skin or not (Victor, 2 Dec 2026: logged in as an L2 learner and the bar
+  // had not changed). ?navlvl=0..5 previews a level on this tab only; ?navlvl=off ends the preview.
+  var pv = /[?&]navlvl=(off|[0-5])\b/.exec(location.search);
+  try { if (pv) pv[1] === 'off' ? sessionStorage.removeItem('aib-navlvl') : sessionStorage.setItem('aib-navlvl', pv[1]); } catch (e) {}
+  setInterval(level, 700);
+  if (document.readyState !== 'loading') level(); else document.addEventListener('DOMContentLoaded', level);
+
+  if (!on) return;
+  root.classList.add('ios');
   var vp = document.querySelector('meta[name="viewport"]');
   if (vp && !/viewport-fit/.test(vp.content)) vp.content += ', viewport-fit=cover';
 
@@ -53,13 +61,9 @@
     var learn = document.querySelector('.ios-tab[data-tab="learn"]'); if (learn) learn.classList.toggle('on', showBar);
     var dot = document.querySelector('.ios-tab .ios-dot');
     if (dot) { var n = 0; try { n = Alpine.store('news').unseenCount || 0; } catch (e) {} dot.textContent = n > 0 ? n : ''; }
-    level();
   }
 
   // Level navbar: the bar takes the metal of the learner's AI Badge level (ios-skin.css "Level navbar").
-  // ?navlvl=0..5 previews a level on this tab only; ?navlvl=off ends the preview.
-  var pv = /[?&]navlvl=(off|[0-5])\b/.exec(location.search);
-  try { if (pv) pv[1] === 'off' ? sessionStorage.removeItem('aib-navlvl') : sessionStorage.setItem('aib-navlvl', pv[1]); } catch (e) {}
   function level() {
     var lv = 0, p = null;
     try { p = sessionStorage.getItem('aib-navlvl'); } catch (e) {}
