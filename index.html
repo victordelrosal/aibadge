@@ -2573,6 +2573,18 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
     <!-- fair membership card: filled only by assets/js/fair-membership.js, which never loads for NCI accounts -->
     <div id="fair-slot"></div>
 
+    <!-- Share your story, top of the dashboard (2 Dec 2026, Victor: "a clear invite beckoning user to leave a testimonial must be very visible") -->
+    <section class="tm-hero" x-show="$store.auth.isLoggedIn && !$store.auth.loading" style="display:none;" :class="$store.testi.doc && 'tm-hero-done'">
+      <div class="tm-hero-glow" aria-hidden="true"></div>
+      <div class="tm-hero-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="tm-hero-body">
+        <div class="tm-hero-k" x-text="$store.testi.doc ? ($store.testi.doc.status === 'approved' ? 'Your story is live' : 'Story received') : 'Your story can help someone start'"></div>
+        <div class="tm-hero-t" x-text="$store.testi.doc ? ($store.testi.doc.status === 'approved' ? 'Thank you. Your story is on the AI Badge home page.' : 'Thank you. Victor reads every story before it goes on the home page.') : 'How has AI Badge helped you? Tell us in two minutes.'"></div>
+        <div class="tm-hero-s" x-show="!$store.testi.doc">Your words go on the AI Badge home page, with your name shown the way you choose.</div>
+      </div>
+      <button type="button" class="tm-hero-btn" @click="$store.ui.showModal('testimonial')" x-text="$store.testi.doc ? 'Edit your story' : 'Share your story \u2192'"></button>
+    </section>
+
     <!-- Not enrolled (legacy loading race only): refresh button.
          Free-tier users skip this and see the tutorial list directly. -->
     <template x-if="!$store.auth.isEnrolled && !$store.auth.loading && !$store.auth.isFreeTier">
@@ -3263,15 +3275,6 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
           <p x-show="$store.review.status === 'pending' && $store.review.data && $store.review.data.rereviewAt" style="margin:14px 0 0;font:600 14px/1.45 -apple-system,sans-serif;color:#1d4d8c;">Your fixes are in the queue to be marked again.</p>
         </section>
 
-        <!-- Share your story (1 Dec 2026, Victor: "a way for users to leave the testimonial that can go to ... the landing page") -->
-        <section class="tm-card" x-show="$store.auth.isLoggedIn && !$store.auth.viewingAs" style="display:none;">
-          <div class="tm-card-ico" aria-hidden="true">&#128172;</div>
-          <div class="tm-card-body">
-            <div class="tm-card-title" x-text="$store.testi.doc ? ($store.testi.doc.status === 'approved' ? 'Your story is on the AI Badge home page' : 'Thank you. Your story is with Victor') : 'Has AI Badge helped you?'"></div>
-            <div class="tm-card-sub" x-text="$store.testi.doc ? ($store.testi.doc.status === 'approved' ? 'People deciding whether to start can read it. You can edit it any time.' : 'He reads each one before it goes on the home page. You can still edit it.') : 'Share a few lines about what changed for you. With your permission, it goes on the home page to help others decide.'"></div>
-          </div>
-          <button type="button" class="tm-card-btn" @click="$store.ui.showModal('testimonial')" x-text="$store.testi.doc ? 'Edit your story' : 'Share your story'"></button>
-        </section>
 
         <!-- ===== LEVEL 2 · AI on the Terminal (optional, not required for the cert) ===== -->
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0 14px;padding-top:22px;border-top:1px solid rgba(0,0,54,0.08);">
@@ -8355,7 +8358,7 @@ document.addEventListener('alpine:init', function () {
     init() {
       var self = this;
       Alpine.effect(function () {
-        var a = Alpine.store('auth'), u = a.user && !a.viewingAs ? a.user.uid : null;
+        var a = Alpine.store('auth'), u = a.user ? a.user.uid : null;
         if (u === self.uid) return;
         self.uid = u; self.doc = null;
         if (!u) return;
@@ -8479,6 +8482,20 @@ function testimonialAdmin() {
 })();
 </script>
 <style>
+.tm-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 26px;padding:22px 24px;border-radius:20px;color:#fff;background:linear-gradient(125deg,#1d4d8c 0%,#000036 70%);box-shadow:0 18px 40px -22px rgba(0,0,54,0.6),inset 0 1px 0 rgba(255,255,255,0.12)}
+.tm-hero-glow{position:absolute;inset:0;background:radial-gradient(90% 120% at 100% 0%,rgba(212,175,55,0.35),rgba(212,175,55,0) 55%);pointer-events:none}
+.tm-hero-stars{position:relative;flex:0 0 auto;font-size:15px;letter-spacing:2px;color:#F5D36B;text-shadow:0 0 12px rgba(245,211,107,0.6)}
+.tm-hero-body{position:relative;flex:1;min-width:220px}
+.tm-hero-k{font:700 11px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F5D36B;margin-bottom:7px}
+.tm-hero-t{font:700 19px/1.3 -apple-system,BlinkMacSystemFont,sans-serif}
+.tm-hero-s{font:400 14px/1.45 -apple-system,sans-serif;color:rgba(255,255,255,0.78);margin-top:5px}
+.tm-hero-btn{position:relative;flex:0 0 auto;height:46px;padding:0 22px;border:none;border-radius:14px;background:linear-gradient(135deg,#D4AF37,#F5E7A0);color:#0A0E27;font:700 15px/1 -apple-system,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(212,175,55,0.45);transition:transform .15s}
+.tm-hero-btn:hover{transform:translateY(-2px)}
+.tm-hero:not(.tm-hero-done) .tm-hero-btn{animation:tmPulse 2.6s ease-in-out infinite}
+@keyframes tmPulse{0%,100%{box-shadow:0 8px 22px rgba(212,175,55,0.45)}50%{box-shadow:0 8px 30px rgba(212,175,55,0.85),0 0 0 6px rgba(212,175,55,0.18)}}
+@media (prefers-reduced-motion:reduce){.tm-hero-btn{animation:none!important}}
+.tm-hero-done{padding:14px 20px;background:linear-gradient(125deg,#1d4d8c,#0b1a4a)}.tm-hero-done .tm-hero-t{font-size:15px;font-weight:600}
+@media (max-width:560px){.tm-hero-btn{width:100%}.tm-hero-stars{display:none}}
 .tm-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 0;padding:18px 20px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,54,0.08);box-shadow:0 1px 2px rgba(0,0,54,0.04),0 14px 30px -22px rgba(0,0,54,0.3)}
 .tm-card-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:rgba(29,77,140,0.10)}
 .tm-card-body{flex:1;min-width:200px}
