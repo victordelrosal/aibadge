@@ -6057,6 +6057,9 @@ try{
     var f = window.fetch;
     window.fetch = function (u, o) {
       var m = (o && o.method) || (u && u.method) || 'GET';
+      // Firestore reads travel as POSTs on its Listen channel (2 Dec 2026: blocking them emptied every
+      // read in View-as: progress 0/9, no Quality Score). Writes use the Write channel and stay blocked above.
+      if (/^https:\/\/firestore\.googleapis\.com\/google\.firestore\.v1\.Firestore\/Listen\//.test(String((u && u.url) || u))) return f.apply(this, arguments);
       return String(m).toUpperCase() === 'GET' ? f.apply(this, arguments) : no();
     };
     ['startEngagementHeartbeat', 'updateLastActive', 'logLogin', 'recordLoginMetrics'].forEach(function (n) { if (typeof window[n] === 'function') window[n] = function () {}; });
