@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=0123456789%2C&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.8/dist/cdn.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 <style>[x-cloak]{display:none !important}/* Start-free sheet (26 Oct 2026, Victor: Google, LinkedIn and email "as equal", "quickest sign up experience ... joyful") */
@@ -2570,6 +2571,32 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
       <fil-level x-show="$store.auth.viewingAs" :level="$store.cert.found ? ($store.cert.data.level || 1) : 0" style="zoom:1.18"></fil-level>
     </div>
     <p class="lms-subheading" x-text="$store.auth.loading ? 'Loading...' : ($store.auth.isEnrolled ? 'Continue where you left off.' : '')"></p>
+    <!-- Quality Score (2 Dec 2026, Victor: "add a score to each aibadge account based on the quality of submissions";
+         rank label only in the top half: "stop there at halfway"). Marking scheme: docs/SCORE-RUBRIC.md -->
+    <section class="qs" x-show="$store.qscore.doc && !$store.auth.loading" style="display:none;" x-data="{ open: false }">
+      <div class="qs-rays" aria-hidden="true"></div>
+      <div class="qs-k">Your Quality Score</div>
+      <template x-if="$store.qscore.doc && $store.qscore.doc.score > 0">
+        <div>
+          <div class="qs-n" x-text="$store.qscore.shown.toLocaleString('en-IE')"></div>
+          <div class="qs-rank" x-show="$store.qscore.doc.label" :class="$store.qscore.doc.rank === 1 && 'qs-rank-one'" x-text="$store.qscore.doc.label"></div>
+          <div class="qs-s">Marked from the quality of your Level 1 and Level 2 work. Better work, more exercises, higher score.</div>
+        </div>
+      </template>
+      <div class="qs-s" x-show="$store.qscore.doc && !$store.qscore.doc.score">We could not open your links yet. Submit links anyone can view to get your score.</div>
+      <button type="button" class="qs-more" @click="open = !open" :aria-expanded="open" x-text="open ? 'Hide how you scored' : 'How you scored'"></button>
+      <div class="qs-list" x-show="open" x-collapse>
+        <template x-for="e in ($store.qscore.doc ? $store.qscore.doc.exercises : [])" :key="e.id">
+          <div class="qs-row">
+            <div class="qs-row-h"><span x-text="$store.qscore.title(e.id)"></span><b x-text="e.points.toLocaleString('en-IE') + ' / ' + e.max.toLocaleString('en-IE')"></b></div>
+            <div class="qs-bar"><i :style="'width:' + Math.round(100 * e.points / e.max) + '%'"></i></div>
+            <div class="qs-why" x-show="e.status !== 'scored' || e.why" x-text="e.status === 'scored' ? e.why : (e.status === 'unreadable' ? 'Our marker could not read this link. Resubmit it as a public page, gist or file link anyone can open to score it.' : 'Not scored yet.')"></div>
+          </div>
+        </template>
+        <div class="qs-foot">Each Level 1 exercise is worth up to 1,000 points and each Level 2 exercise up to 1,500. <span x-show="$store.qscore.doc" x-text="'Updated ' + $store.qscore.updated() + '.'"></span></div>
+      </div>
+    </section>
+
     <!-- fair membership card: filled only by assets/js/fair-membership.js, which never loads for NCI accounts -->
     <div id="fair-slot"></div>
 
@@ -8357,6 +8384,33 @@ function tmQuote(t) {
   return [t.impact, t.built, t.recommend].map(function (x) { x = String(x || '').trim(); return x && !/[.!?]$/.test(x) ? x + '.' : x; }).filter(Boolean).join(' ');
 }
 document.addEventListener('alpine:init', function () {
+  Alpine.store('qscore', {
+    doc: null, uid: null, shown: 0,
+    init() {
+      var self = this;
+      Alpine.effect(function () {
+        var a = Alpine.store('auth'), u = a.viewingAs ? a.viewingAs.uid : (a.user ? a.user.uid : null);
+        if (u === self.uid) return;
+        self.uid = u; self.doc = null; self.shown = 0;
+        if (!u) return;
+        db.collection('scores').doc(u).get().then(function (d) {
+          if (self.uid !== u || !d.exists) return;
+          self.doc = d.data(); self.count(self.doc.score || 0);
+        }).catch(function () {});
+      });
+    },
+    count(target) {
+      var self = this, t0 = performance.now(), ms = 1400;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { self.shown = target; return; }
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / ms);
+        self.shown = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    },
+    title(id) { var m = { 'ai-foundations': 'AI Foundations 101', 'ai-interviews-you': 'AI Interviews You', 'five-innovators': 'The Five Innovators', 'thinking-partner': 'Thinking Partner', 'eu-ai-act': 'The EU AI Act', 'ai-on-terminal': 'AI on the Terminal', 'your-ai-workspace': 'Your AI Workspace', 'your-ai-team': 'Your AI Team', 'your-first-skill': 'Your First Skill' }; return m[id] || id; },
+    updated() { var u = this.doc && this.doc.updatedAt; var d = u && u.toDate ? u.toDate() : null; return d ? d.toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }) : 'recently'; }
+  });
   Alpine.store('testi', {
     doc: null, uid: null,
     init() {
@@ -8486,6 +8540,27 @@ function testimonialAdmin() {
 })();
 </script>
 <style>
+/* Quality Score card (2 Dec 2026): navy in both themes, the number in gold like the AI Badge itself */
+.qs{position:relative;overflow:hidden;margin:18px 0 22px;padding:26px 24px 18px;border-radius:22px;color:#fff;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#1b2a6b 0%,#0a1040 55%,#000026 100%);box-shadow:0 22px 48px -24px rgba(0,0,54,0.7),inset 0 1px 0 rgba(255,255,255,0.12)}
+.qs-rays{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(245,211,107,0.07) 0deg 4deg,rgba(245,211,107,0) 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);animation:qsTurn 90s linear infinite;pointer-events:none}
+@keyframes qsTurn{to{transform:rotate(360deg)}}
+.qs>*:not(.qs-rays){position:relative}
+.qs-k{font:700 11px/1 -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F5D36B}
+.qs-n{margin:10px 0 2px;font:800 clamp(52px,14vw,84px)/1 'Unbounded','Inter',-apple-system,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF8E1 0%,#F5E7A0 45%,#D4AF37 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(245,211,107,0.35))}
+.qs-rank{display:inline-block;margin:8px 0 4px;padding:7px 14px;border-radius:999px;font:700 14px/1 -apple-system,sans-serif;color:#0A0E27;background:linear-gradient(135deg,#D4AF37,#F5E7A0);box-shadow:0 6px 18px rgba(212,175,55,0.4)}
+.qs-rank-one{font-size:16px;padding:9px 18px;box-shadow:0 0 0 4px rgba(245,211,107,0.18),0 8px 26px rgba(212,175,55,0.65)}
+.qs-s{max-width:430px;margin:8px auto 0;font:400 14px/1.45 -apple-system,sans-serif;color:rgba(255,255,255,0.78)}
+.qs-more{margin-top:12px;padding:8px 14px;border:1px solid rgba(255,255,255,0.22);border-radius:12px;background:rgba(255,255,255,0.06);color:#fff;font:600 13px/1 -apple-system,sans-serif;cursor:pointer}
+.qs-more:hover{background:rgba(255,255,255,0.12)}
+.qs-list{text-align:left;margin-top:14px}
+.qs-row{padding:12px 0;border-top:1px solid rgba(255,255,255,0.1)}
+.qs-row-h{display:flex;justify-content:space-between;gap:12px;font:600 14px/1.3 -apple-system,sans-serif}
+.qs-row-h b{color:#F5D36B;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qs-bar{height:5px;margin:8px 0 7px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden}
+.qs-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#D4AF37,#F5E7A0)}
+.qs-why{font:400 13px/1.45 -apple-system,sans-serif;color:rgba(255,255,255,0.7)}
+.qs-foot{padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font:400 12.5px/1.45 -apple-system,sans-serif;color:rgba(255,255,255,0.55)}
+@media (prefers-reduced-motion:reduce){.qs-rays{animation:none}}
 .tm-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 26px;padding:22px 24px;border-radius:20px;color:#fff;background:linear-gradient(125deg,#1d4d8c 0%,#000036 70%);box-shadow:0 18px 40px -22px rgba(0,0,54,0.6),inset 0 1px 0 rgba(255,255,255,0.12)}
 .tm-hero-glow{position:absolute;inset:0;background:radial-gradient(90% 120% at 100% 0%,rgba(212,175,55,0.35),rgba(212,175,55,0) 55%);pointer-events:none}
 .tm-hero-stars{position:relative;flex:0 0 auto;font-size:15px;letter-spacing:2px;color:#F5D36B;text-shadow:0 0 12px rgba(245,211,107,0.6)}

@@ -172,6 +172,13 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // Quality Score (2 Dec 2026, docs/SCORE-RUBRIC.md): written only by score-publish.mjs with the owner's
+    // admin login; a learner reads their own, nobody writes from the browser.
+    match /scores/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
     // ----------------------------------------------------------------
     // Testimonials (1 Dec 2026, Victor: "a way for users to leave the testimonial that can go to ... the landing page").
     // One per learner, doc id = uid. Learner writes always land as 'pending'; only admin approves or hides.
