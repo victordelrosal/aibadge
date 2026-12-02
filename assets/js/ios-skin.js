@@ -7,7 +7,7 @@
   var on; try { on = localStorage.getItem(KEY) === 'ios'; } catch (e) { on = false; }
 
   var root = document.documentElement;
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=11';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=12';
   document.head.appendChild(css);
 
   // The level navbar runs for every learner, skin or not (Victor, 2 Dec 2026: logged in as an L2 learner and the bar

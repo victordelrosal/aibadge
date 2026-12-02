@@ -169,7 +169,7 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-name{color:#fff}
 html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-sid{color:rgba(235,235,245,.62)}
 html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in{color:#eef2fb}
 html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar :is(.lms-tree-btn,.tb-more-btn,.lms-theme-toggle){color:#fff;
-  background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.24);
+  background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.32),rgba(255,255,255,.06) 55%,rgba(255,255,255,0)),linear-gradient(180deg,#26338f,#0b125c);border:1px solid rgba(255,255,255,.24);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -7px 10px -6px rgba(0,0,0,.55),0 6px 14px -6px rgba(0,0,20,.85)}
 html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar :is(.lms-tree-btn,.tb-more-btn):hover{border-color:var(--m-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 3px var(--m-tint),0 6px 14px -6px rgba(0,0,20,.85)}
 html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .tips-btn>span{color:#ffb48c}
