@@ -102,3 +102,58 @@ html.ios #view-dashboard .lms-lesson-check.checked{animation:iosTick .38s cubic-
 .ios-tab .ios-dot{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/17px -apple-system,sans-serif}
 .ios-tab .ios-dot:empty{display:none}
 @media (prefers-reduced-motion:reduce){html.ios #view-dashboard .lms-lesson-check.checked,html.ios #view-dashboard .lms-bg-pattern::before{animation:none}.ios-tab,.ios-tab:active{transform:none}}
+
+/* ===== Level navbar (2 Dec 2026, Victor: "the navbar should change colour AND become more beautiful once L1 and L2 is
+   achieved ... a progression ... up to L5"). Metals follow <fil-level> exactly, and each level adds one layer:
+   L1 colour (bronze tint, rim, gem halo) · L2 material (brushed steel) · L3 light (glint along the rim)
+   L4 etching (hexagon lattice, emerald) · L5 living colour (thin-film interference, drifting).
+   Level comes from html[data-lvl], set by ios-skin.js from the learner's credential; ?navlvl=N previews. */
+html.ios[data-lvl="1"]{--m-a:#ffe0c2;--m-b:#d08e57;--m-c:#8a4f26;--m-glow:rgba(208,142,87,.55);--m-tab:#8a4f26;--m-tab-d:#e3a36e;
+  --wl:linear-gradient(180deg,rgba(255,231,208,.9),rgba(255,247,240,.8));--wd:linear-gradient(180deg,rgba(86,46,20,.94),rgba(12,8,50,.95))}
+html.ios[data-lvl="2"]{--m-a:#f2f8ff;--m-b:#a9c4e8;--m-c:#4f72a3;--m-glow:rgba(120,170,255,.55);--m-tab:#3f6396;--m-tab-d:#b9d2f2;
+  --wl:linear-gradient(180deg,rgba(226,237,252,.92),rgba(246,250,255,.82));--wd:linear-gradient(180deg,rgba(32,56,104,.95),rgba(4,8,54,.95))}
+html.ios[data-lvl="3"]{--m-a:#fff4c9;--m-b:#e7bf5e;--m-c:#a8771f;--m-glow:rgba(231,191,94,.6);--m-tab:#96680f;--m-tab-d:#E3C878;
+  --wl:linear-gradient(180deg,rgba(255,240,196,.93),rgba(255,251,236,.84));--wd:linear-gradient(180deg,rgba(88,62,10,.94),rgba(10,8,52,.95))}
+html.ios[data-lvl="4"]{--m-a:#f7fffc;--m-b:#bfe9da;--m-c:#4e9a7f;--m-glow:rgba(110,210,170,.55);--m-tab:#2f7d62;--m-tab-d:#a8ecd3;
+  --wl:linear-gradient(180deg,rgba(228,250,241,.93),rgba(250,255,253,.84));--wd:linear-gradient(180deg,rgba(10,64,50,.94),rgba(4,10,50,.95))}
+html.ios[data-lvl="5"]{--m-a:#ffd9fb;--m-b:#b9d8ff;--m-c:#7b5cff;--m-glow:rgba(170,140,255,.6);--m-tab:#6a48f0;--m-tab-d:#cdbbff;
+  --wl:linear-gradient(180deg,rgba(246,236,255,.93),rgba(238,245,255,.84));--wd:linear-gradient(180deg,rgba(54,26,112,.94),rgba(8,8,56,.95))}
+
+.nv-fx{display:none}
+html.ios[data-lvl]:not([data-lvl="0"]) .nv-fx{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+html.ios[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar{background:var(--wl);border-bottom-color:transparent}
+html.ios[data-lvl]:not([data-lvl="0"]) #view-dashboard.lms-dark .lms-topbar{background:var(--wd)}
+html.ios[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-logo img{filter:drop-shadow(0 0 7px var(--m-glow)) drop-shadow(0 0 1px var(--m-b))}
+.nv-mat,.nv-rim,.nv-glint{position:absolute;display:block}
+.nv-rim{left:0;right:0;bottom:0;height:2px;overflow:hidden;
+  background:linear-gradient(90deg,transparent,var(--m-c) 10%,var(--m-b) 32%,var(--m-a) 50%,var(--m-b) 68%,var(--m-c) 90%,transparent);box-shadow:0 0 10px var(--m-glow)}
+.lms-topbar.lv-on .nv-rim{opacity:0}
+/* L2 material: brushed metal */
+html.ios[data-lvl="2"] .nv-mat,html.ios[data-lvl="3"] .nv-mat{inset:0;opacity:.55;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 2px,rgba(255,255,255,.55) 2px 3px),linear-gradient(180deg,rgba(255,255,255,.55),transparent 70%)}
+html.ios[data-lvl="2"] .lms-dark .nv-mat,html.ios[data-lvl="3"] .lms-dark .nv-mat{opacity:.12}
+/* L3 light: one glint travels the rim and faintly across the bar */
+html.ios[data-lvl="3"] .nv-glint,html.ios[data-lvl="4"] .nv-glint,html.ios[data-lvl="5"] .nv-glint{top:0;bottom:0;left:-160px;width:160px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+  -webkit-mask-image:linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.22) 2px);mask-image:linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.22) 2px);
+  animation:nvGlint 9s cubic-bezier(.45,0,.2,1) 1.2s infinite;will-change:transform}
+@keyframes nvGlint{0%{transform:translateX(0)}22%,100%{transform:translateX(calc(100vw + 320px))}}
+/* L4 etching: hexagon lattice in emerald */
+html.ios[data-lvl="4"] .nv-mat{inset:0;opacity:.16;background:url(../img/ios-hex-tile.svg) 0 0/13.856px 24px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 75%,transparent)}
+html.ios[data-lvl="4"] .lms-dark .nv-mat{filter:invert(1);opacity:.14}
+html.ios[data-lvl="4"] .nv-glint{background:linear-gradient(90deg,transparent,rgba(180,255,220,.95),transparent)}
+/* L5 living colour: thin-film interference, drifting (move the layer, never the gradient) */
+html.ios[data-lvl="5"] .nv-fx{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 70%)}
+html.ios[data-lvl="5"] .nv-mat{top:-60%;left:-60%;width:220%;height:420%;opacity:.13;background:url(../img/ios-film.svg) 0 0/520px 520px;
+  animation:nvFilm 30s ease-in-out infinite alternate;will-change:transform}
+html.ios[data-lvl="5"] .lms-dark .nv-mat{opacity:.2;mix-blend-mode:screen}
+html.ios[data-lvl="5"] .nv-rim{background:linear-gradient(90deg,transparent,#7b5cff 8%,#ffd9fb 28%,#b9d8ff 46%,#fff 54%,#ffd9fb 70%,#7b5cff 92%,transparent);height:2.5px}
+@keyframes nvFilm{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(18%,-10%,0) rotate(4deg)}}
+/* the tab bar carries the same metal: a rim on its top edge and the active tab in the level's colour */
+html.ios[data-lvl]:not([data-lvl="0"]) .ios-tabs::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--m-c) 10%,var(--m-b) 32%,var(--m-a) 50%,var(--m-b) 68%,var(--m-c) 90%,transparent);opacity:.9}
+html.ios[data-lvl="5"] .ios-tabs::before{background:linear-gradient(90deg,transparent,#7b5cff 8%,#ffd9fb 28%,#b9d8ff 46%,#fff 54%,#ffd9fb 70%,#7b5cff 92%,transparent)}
+html.ios[data-lvl]:not([data-lvl="0"]) .ios-tab.on{color:var(--m-tab)}
+html.ios[data-lvl]:not([data-lvl="0"]).ios-darkbar .ios-tab.on{color:var(--m-tab-d)}
+@media (prefers-reduced-motion:reduce){.nv-glint,.nv-mat{animation:none!important}.nv-glint{display:none!important}}

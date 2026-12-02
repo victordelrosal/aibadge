@@ -9,7 +9,7 @@
 
   var root = document.documentElement;
   root.classList.add('ios');
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=4';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=7';
   document.head.appendChild(css);
   var vp = document.querySelector('meta[name="viewport"]');
   if (vp && !/viewport-fit/.test(vp.content)) vp.content += ', viewport-fit=cover';
@@ -53,6 +53,25 @@
     var learn = document.querySelector('.ios-tab[data-tab="learn"]'); if (learn) learn.classList.toggle('on', showBar);
     var dot = document.querySelector('.ios-tab .ios-dot');
     if (dot) { var n = 0; try { n = Alpine.store('news').unseenCount || 0; } catch (e) {} dot.textContent = n > 0 ? n : ''; }
+    level();
+  }
+
+  // Level navbar: the bar takes the metal of the learner's AI Badge level (ios-skin.css "Level navbar").
+  // ?navlvl=0..5 previews a level on this tab only; ?navlvl=off ends the preview.
+  var pv = /[?&]navlvl=(off|[0-5])\b/.exec(location.search);
+  try { if (pv) pv[1] === 'off' ? sessionStorage.removeItem('aib-navlvl') : sessionStorage.setItem('aib-navlvl', pv[1]); } catch (e) {}
+  function level() {
+    var lv = 0, p = null;
+    try { p = sessionStorage.getItem('aib-navlvl'); } catch (e) {}
+    if (p !== null) lv = +p;
+    else { try { var c = Alpine.store('cert'); if (c.found && c.data) lv = Math.max(0, Math.min(5, +c.data.level || 1)); } catch (e) {} }
+    if (root.dataset.lvl !== String(lv)) root.dataset.lvl = String(lv);
+    var bar = document.querySelector('#view-dashboard .lms-topbar');
+    if (bar && !bar.querySelector(':scope > .nv-fx')) {
+      var fx = document.createElement('i'); fx.className = 'nv-fx'; fx.setAttribute('aria-hidden', 'true');
+      fx.innerHTML = '<i class="nv-mat"></i><i class="nv-glint"></i><i class="nv-rim"></i>';
+      bar.insertBefore(fx, bar.firstChild);
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
