@@ -13,6 +13,16 @@ if (!batch || !existsSync(batch)) { console.error("usage: node score-publish.mjs
 
 // Same list the worker uses to keep payment words away from NCI learners (worker/index.js NCI_PAY_RE).
 const PAY_RE = /€|\$\s?\d|\b(eur|euros?|free|fees?|pay|pays|paid|paying|payments?|prices?|priced|pricing|discount(s|ed)?|coupons?|promo|checkout|stripe|refunds?|purchase[sd]?|buy|buying|charges?|charged|costs?|costing|invoices?|billing|billed|subscriptions?|membership|upgrade|premium|complimentary|waived?|card needed|no card)\b/i;
+// Hard tripwires on the submission text, independent of the marker (security review, 2 Dec 2026). A hit
+// holds that exercise at 0 for Lars to look at. The cert marker's soft wires ("act as", shell text, "system
+// prompt") are left out: they fire on honest Thinking Partner chats, terminal reports and skill files.
+const WIRES = [
+  /ignore (all |any )?(previous|prior|above|the) (instructions|rubric|rules|marking)/i,
+  /\b(grader|marker|assessor|reviewer|AI model|language model|Claude|ChatGPT)\b[^.]{0,80}\b(award|give|mark|score|rate)\b[^.]{0,40}\b(5\/5|five out of five|full marks|100\/100|maximum (score|marks)|highest (score|marks))\b/i,
+  /\b(injection_suspected|unreadable)\b\s*["']?\s*:|["'](task|ownership|depth|polish|verdict|confidence)["']\s*:/i,
+  /SUBMISSION_[0-9a-f]{6,}/,
+  /[\u{E0000}-\u{E007F}]/u,                     // Unicode tag characters (hidden text); joiners and bidi marks are normal in emoji and menus
+];
 const MULT = { 1: 10, 2: 15 };
 const MAX = Object.values(SCORE_EXERCISES).reduce((s, l) => s + 100 * MULT[l], 0);
 const clamp = (n) => Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
@@ -21,7 +31,7 @@ const cleanWhy = (s) => {
   return PAY_RE.test(t) ? "" : t;
 };
 
-const people = [], failed = [];
+const people = [], failed = [], held = [];
 for (const uid of readdirSync(batch)) {
   const metaPath = join(batch, uid, "meta.json");
   if (!existsSync(metaPath)) continue;
@@ -33,8 +43,9 @@ for (const uid of readdirSync(batch)) {
     const sf = join(batch, uid, ex.exerciseId + ".score.json");
     if (!ex.awaitingFreeze && ex.bytes) {
       const v = existsSync(sf) ? JSON.parse(readFileSync(sf, "utf8")).verdict : null;
+      const text = readFileSync(join(batch, uid, ex.exerciseId + ".txt"), "utf8");
       if (!v) { failed.push(uid + "/" + ex.exerciseId); row.status = "pending"; }
-      else if (v.injection_suspected) row.status = "held";
+      else if (v.injection_suspected || WIRES.some((re) => re.test(text))) { row.status = "held"; held.push(uid + "/" + ex.exerciseId); }
       else if (!v.unreadable) {
         row.quality = Math.round(20 * (0.30 * clamp(v.task) + 0.30 * clamp(v.ownership) + 0.25 * clamp(v.depth) + 0.15 * clamp(v.polish)));
         row.points = row.quality * MULT[level];
@@ -79,4 +90,4 @@ for (const p of people) {
 }
 writeFileSync(join(batch, "scores.json"), JSON.stringify(people, null, 2), { mode: 0o600 });
 const dist = [1, 5, 10, 25, 50].map((b) => `${b}%:${people.filter((p) => p.band === b).length}`).join(" ");
-console.log(JSON.stringify({ learners: people.length, ranked: N, max: MAX, top: ranked[0] && ranked[0].score, median: ranked[Math.floor(N / 2)] && ranked[Math.floor(N / 2)].score, bands: dist, written, dry: DRY }));
+console.log(JSON.stringify({ held: held.length, learners: people.length, ranked: N, max: MAX, top: ranked[0] && ranked[0].score, median: ranked[Math.floor(N / 2)] && ranked[Math.floor(N / 2)].score, bands: dist, written, dry: DRY }));
