@@ -7,7 +7,7 @@
   var on; try { on = localStorage.getItem(KEY) === 'ios'; } catch (e) { on = false; }
 
   var root = document.documentElement;
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=9';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=11';
   document.head.appendChild(css);
 
   // The level navbar runs for every learner, skin or not (Victor, 2 Dec 2026: logged in as an L2 learner and the bar
@@ -73,7 +73,7 @@
     var bar = document.querySelector('#view-dashboard .lms-topbar');
     if (bar && !bar.querySelector(':scope > .nv-fx')) {
       var fx = document.createElement('i'); fx.className = 'nv-fx'; fx.setAttribute('aria-hidden', 'true');
-      fx.innerHTML = '<i class="nv-mat"></i><i class="nv-glint"></i><i class="nv-rim"></i>';
+      fx.innerHTML = '<i class="nv-stars"></i><i class="nv-gal"></i><i class="nv-glow"></i><i class="nv-sun"></i><i class="nv-honey"></i><i class="nv-circ"></i><i class="nv-twk"></i><i class="nv-facet"></i><i class="nv-bevel"></i><i class="nv-glint"></i><i class="nv-rim"></i>';
       bar.insertBefore(fx, bar.firstChild);
     }
   }

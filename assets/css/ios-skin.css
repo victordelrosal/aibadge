@@ -103,57 +103,81 @@ html.ios #view-dashboard .lms-lesson-check.checked{animation:iosTick .38s cubic-
 .ios-tab .ios-dot:empty{display:none}
 @media (prefers-reduced-motion:reduce){html.ios #view-dashboard .lms-lesson-check.checked,html.ios #view-dashboard .lms-bg-pattern::before{animation:none}.ios-tab,.ios-tab:active{transform:none}}
 
-/* ===== Level navbar (2 Dec 2026, Victor: "the navbar should change colour AND become more beautiful once L1 and L2 is
-   achieved ... a progression ... up to L5"). Metals follow <fil-level> exactly, and each level adds one layer:
-   L1 colour (bronze tint, rim, gem halo) · L2 material (brushed steel) · L3 light (glint along the rim)
-   L4 etching (hexagon lattice, emerald) · L5 living colour (thin-film interference, drifting).
-   Level comes from html[data-lvl], set by ios-skin.js from the learner's credential; ?navlvl=N previews. */
-html[data-lvl="1"]{--m-a:#ffe0c2;--m-b:#d08e57;--m-c:#8a4f26;--m-glow:rgba(208,142,87,.55);--m-tab:#8a4f26;--m-tab-d:#e3a36e;
-  --wl:linear-gradient(180deg,#fff4ea 0%,#f5d5b6 58%,#e9bb92 100%);--wd:linear-gradient(180deg,rgba(86,46,20,.94),rgba(12,8,50,.95))}
-html[data-lvl="2"]{--m-a:#f2f8ff;--m-b:#a9c4e8;--m-c:#4f72a3;--m-glow:rgba(120,170,255,.55);--m-tab:#3f6396;--m-tab-d:#b9d2f2;
-  --wl:linear-gradient(180deg,#f6f9ff 0%,#d4e2f6 58%,#b9cdeb 100%);--wd:linear-gradient(180deg,rgba(32,56,104,.95),rgba(4,8,54,.95))}
-html[data-lvl="3"]{--m-a:#fff4c9;--m-b:#e7bf5e;--m-c:#a8771f;--m-glow:rgba(231,191,94,.6);--m-tab:#96680f;--m-tab-d:#E3C878;
-  --wl:linear-gradient(180deg,#fffbea 0%,#f5e1a0 58%,#e8c96f 100%);--wd:linear-gradient(180deg,rgba(88,62,10,.94),rgba(10,8,52,.95))}
-html[data-lvl="4"]{--m-a:#f7fffc;--m-b:#bfe9da;--m-c:#4e9a7f;--m-glow:rgba(110,210,170,.55);--m-tab:#2f7d62;--m-tab-d:#a8ecd3;
-  --wl:linear-gradient(180deg,#f8fffc 0%,#d2f1e4 58%,#b3e3d0 100%);--wd:linear-gradient(180deg,rgba(10,64,50,.94),rgba(4,10,50,.95))}
-html[data-lvl="5"]{--m-a:#ffd9fb;--m-b:#b9d8ff;--m-c:#7b5cff;--m-glow:rgba(170,140,255,.6);--m-tab:#6a48f0;--m-tab-d:#cdbbff;
-  --wl:linear-gradient(180deg,#fff6fe 0%,#ece2ff 58%,#d8e6ff 100%);--wd:linear-gradient(180deg,rgba(54,26,112,.94),rgba(8,8,56,.95))}
+/* ===== Level navbar v2 (2 Dec 2026, Victor: "NOT delicious enough ... use the AI badge aesthetics, a progression in 5
+   levels ... 3D-ish ... sexy"). Earning a level turns the bar into a slice of the badge itself, in glass, and each level
+   adds the next motif from the badge, outside in:
+   L1 Cosmos (navy starfield slab, glass orbs, bronze rim) · L2 Honeycomb (the badge's hex ring, steel)
+   L3 Sunburst (art-deco rays fan from the gem, gold glint) · L4 Crystal (faceted glass light, emerald circuit traces)
+   L5 Galaxy (spiral galaxy turning behind the gem, twinkling stars, pearl rim).
+   Metals follow <fil-level>. Level comes from html[data-lvl] (ios-skin.js); ?navlvl=N previews. Moves only transform/opacity. */
+html[data-lvl="1"]{--m-a:#ffe0c2;--m-b:#d08e57;--m-c:#8a4f26;--m-glow:rgba(208,142,87,.6);--m-tint:rgba(208,142,87,.34);--m-tab:#8a4f26;--m-tab-d:#e3a36e}
+html[data-lvl="2"]{--m-a:#f2f8ff;--m-b:#a9c4e8;--m-c:#4f72a3;--m-glow:rgba(120,170,255,.6);--m-tint:rgba(110,160,255,.36);--m-tab:#3f6396;--m-tab-d:#b9d2f2}
+html[data-lvl="3"]{--m-a:#fff4c9;--m-b:#e7bf5e;--m-c:#a8771f;--m-glow:rgba(231,191,94,.65);--m-tint:rgba(231,191,94,.38);--m-tab:#96680f;--m-tab-d:#E3C878}
+html[data-lvl="4"]{--m-a:#f7fffc;--m-b:#bfe9da;--m-c:#4e9a7f;--m-glow:rgba(110,210,170,.6);--m-tint:rgba(90,210,165,.34);--m-tab:#2f7d62;--m-tab-d:#a8ecd3}
+html[data-lvl="5"]{--m-a:#ffd9fb;--m-b:#b9d8ff;--m-c:#7b5cff;--m-glow:rgba(170,140,255,.65);--m-tint:rgba(150,110,255,.42);--m-tab:#6a48f0;--m-tab-d:#cdbbff}
 
 .nv-fx{display:none}
 html[data-lvl]:not([data-lvl="0"]) .nv-fx{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar{background:var(--wl);border-bottom-color:transparent}
-html[data-lvl]:not([data-lvl="0"]) #view-dashboard.lms-dark .lms-topbar{background:var(--wd)}
-html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-logo img{filter:drop-shadow(0 0 7px var(--m-glow)) drop-shadow(0 0 1px var(--m-b))}
-.nv-mat,.nv-rim,.nv-glint{position:absolute;display:block}
-.nv-rim{left:0;right:0;bottom:0;height:3px;overflow:hidden;
-  background:linear-gradient(90deg,transparent,var(--m-c) 10%,var(--m-b) 32%,var(--m-a) 50%,var(--m-b) 68%,var(--m-c) 90%,transparent);box-shadow:0 0 10px var(--m-glow)}
+.nv-fx>i{position:absolute;display:block}
+/* the slab: badge navy, lit from the gem's corner, bevelled glass top, floating shadow */
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar{border-bottom:0;
+  background:radial-gradient(70% 260% at 0% 0%,var(--m-tint),transparent 60%),linear-gradient(180deg,#1a268a 0%,#0b1262 46%,#04073a 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -12px 18px -14px rgba(0,0,0,.7),0 12px 28px -14px rgba(2,4,40,.75)}
+html[data-lvl="5"] #view-dashboard .lms-topbar{background:radial-gradient(70% 260% at 0% 0%,var(--m-tint),transparent 62%),radial-gradient(50% 220% at 100% 100%,rgba(255,150,240,.14),transparent 70%),linear-gradient(180deg,#22197e 0%,#0e0d5e 46%,#05053a 100%)}
+.nv-bevel{inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 42%,transparent 60%)}
+.nv-stars{inset:0;background:url(../img/nv-stars.svg) 0 0/320px 104px;opacity:.8}
+.nv-glow{left:-50px;top:-40px;width:190px;height:132px;background:radial-gradient(closest-side,var(--m-glow),transparent)}
+/* L2 honeycomb ring, metal-coloured, fading at both ends */
+.nv-honey{inset:0;opacity:0;background:linear-gradient(90deg,var(--m-b),var(--m-a) 45%,var(--m-b));
+  -webkit-mask-image:url(../img/nv-honey.svg),linear-gradient(90deg,transparent 4%,#000 30%,#000 62%,transparent 96%);-webkit-mask-size:110.85px 48px,100% 100%;-webkit-mask-composite:source-in;
+  mask-image:url(../img/nv-honey.svg),linear-gradient(90deg,transparent 4%,#000 30%,#000 62%,transparent 96%);mask-size:110.85px 48px,100% 100%;mask-composite:intersect}
+html[data-lvl="2"] .nv-honey,html[data-lvl="3"] .nv-honey{opacity:.2}
+html[data-lvl="4"] .nv-honey,html[data-lvl="5"] .nv-honey{opacity:.12}
+/* L3 art-deco sunburst fanning from the gem, turning very slowly */
+.nv-sun{display:none!important;left:-164px;top:-174px;width:400px;height:400px;opacity:.5;
+  background:radial-gradient(closest-side,var(--m-a),var(--m-b) 45%,transparent 92%);
+  -webkit-mask:url(../img/nv-sunburst.svg) center/contain no-repeat;mask:url(../img/nv-sunburst.svg) center/contain no-repeat;animation:nvSpin 160s linear infinite}
+html[data-lvl="3"] .nv-sun,html[data-lvl="4"] .nv-sun,html[data-lvl="5"] .nv-sun{display:block!important}
+html[data-lvl="5"] .nv-sun{opacity:.32}
+/* L4 crystal: faceted light across the glass plus glowing circuit traces */
+.nv-facet{display:none!important;inset:0;background:linear-gradient(115deg,transparent 0 18%,rgba(255,255,255,.09) 18% 24%,transparent 24% 52%,rgba(255,255,255,.06) 52% 55%,transparent 55% 78%,rgba(255,255,255,.08) 78% 84%,transparent 84%)}
+.nv-circ{display:none!important;inset:0;background:linear-gradient(90deg,var(--m-b),var(--m-a));opacity:.38;
+  -webkit-mask-image:url(../img/nv-circuit.svg),linear-gradient(90deg,transparent 18%,#000 45%,#000 70%,transparent 92%);-webkit-mask-size:360px 52px,100% 100%;-webkit-mask-composite:source-in;
+  mask-image:url(../img/nv-circuit.svg),linear-gradient(90deg,transparent 18%,#000 45%,#000 70%,transparent 92%);mask-size:360px 52px,100% 100%;mask-composite:intersect}
+html[data-lvl="4"] .nv-facet,html[data-lvl="5"] .nv-facet,html[data-lvl="4"] .nv-circ{display:block!important}
+/* L5 galaxy turning behind the gem, and stars that twinkle */
+.nv-gal{display:none!important;left:-174px;top:-184px;width:420px;height:420px;background:url(../img/nv-galaxy.svg) center/contain no-repeat;opacity:.9;animation:nvSpin 90s linear infinite}
+.nv-twk{display:none!important;inset:0;background:url(../img/nv-stars.svg) 170px 46px/320px 104px;animation:nvTw 2.8s ease-in-out infinite alternate}
+html[data-lvl="5"] .nv-gal,html[data-lvl="5"] .nv-twk{display:block!important}
+@keyframes nvSpin{to{transform:rotate(360deg)}}
+@keyframes nvTw{from{opacity:.05}to{opacity:.95}}
+/* rim: the metal edge, lit; light runs along it once on arrival (L1, L2) and every 9 s from L3 */
+.nv-rim{left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--m-c),var(--m-b) 22%,var(--m-a) 50%,var(--m-b) 78%,var(--m-c));box-shadow:0 0 14px var(--m-glow),0 -1px 0 rgba(255,255,255,.25)}
+html[data-lvl="5"] .nv-rim{background:linear-gradient(90deg,#7b5cff,#ffd9fb 22%,#b9d8ff 44%,#fff 52%,#ffd9fb 72%,#7b5cff)}
 .lms-topbar.lv-on .nv-rim{opacity:0}
-/* L2 material: brushed metal */
-html[data-lvl="2"] .nv-mat,html[data-lvl="3"] .nv-mat{inset:0;opacity:.55;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,0) 0 2px,rgba(255,255,255,.55) 2px 3px),linear-gradient(180deg,rgba(255,255,255,.55),transparent 70%)}
-html[data-lvl="2"] .lms-dark .nv-mat,html[data-lvl="3"] .lms-dark .nv-mat{opacity:.12}
-/* L3 light: one glint travels the rim and faintly across the bar */
-html[data-lvl="3"] .nv-glint,html[data-lvl="4"] .nv-glint,html[data-lvl="5"] .nv-glint{top:0;bottom:0;left:-160px;width:160px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
-  -webkit-mask-image:linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.22) 2px);mask-image:linear-gradient(0deg,#000 0 2px,rgba(0,0,0,.22) 2px);
-  animation:nvGlint 9s cubic-bezier(.45,0,.2,1) 1.2s infinite;will-change:transform}
-@keyframes nvGlint{0%{transform:translateX(0)}22%,100%{transform:translateX(calc(100vw + 320px))}}
-/* L4 etching: hexagon lattice in emerald */
-html[data-lvl="4"] .nv-mat{inset:0;opacity:.16;background:url(../img/ios-hex-tile.svg) 0 0/13.856px 24px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 75%,transparent)}
-html[data-lvl="4"] .lms-dark .nv-mat{filter:invert(1);opacity:.14}
-html[data-lvl="4"] .nv-glint{background:linear-gradient(90deg,transparent,rgba(180,255,220,.95),transparent)}
-/* L5 living colour: thin-film interference, drifting (move the layer, never the gradient) */
-html[data-lvl="5"] .nv-fx{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 70%)}
-html[data-lvl="5"] .nv-mat{top:-60%;left:-60%;width:220%;height:420%;opacity:.13;background:url(../img/ios-film.svg) 0 0/520px 520px;
-  animation:nvFilm 30s ease-in-out infinite alternate;will-change:transform}
-html[data-lvl="5"] .lms-dark .nv-mat{opacity:.2;mix-blend-mode:screen}
-html[data-lvl="5"] .nv-rim{background:linear-gradient(90deg,transparent,#7b5cff 8%,#ffd9fb 28%,#b9d8ff 46%,#fff 54%,#ffd9fb 70%,#7b5cff 92%,transparent);height:2.5px}
-@keyframes nvFilm{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(18%,-10%,0) rotate(4deg)}}
-/* the tab bar carries the same metal: a rim on its top edge and the active tab in the level's colour */
-html[data-lvl]:not([data-lvl="0"]) .ios-tabs::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1.5px;
-  background:linear-gradient(90deg,transparent,var(--m-c) 10%,var(--m-b) 32%,var(--m-a) 50%,var(--m-b) 68%,var(--m-c) 90%,transparent);opacity:.9}
-html[data-lvl="5"] .ios-tabs::before{background:linear-gradient(90deg,transparent,#7b5cff 8%,#ffd9fb 28%,#b9d8ff 46%,#fff 54%,#ffd9fb 70%,#7b5cff 92%,transparent)}
+.nv-glint{top:0;bottom:0;left:-200px;width:200px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
+  -webkit-mask-image:linear-gradient(0deg,#000 0 3px,rgba(0,0,0,.16) 3px);mask-image:linear-gradient(0deg,#000 0 3px,rgba(0,0,0,.16) 3px);
+  animation:nvGlint 1.6s cubic-bezier(.45,0,.2,1) .4s 1 both;will-change:transform}
+html[data-lvl="3"] .nv-glint,html[data-lvl="4"] .nv-glint,html[data-lvl="5"] .nv-glint{animation:nvGlint9 9s cubic-bezier(.45,0,.2,1) .4s infinite}
+@keyframes nvGlint{to{transform:translateX(calc(100vw + 400px))}}
+@keyframes nvGlint9{0%{transform:translateX(0)}18%,100%{transform:translateX(calc(100vw + 400px))}}
+/* everything on the bar reads on navy: white brand, glass orbs */
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-logo{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-logo img{filter:drop-shadow(0 0 8px var(--m-glow)) drop-shadow(0 0 1.5px var(--m-a))}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-name{color:#fff}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar-sid{color:rgba(235,235,245,.62)}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in{color:#eef2fb}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar :is(.lms-tree-btn,.tb-more-btn,.lms-theme-toggle){color:#fff;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -7px 10px -6px rgba(0,0,0,.55),0 6px 14px -6px rgba(0,0,20,.85)}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar :is(.lms-tree-btn,.tb-more-btn):hover{border-color:var(--m-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 3px var(--m-tint),0 6px 14px -6px rgba(0,0,20,.85)}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .tips-btn>span{color:#ffb48c}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .news-bell svg{color:#fff}
+/* tab bar (iOS skin): same metal rim and the active tab in the level's colour */
+html[data-lvl]:not([data-lvl="0"]) .ios-tabs::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;
+  background:linear-gradient(90deg,var(--m-c),var(--m-b) 22%,var(--m-a) 50%,var(--m-b) 78%,var(--m-c));box-shadow:0 0 10px var(--m-glow)}
+html[data-lvl="5"] .ios-tabs::before{background:linear-gradient(90deg,#7b5cff,#ffd9fb 22%,#b9d8ff 44%,#fff 52%,#ffd9fb 72%,#7b5cff)}
 html[data-lvl]:not([data-lvl="0"]) .ios-tab.on{color:var(--m-tab)}
 html[data-lvl]:not([data-lvl="0"]).ios-darkbar .ios-tab.on{color:var(--m-tab-d)}
-@media (prefers-reduced-motion:reduce){.nv-glint,.nv-mat{animation:none!important}.nv-glint{display:none!important}}
+@media (prefers-reduced-motion:reduce){.nv-glint,.nv-sun,.nv-gal,.nv-twk{animation:none!important}.nv-glint{display:none!important}}
