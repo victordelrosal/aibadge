@@ -4758,25 +4758,28 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
      @click.self="$store.ui.closeModal()">
   <div x-data="testimonialForm()" x-init="$watch('$store.ui.activeModal', v => { if (v === 'testimonial') fill() })" class="modal-scroll tm-modal" role="dialog" aria-modal="true" aria-labelledby="tm-h">
     <button type="button" class="tm-x" @click="$store.ui.closeModal()" aria-label="Close">&times;</button>
-    <h2 id="tm-h" class="tm-h">Share your AI Badge story</h2>
-    <p class="tm-lead">A few honest lines help someone else decide whether to start. Answer the first question; the others are optional.</p>
+    <header class="tm-head">
+      <div class="tm-kick"><span class="tm-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Two minutes</div>
+      <h2 id="tm-h" class="tm-h">Share your AI Badge <em>story</em></h2>
+      <p class="tm-lead">A few honest lines help someone else decide whether to start. Answer the first question; the others are optional.</p>
+    </header>
 
     <form @submit.prevent="save()" novalidate>
-      <label class="tm-q" for="tm-impact">How has AI Badge changed your confidence, your AI literacy or what you can do with AI?</label>
+      <label class="tm-q" for="tm-impact"><i class="tm-num">1</i>How has AI Badge changed your confidence, your AI literacy or what you can do with AI?</label>
       <textarea id="tm-impact" class="tm-in" rows="3" maxlength="600" x-model="impact" placeholder="Before AI Badge I ... Now I ..."></textarea>
       <div class="tm-count" x-text="impact.trim().length + ' / 600'"></div>
 
-      <label class="tm-q" for="tm-built">Did you build something or solve a problem with it? <span>Optional</span></label>
+      <label class="tm-q" for="tm-built"><i class="tm-num">2</i>Did you build something or solve a problem with it? <span>Optional</span></label>
       <textarea id="tm-built" class="tm-in" rows="2" maxlength="400" x-model="built" placeholder="A website for my business, a report that used to take a day ..."></textarea>
 
-      <label class="tm-q" for="tm-rec">Why would you recommend it? What can people expect, at work or in their career? <span>Optional</span></label>
+      <label class="tm-q" for="tm-rec"><i class="tm-num">3</i>Why would you recommend it? What can people expect, at work or in their career? <span>Optional</span></label>
       <textarea id="tm-rec" class="tm-in" rows="2" maxlength="400" x-model="recommend"></textarea>
 
-      <label class="tm-q" for="tm-role">Your role, as you would like it shown <span>Optional</span></label>
+      <label class="tm-q" for="tm-role"><i class="tm-num">4</i>Your role, as you would like it shown <span>Optional</span></label>
       <input id="tm-role" class="tm-in" type="text" maxlength="80" x-model="role" placeholder="MSc Data Analytics student, Marketing manager ...">
 
       <fieldset class="tm-names">
-        <legend class="tm-q">How should your name appear?</legend>
+        <legend class="tm-q"><i class="tm-num">5</i>How should your name appear?</legend>
         <label class="tm-opt"><input type="radio" value="short" x-model="nameMode"><span>First name and initial <b x-text="'(' + shortName() + ')'"></b></span></label>
         <label class="tm-opt"><input type="radio" value="full" x-model="nameMode"><span>Full name</span></label>
         <label class="tm-opt"><input type="radio" value="linkedin" x-model="nameMode"><span>Full name, linked to my LinkedIn profile</span></label>
@@ -4791,7 +4794,7 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
       </div>
 
       <div class="tm-prev" x-show="impact.trim().length >= 20">
-        <div class="tm-prev-k">Preview</div>
+        <div class="tm-prev-k">How it will look on the home page</div>
         <p class="tm-prev-q" x-text="quote()"></p>
         <div class="tm-prev-a"><strong x-text="display()"></strong><span x-show="role.trim()" x-text="', ' + role.trim()"></span><span x-show="nameMode === 'linkedin'"> &middot; LinkedIn</span></div>
       </div>
@@ -8530,6 +8533,52 @@ function testimonialAdmin() {
 .tm-send:disabled,.tm-del:disabled{opacity:.6;cursor:default}
 .tm-del{display:block;margin:10px auto 0;background:none;border:none;color:#b42318;font:500 13.5px/1.4 -apple-system,sans-serif;cursor:pointer;padding:6px}
 .tm-note{margin:10px 0 0;text-align:center;font:400 12px/1.45 -apple-system,sans-serif;color:rgba(60,60,67,0.5)}
+/* Story modal, sexified (2 Dec 2026, Victor: "/sexify this please"): a navy title band in the badge's colours with a
+   gold italic word, numbered questions, iOS filled fields with a gold focus, the preview drawn as the real home-page
+   quote card, one solid gold action. */
+.tm-modal{padding:0;border-radius:24px;box-shadow:0 40px 100px -20px rgba(0,0,40,.6),0 0 0 1px rgba(255,255,255,.06);animation:tmRise .42s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes tmRise{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.tm-modal form{padding:6px 26px 24px}
+.tm-head{position:relative;padding:28px 26px 24px;color:#fff;overflow:hidden;
+  background:url(assets/img/nv-stars.svg) 0 0/320px 104px,radial-gradient(80% 140% at 0% 0%,rgba(227,200,120,.30),transparent 60%),radial-gradient(70% 120% at 100% 0%,rgba(79,139,255,.45),transparent 65%),linear-gradient(180deg,#141f80,#070b4a 70%,#050838)}
+.tm-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#E3C878 30%,#fff4d6 50%,#E3C878 70%,transparent);box-shadow:0 0 12px rgba(227,200,120,.6)}
+.tm-head>*{animation:tmIn .5s cubic-bezier(.2,.9,.25,1) both}
+.tm-head>.tm-h{animation-delay:.07s}.tm-head>.tm-lead{animation-delay:.14s}
+@keyframes tmIn{from{opacity:0;transform:translateY(8px)}}
+.tm-kick{display:flex;align-items:center;gap:10px;font:600 11px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.tm-stars{color:#E3C878;letter-spacing:.12em;font-size:13px;text-shadow:0 0 12px rgba(227,200,120,.55)}
+.tm-head .tm-h{font:800 26px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;letter-spacing:-.02em;color:#fff;margin:12px 40px 8px 0}
+.tm-head .tm-h em{font:italic 700 30px/1 "Playfair Display",Georgia,serif;color:#E3C878;text-shadow:0 0 22px rgba(227,200,120,.45);letter-spacing:0}
+.tm-head .tm-lead{color:rgba(255,255,255,.76);margin:0;font-size:14.5px}
+.tm-x{z-index:2;background:rgba(255,255,255,.14);color:#fff;top:16px;right:16px;transition:background .15s}
+.tm-x:hover{background:rgba(255,255,255,.26)}
+.tm-q{display:flex;align-items:flex-start;gap:10px;font:600 14.5px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;margin:20px 0 8px}
+.tm-num{flex:0 0 auto;width:22px;height:22px;margin-top:-1px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 -apple-system,sans-serif;font-style:normal;color:#3d2a00;
+  background:linear-gradient(180deg,#f1dc93,#E3C878 55%,#c9a64e);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px -2px rgba(169,118,31,.6)}
+.tm-q span{align-self:center;margin-left:0;padding:3px 8px;border-radius:999px;background:#F2F2F7;font:500 11px/1 -apple-system,sans-serif;color:rgba(60,60,67,.6)}
+.tm-in{border:1px solid transparent;background:#F2F2F7;border-radius:14px;padding:12px 14px;transition:background .15s,border-color .15s,box-shadow .15s}
+.tm-in::placeholder{color:rgba(60,60,67,.42)}
+.tm-in:focus{background:#fff;border-color:#a9761f;box-shadow:0 0 0 4px rgba(227,200,120,.28)}
+.tm-names legend{display:flex}
+.tm-opt{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,54,.1);transition:border-color .15s,background .15s,transform .12s}
+.tm-opt:active{transform:scale(.99)}
+.tm-opt input{accent-color:#a9761f;width:18px;height:18px}
+.tm-opt:has(input:checked){border-color:#a9761f;background:rgba(227,200,120,.12);box-shadow:0 0 0 3px rgba(227,200,120,.18)}
+.tm-prev{position:relative;overflow:hidden;margin-top:22px;padding:22px 22px 18px 24px;border-radius:18px;color:#fff;
+  background:radial-gradient(90% 120% at 0% 0%,rgba(227,200,120,.22),transparent 60%),linear-gradient(160deg,#16218a,#070b4a);box-shadow:0 18px 40px -22px rgba(0,0,60,.8),inset 0 1px 0 rgba(255,255,255,.18)}
+.tm-prev::before{content:"\201D";position:absolute;right:16px;bottom:-62px;font:700 120px/1 "Playfair Display",Georgia,serif;color:rgba(227,200,120,.22)}
+.tm-prev-k{color:rgba(255,255,255,.55);position:relative}
+.tm-prev-q{position:relative;font:italic 400 16.5px/1.55 "Playfair Display",Georgia,serif;color:#fff}
+.tm-prev-a{position:relative;color:rgba(255,255,255,.7)}
+.tm-prev-a strong{color:#E3C878}
+.tm-consent{margin-top:18px;padding:12px 14px;border-radius:14px;background:#F7F7FA}
+.tm-consent input{accent-color:#a9761f;width:17px;height:17px}
+.tm-send{height:52px;border-radius:16px;margin-top:18px;background:linear-gradient(180deg,#f1dc93,#E3C878 52%,#c9a64e);color:#2a1c00;font:700 16px/1 -apple-system,BlinkMacSystemFont,sans-serif;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 26px -10px rgba(169,118,31,.8);transition:transform .12s,box-shadow .15s}
+.tm-send:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 14px 30px -10px rgba(169,118,31,.9)}
+.tm-send:active{transform:translateY(1px) scale(.99)}
+@media (max-width:520px){.tm-modal form{padding:4px 18px 20px}.tm-head{padding:24px 18px 20px}.tm-head .tm-h{font-size:23px}.tm-head .tm-h em{font-size:27px}}
+@media (prefers-reduced-motion:reduce){.tm-modal,.tm-head>*{animation:none}}
 .testimonial-author a.tm-li{color:inherit;text-decoration:none;border-bottom:1px solid rgba(10,102,194,0.4)}
 .tm-adm{margin:0 0 22px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,54,0.08)}
 .tm-adm-row{padding:14px 0;border-top:1px solid rgba(0,0,54,0.07)}
