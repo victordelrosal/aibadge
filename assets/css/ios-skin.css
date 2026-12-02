@@ -1,0 +1,80 @@
+/* iOS skin (2 Dec 2026, Victor: "so that aibadge.app lives up to its name as an app looks more like an iOS native app").
+   Active only when <html> has class "ios" (set by assets/js/ios-skin.js from ?skin=ios). Layers iOS structure on the
+   dashboard: grouped inset list, compact rows, large title, a tab bar on phones. Light and dark both kept. */
+
+html.ios{--ios-gold:#a9761f;--ios-card:#fff;--ios-sep:rgba(60,60,67,.16);--ios-ink2:rgba(60,60,67,.6);--ios-press:rgba(0,0,0,.05)}
+html.ios #view-dashboard.lms-dark{--ios-gold:#E3C878;--ios-card:rgba(30,33,82,.66);--ios-sep:rgba(160,170,255,.14);--ios-ink2:rgba(235,235,245,.6);--ios-press:rgba(255,255,255,.07)}
+
+/* backgrounds: iOS grouped grey in light, the landing page's navy in dark */
+html.ios #view-dashboard{background:#f2f2f7}
+html.ios #view-dashboard.lms-dark{background:radial-gradient(120% 420px at 50% -60px,rgba(64,100,255,.38),transparent 70%),radial-gradient(80% 500px at 110% 30%,rgba(120,70,220,.16),transparent 70%),#05062a;background-attachment:fixed}
+html.ios #view-dashboard .lms-bg-pattern{display:none}
+
+/* large title */
+html.ios #view-dashboard h1.lms-heading{font:800 34px/1.1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;letter-spacing:-.025em}
+html.ios #view-dashboard .lms-subheading{color:var(--ios-ink2)}
+
+/* grouped inset list: consecutive tutorial cards fuse into one rounded group */
+html.ios #view-dashboard .lms-module-card{margin:0;border-radius:0;background:var(--ios-card);box-shadow:none;border:0;position:relative}
+html.ios #view-dashboard .lms-module-card:not(.lms-module-card + .lms-module-card){border-top-left-radius:16px;border-top-right-radius:16px}
+html.ios #view-dashboard .lms-module-card:not(:has(+ .lms-module-card)){border-bottom-left-radius:16px;border-bottom-right-radius:16px;margin-bottom:28px}
+html.ios #view-dashboard .lms-module-card + .lms-module-card::before{content:"";position:absolute;top:0;left:66px;right:0;height:.5px;background:var(--ios-sep);z-index:1}
+html.ios #view-dashboard .lms-module-card:not(.lms-module-card + .lms-module-card),
+html.ios #view-dashboard .lms-module-card + .lms-module-card:not(:has(+ .lms-module-card)){overflow:hidden}
+html.ios #view-dashboard .lms-dark .lms-module-card,html.ios #view-dashboard.lms-dark .lms-module-card{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04)}
+
+/* compact rows */
+html.ios #view-dashboard .lms-module-header{padding:11px 14px 11px 14px;gap:14px;min-height:64px;transition:background-color .12s}
+html.ios #view-dashboard .lms-module-header:hover{background:transparent}
+html.ios #view-dashboard .lms-module-header:active{background:var(--ios-press);transition:none}
+html.ios #view-dashboard .lms-module-icon{width:38px;height:38px;min-width:38px;border-radius:10px;font-size:18px}
+html.ios #view-dashboard .lms-module-title{flex-wrap:nowrap;font-size:16px;font-weight:600;letter-spacing:-.01em;min-width:0}
+html.ios #view-dashboard .lms-module-title>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.ios #view-dashboard .lms-module-meta{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;color:var(--ios-ink2)}
+html.ios #view-dashboard .lms-module-meta>span:last-child,html.ios #view-dashboard .lms-module-meta>span:nth-last-child(2){overflow:hidden;text-overflow:ellipsis}
+html.ios #view-dashboard .lms-progress-track{display:none}
+html.ios #view-dashboard .lms-module-meta>span{flex:0 0 auto}
+html.ios #view-dashboard .lms-module-meta>span:last-of-type{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* phones: "Submit work" becomes a round gold accessory the size of the done circle, so titles keep their width */
+@media (max-width:700px){
+  html.ios #view-dashboard .lms-work-chip{width:30px;height:30px;padding:0;margin-right:0;justify-content:center;gap:0;border-radius:50%;border:0;
+    background:linear-gradient(180deg,#f1dc93,#E3C878 55%,#c9a64e);color:#3d2a00;box-shadow:0 3px 10px -3px rgba(169,118,31,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+  html.ios #view-dashboard .lms-work-chip>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  html.ios #view-dashboard .lms-work-chip svg{width:15px;height:15px}
+  html.ios #view-dashboard .lms-work-chip.is-in{background:#34C759;color:#fff;box-shadow:0 3px 10px -3px rgba(52,199,89,.6)}
+  html.ios #view-dashboard .lms-lesson-check{width:30px;height:30px;min-width:30px}
+}
+html.ios #view-dashboard .lms-module-card.lms-locked{opacity:.6}
+
+/* the one joy moment: a lesson ticked done springs in */
+html.ios #view-dashboard .lms-lesson-check.checked{animation:iosTick .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes iosTick{0%{transform:scale(.6)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+
+/* tab bar (phones) */
+.ios-tabs{display:none}
+@media (max-width:700px){
+  html.ios.ios-tabbed .ios-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;justify-content:space-around;
+    padding:7px 10px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(249,249,251,.8);
+    -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid rgba(60,60,67,.2)}
+  html.ios.ios-tabbed.ios-darkbar .ios-tabs{background:rgba(8,10,44,.78);border-top-color:rgba(255,255,255,.1)}
+  html.ios.ios-tabbed #view-dashboard,html.ios.ios-tabbed #view-lesson{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  /* the tab bar now carries these, so the top bar sheds them */
+  html.ios.ios-tabbed #view-dashboard .lms-topbar .news-bell,
+  html.ios.ios-tabbed #view-dashboard .lms-topbar button[title="AI Badge Certificate"],
+  html.ios.ios-tabbed #view-dashboard .lms-topbar a[title="Your AI Badge certificate"],
+  html.ios.ios-tabbed #view-dashboard .lms-topbar .tb-more-btn{display:none !important}
+  /* the hidden buttons' menus still open from the top bar's right edge */
+  html.ios.ios-tabbed #view-dashboard .lms-topbar .tb-more,html.ios.ios-tabbed #view-dashboard .lms-topbar .news-bell-wrap{position:static}
+  html.ios.ios-tabbed #view-dashboard .lms-topbar .tb-menu{top:calc(100% + 6px);right:10px}
+}
+.ios-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:46px;justify-content:center;border:0;background:none;
+  color:rgba(60,60,67,.5);font:500 10.5px/1 -apple-system,BlinkMacSystemFont,'Inter',sans-serif;letter-spacing:.01em;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:transparent;transition:transform .12s}
+.ios-darkbar .ios-tab{color:rgba(235,235,245,.45)}
+.ios-tab svg{width:25px;height:25px}
+.ios-tab:active{transform:scale(.9);transition:none}
+.ios-tab.on{color:var(--ios-gold,#a9761f)}
+.ios-darkbar .ios-tab.on{color:#E3C878}
+.ios-tab .ios-dot{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/17px -apple-system,sans-serif}
+.ios-tab .ios-dot:empty{display:none}
+@media (prefers-reduced-motion:reduce){html.ios #view-dashboard .lms-lesson-check.checked{animation:none}.ios-tab,.ios-tab:active{transform:none}}
