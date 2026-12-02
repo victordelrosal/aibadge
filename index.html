@@ -4123,6 +4123,46 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
       <button class="amx-btn" @click="loadUsers()">↻ Refresh</button>
     </div>
 
+    <!-- Quality Scores (2 Dec 2026, Victor: "add scores for all rank biggest to smallest and viceversa toggle"); docs/SCORE-RUBRIC.md -->
+    <div class="amx-card" x-data="{ qs: [], qsLoaded: false, qsErr: '', qsDesc: true,
+        load() { db.collection('scores').get().then(s => { this.qs = s.docs.map(d => Object.assign({ uid: d.id }, d.data())); this.qsLoaded = true; }).catch(e => { this.qsErr = 'Could not load scores: ' + (e.code || e.message); }); },
+        get qsRows() { var byId = {}; (users || []).forEach(u => byId[u.id] = u); var d = this.qsDesc ? -1 : 1;
+          return this.qs.map(r => Object.assign({ u: byId[r.uid] }, r)).sort((a, b) => d * ((a.score || 0) - (b.score || 0)) || (a.rank || 999) - (b.rank || 999)); } }"
+      x-init="$watch('$store.ui.view', v => { if (v === 'admin' && !qsLoaded) load() }); if ($store.ui.view === 'admin') load()">
+      <div class="amx-card-head">
+        <h2 class="amx-card-title">Quality Scores</h2>
+        <span class="amx-card-sub" x-text="qs.length ? qs.length + ' learners &middot; ' + qs.filter(r => r.rank).length + ' ranked &middot; marked on L1 + L2 work (max 11,000)' : 'L1 + L2 work, AI-marked'"></span>
+        <span style="flex:1;"></span>
+        <button class="amx-btn" @click="qsDesc = !qsDesc" x-text="qsDesc ? '\u2193 Highest first' : '\u2191 Lowest first'" title="Flip the order"></button>
+        <button class="amx-btn" @click="load()">&#8635; Refresh</button>
+      </div>
+      <div x-show="qsErr" x-text="qsErr" style="color:#FF3B30;font-size:0.85rem;"></div>
+      <div style="overflow-x:auto;max-height:520px;overflow-y:auto;" x-show="qsLoaded">
+        <table class="amx-table">
+          <thead><tr>
+            <th style="text-align:left;">Rank</th><th style="text-align:left;">Learner</th>
+            <th style="cursor:pointer;" @click="qsDesc = !qsDesc" title="Flip the order"><span x-text="'Score ' + (qsDesc ? '\u2193' : '\u2191')"></span></th>
+            <th style="text-align:left;">Label</th><th>Scored</th><th>Unreadable</th>
+          </tr></thead>
+          <tbody>
+            <template x-for="r in qsRows" :key="r.uid">
+              <tr>
+                <td style="text-align:left;" x-text="r.rank ? '#' + r.rank : '-'"></td>
+                <td style="text-align:left;">
+                  <span class="amx-name" x-text="r.u ? displayName(r.u) : r.uid"></span>
+                  <button type="button" class="amx-viewas" x-show="r.u" @click.stop="aibViewAs(r.uid, r.u ? displayName(r.u) : '')" title="View as this learner (read-only)" aria-label="View as this learner"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </td>
+                <td style="font-weight:700;font-variant-numeric:tabular-nums;" x-text="(r.score || 0).toLocaleString('en-IE')"></td>
+                <td style="text-align:left;" x-text="r.label || ''"></td>
+                <td x-text="(r.exercises || []).filter(e => e.status === 'scored').length"></td>
+                <td x-text="(r.exercises || []).filter(e => e.status !== 'scored').length || '\u00b7'"></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- Credential engagement (certs.fiveinnolabs.com) -->
     <div class="amx-card">
       <div class="amx-card-head">
