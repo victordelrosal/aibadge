@@ -5,10 +5,34 @@
 html.ios{--ios-gold:#a9761f;--ios-card:#fff;--ios-sep:rgba(60,60,67,.16);--ios-ink2:rgba(60,60,67,.6);--ios-press:rgba(0,0,0,.05)}
 html.ios #view-dashboard.lms-dark{--ios-gold:#E3C878;--ios-card:rgba(30,33,82,.66);--ios-sep:rgba(160,170,255,.14);--ios-ink2:rgba(235,235,245,.6);--ios-press:rgba(255,255,255,.07)}
 
-/* backgrounds: iOS grouped grey in light, the landing page's navy in dark */
-html.ios #view-dashboard{background:#f2f2f7}
-html.ios #view-dashboard.lms-dark{background:radial-gradient(120% 420px at 50% -60px,rgba(64,100,255,.38),transparent 70%),radial-gradient(80% 500px at 110% 30%,rgba(120,70,220,.16),transparent 70%),#05062a;background-attachment:fixed}
-html.ios #view-dashboard .lms-bg-pattern{display:none}
+/* backgrounds (2 Dec 2026, Victor: "give background more love, more polished"). The badge's hexagon rings sit
+   behind the dashboard at the top right, lit by champagne gold and blue. Drawn on the existing fixed
+   layer .lms-bg-pattern because iOS Safari ignores background-attachment:fixed. Only the rings move (transform). */
+html.ios #view-dashboard{background:#f3f2f8}
+html.ios #view-dashboard.lms-dark{background:#05062a}
+html.ios #view-dashboard .lms-bg-pattern{opacity:1;background:
+    radial-gradient(70% 46% at 0% 0%,rgba(227,200,120,.34),transparent 70%),
+    radial-gradient(75% 52% at 100% 4%,rgba(96,132,255,.22),transparent 72%),
+    radial-gradient(90% 40% at 50% 104%,rgba(169,140,255,.14),transparent 70%),
+    linear-gradient(180deg,#fbf8f1 0%,#f3f2f8 38%,#eef0f8 100%);
+  overflow:hidden;opacity:1;animation:none}
+html.ios #view-dashboard.lms-dark .lms-bg-pattern{background:
+    radial-gradient(70% 46% at 0% 0%,rgba(227,200,120,.20),transparent 70%),
+    radial-gradient(80% 55% at 100% 0%,rgba(64,100,255,.42),transparent 72%),
+    radial-gradient(90% 45% at 50% 106%,rgba(120,70,220,.22),transparent 70%),
+    linear-gradient(180deg,#0a0d44 0%,#05062a 55%,#04051f 100%)}
+html.ios #view-dashboard .lms-bg-pattern::before{content:"";position:absolute;width:min(130vw,1100px);aspect-ratio:1;top:max(-38vw,-330px);right:max(-48vw,-420px);
+  background:url(../img/ios-bg-hex.svg) center/contain no-repeat;opacity:.9;
+  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);
+  animation:iosHex 140s linear infinite;will-change:transform}
+html.ios #view-dashboard.lms-dark .lms-bg-pattern::before{opacity:.7}
+/* section kickers and the done count use an inline navy that vanishes on the dark background */
+html.ios #view-dashboard.lms-dark span[style*="#1d4d8c"]{color:#a9bcff !important;background:rgba(120,140,255,.14) !important}
+html.ios #view-dashboard.lms-dark span[style*="letter-spacing:0.12em"][style*="#1d4d8c"]{background:none !important}
+@keyframes iosHex{to{transform:rotate(360deg)}}
+/* lists float a little above the background */
+html.ios #view-dashboard .lms-module-card:not(:has(+ .lms-module-card)){box-shadow:0 18px 40px -26px rgba(20,24,80,.45)}
+html.ios #view-dashboard:not(.lms-dark) .lms-module-card{background:rgba(255,255,255,.92)}
 
 /* large title */
 html.ios #view-dashboard h1.lms-heading{font:800 34px/1.1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',sans-serif;letter-spacing:-.025em}
@@ -77,4 +101,4 @@ html.ios #view-dashboard .lms-lesson-check.checked{animation:iosTick .38s cubic-
 .ios-darkbar .ios-tab.on{color:#E3C878}
 .ios-tab .ios-dot{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/17px -apple-system,sans-serif}
 .ios-tab .ios-dot:empty{display:none}
-@media (prefers-reduced-motion:reduce){html.ios #view-dashboard .lms-lesson-check.checked{animation:none}.ios-tab,.ios-tab:active{transform:none}}
+@media (prefers-reduced-motion:reduce){html.ios #view-dashboard .lms-lesson-check.checked,html.ios #view-dashboard .lms-bg-pattern::before{animation:none}.ios-tab,.ios-tab:active{transform:none}}

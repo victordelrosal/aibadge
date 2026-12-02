@@ -9,7 +9,7 @@
 
   var root = document.documentElement;
   root.classList.add('ios');
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=1';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'assets/css/ios-skin.css?v=4';
   document.head.appendChild(css);
   var vp = document.querySelector('meta[name="viewport"]');
   if (vp && !/viewport-fit/.test(vp.content)) vp.content += ', viewport-fit=cover';
