@@ -63,6 +63,11 @@ window.DB_HELD = new Set([
       loading = false;
     }
   }
+  document.querySelector('#availRibbon')?.addEventListener('click', event => {
+    event.preventDefault();
+    details.open = true;
+    details.closest('.availability').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   details.addEventListener('toggle', refresh);
   document.addEventListener('visibilitychange', refresh);
   refresh();
