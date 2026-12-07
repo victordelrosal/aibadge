@@ -50,6 +50,7 @@
         if (data.booking.meet?.startsWith('https://meet.google.com/')) {join.href=data.booking.meet;join.hidden=false;}
         return;
       }
+      data.slots=data.slots.filter(slot=>!window.DB_HELD?.has(slot));
       status.textContent=data.slots.length?'Welcome, Darren. Choose a time for our first one-hour session. All times are in Dublin time.':'My listed times are taken. Email victor@fiveinnolabs.com and we’ll arrange a time.';
       let group, previous;
       for (const slot of data.slots) {
