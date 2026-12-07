@@ -50,9 +50,8 @@ window.DB_HELD = new Set([
         list.append(row);
       }
       if (days.size) {
-        const key = document.createElement('p'), gone = document.createElement('s');
-        gone.textContent = '00:00'; key.className = 'key';
-        key.append(gone, ' no longer available');
+        const key = document.createElement('p');
+        key.className = 'key'; key.textContent = 'Times crossed out in red are no longer available.';
         list.prepend(key);
       }
       if (!days.size) list.textContent = 'Email me to arrange a time.';
