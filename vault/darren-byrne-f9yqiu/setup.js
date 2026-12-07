@@ -1,7 +1,7 @@
 // Opening the availability preview reads the calendar. Payment is independent.
 // Times Victor has withdrawn from this offer: shown struck out here and never offered for booking (welcome.js).
 window.DB_HELD = new Set([
-  '2026-12-14T11:00:00.000Z', '2026-12-14T11:30:00.000Z', '2026-12-15T14:00:00.000Z', '2026-12-15T14:30:00.000Z',
+  '2026-12-14T11:00:00.000Z', '2026-12-14T11:30:00.000Z', '2026-12-14T14:00:00.000Z', '2026-12-14T14:30:00.000Z', '2026-12-15T14:00:00.000Z', '2026-12-15T14:30:00.000Z',
   '2026-12-16T11:00:00.000Z', '2027-01-04T11:00:00.000Z', '2027-01-04T11:30:00.000Z', '2027-01-06T14:00:00.000Z'
 ]);
 (() => {
