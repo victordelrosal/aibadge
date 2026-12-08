@@ -153,3 +153,17 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .result { text-align: center; }
 .result .big { font-size: 3rem; letter-spacing: 4px; }
 .result h2 { margin: 6px 0; font-size: 1.8rem; }
+
+/* clip breaks: a fun public-domain clip between levels, in a TV frame */
+.clipsheet { z-index: 10; }
+.clipsheet .sh-top { justify-content: center; }
+.cl-body { max-width: 30rem; width: 100%; margin: auto; text-align: center; }
+.cl-title { margin: 0 0 12px; font-size: 1.5rem; line-height: 1.15; }
+.cl-tv { position: relative; border: 4px solid var(--ink); border-radius: 22px; overflow: hidden; background: #000; aspect-ratio: 16 / 10;
+  box-shadow: 0 7px 0 var(--ink), 0 18px 24px -8px rgba(30,10,70,.5); }
+.cl-tv video { width: 100%; height: 100%; object-fit: contain; display: block; background: #000; }
+.cl-sound { position: absolute; right: 10px; bottom: 10px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--cream); color: var(--ink);
+  font: inherit; font-weight: 700; font-size: .85rem; padding: 6px 12px; box-shadow: 0 3px 0 var(--ink); cursor: pointer; }
+.cl-cap { margin: 14px 0 4px; font-weight: 600; font-size: 1.02rem; line-height: 1.35; }
+.cl-by { margin: 0; font-size: .78rem; font-weight: 600; opacity: .92; }
+.cl-by a { color: #fff; }

@@ -151,6 +151,7 @@ function render() {
   $('gate').hidden = true; $('game').hidden = false;
   drawRoads();
   render.last = { xp: xp, rank: rk.cur[0], w1: rk.w1done + '/' + rk.w1len };
+  if (PLAY && /^clip-/.test(PLAY)) { var cid = PLAY.slice(5); PLAY = null; setTimeout(function () { playClip(null, cid); }, 250); }
   if (PLAY && ROUNDS[PLAY]) { var pid = PLAY; PLAY = null; history.replaceState(null, '', location.pathname + location.search.replace(/[?&]play=[\w-]+/, '').replace(/^&/, '?')); setTimeout(function () { openRound(pid); }, 250); }
 }
 
@@ -226,9 +227,40 @@ function finish() {
   $('goNext').onclick = function () {
     var id = R.id; closeRound();
     var i = MAP.findIndex(function (x) { return x.id === id; }), n = MAP[i + 1];
-    if (n && n.kind !== 'lesson') openRound(n.id);
+    var go = function () { if (n && n.kind !== 'lesson') openRound(n.id); };
+    if (clipDue()) playClip(go); else go();
   };
   if ($('again')) $('again').onclick = function () { openRound(R.id); };
+}
+
+// ---- clip breaks (8 Dec 2026): after every second finished round, a short public-domain clip just for fun.
+// Clips rotate so each is seen once before any repeats; Skip is always one tap away.
+var CLIPS = window.QUEST_CLIPS || [];
+function clipState() { try { return JSON.parse(localStorage.getItem('abquest:clips')) || { n: 0, seen: [] }; } catch (e) { return { n: 0, seen: [] }; } }
+function clipDue() { if (!CLIPS.length) return false; var st = clipState(); st.n++; localStorage.setItem('abquest:clips', JSON.stringify(st)); return st.n % 2 === 0; }
+function playClip(done, only) {
+  var st = clipState(), left = CLIPS.filter(function (c) { return st.seen.indexOf(c.id) < 0; });
+  if (!left.length) { st.seen = []; left = CLIPS.slice(); }
+  var c = only ? CLIPS.filter(function (x) { return x.id === only; })[0] || left[0] : left[0]; st.seen.push(c.id); localStorage.setItem('abquest:clips', JSON.stringify(st));
+  var v = $('clVideo'), sheet = $('clip'), finished = false;
+  $('clTitle').textContent = c.title; $('clCap').textContent = c.caption; $('clBy').textContent = c.by; $('clSrc').href = c.page;
+  $('clSkip').textContent = 'Skip ▶';
+  v.replaceChildren();
+  [[c.mp4, 'video/mp4'], [c.webm, 'video/webm']].forEach(function (s) { if (!s[0]) return; var e = document.createElement('source'); e.src = s[0] + '#t=' + c.start + ',' + c.end; e.type = s[1]; v.appendChild(e); });
+  sheet.hidden = false; document.body.style.overflow = 'hidden';
+  function end() {
+    if (finished) return; finished = true;
+    v.pause(); v.removeAttribute('src'); v.replaceChildren(); v.load();
+    sheet.hidden = true; document.body.style.overflow = ''; $('clSound').hidden = true; done && done();
+  }
+  v.ontimeupdate = function () { if (v.currentTime >= c.end - 0.15) { v.pause(); $('clSkip').textContent = 'Next level ▶'; $('clSkip').classList.remove('gold'); } };
+  v.onloadedmetadata = function () { if (v.currentTime < c.start - 1) v.currentTime = c.start; };
+  v.muted = false; v.load();
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { v.muted = true; $('clSound').hidden = false; v.play().catch(function () {}); });
+  $('clSound').onclick = function () { v.muted = false; $('clSound').hidden = true; v.play().catch(function () {}); };
+  $('clSkip').classList.add('gold');
+  $('clSkip').onclick = end;
 }
 
 // ---- storage: localStorage now, the user's own doc when signed in ----
