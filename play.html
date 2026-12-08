@@ -87,7 +87,7 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .world p { margin: 2px 0 0; font-weight: 600; font-size: .9rem; }
 
 /* the map: nodes zigzag down a candy-striped road */
-.map { position: relative; padding: 10px 0 4px; }
+.map { position: relative; padding: 40px 0 4px; }
 .road { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .node { position: relative; display: flex; flex-direction: column; align-items: center; width: 132px; margin: 0 0 14px; text-decoration: none; }
 .node.l { margin-left: 6%; } .node.c { margin-left: calc(50% - 66px); } .node.r { margin-left: calc(94% - 132px); }
@@ -119,6 +119,38 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 40px); opacity: 0; visibility: hidden; transition: transform .35s var(--spring), opacity .2s, visibility .2s;
   background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 16px; font-weight: 600; z-index: 9; }
 .toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+/* level kinds: phone rounds first, laptop lessons later */
+.node .kind { position: absolute; top: -4px; left: 22px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink); display: grid; place-items: center; font-size: .8rem; }
+.node.q .bub { font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+.xp { font-weight: 700; font-size: .7rem; background: var(--ink); color: #fff; border-radius: 8px; padding: 1px 7px; margin-top: 4px; }
+
+/* question sheet */
+.sheet { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--sky), var(--blue) 50%, var(--violet));
+  padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
+.sh-top { display: flex; align-items: center; gap: 10px; max-width: 30rem; width: 100%; margin: 0 auto; }
+.x { width: 44px; height: 44px; border-radius: 14px; border: 3px solid var(--ink); background: var(--cream); font-weight: 700; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+.dots { flex: 1; display: flex; gap: 6px; }
+.dots i { flex: 1; height: 14px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff; }
+.dots i.ok { background: var(--green); } .dots i.no { background: var(--red); } .dots i.cur { background: var(--gold); }
+.qcard { max-width: 30rem; width: 100%; margin: auto; text-align: center; }
+.qtag { display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .06em; margin-bottom: 10px; }
+.qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; margin: 4px 0 0; }
+.ans { display: grid; gap: 12px; max-width: 30rem; width: 100%; margin: 0 auto; }
+.ans.two { grid-template-columns: 1fr 1fr; }
+.ans .btn { min-height: 64px; font-size: 1.2rem; }
+.ans.two .btn { min-height: 96px; font-size: 1.6rem; }
+.ans .btn.opt { background: var(--cream); color: var(--ink); text-shadow: none; box-shadow: 0 6px 0 var(--ledge), 0 6px 0 3px var(--ink); font-size: 1.02rem; text-align: left; justify-content: flex-start; }
+.ans .btn.no-btn { background: var(--red); box-shadow: 0 6px 0 var(--red-d), 0 6px 0 3px var(--ink); }
+.ans .btn.right { background: var(--green) !important; color: #fff !important; box-shadow: 0 6px 0 var(--green-d), 0 6px 0 3px var(--ink) !important; }
+.ans .btn.wrong { background: #CFC6E4 !important; color: var(--ink-soft) !important; box-shadow: 0 6px 0 #9C8FC0, 0 6px 0 3px var(--ink) !important; }
+.ans .btn[disabled] { cursor: default; }
+.why { max-width: 30rem; margin: 14px auto 0; min-height: 3.2em; text-align: center; font-weight: 600; }
+.pop { position: fixed; left: 50%; top: 38%; transform: translate(-50%, 0) scale(.4); opacity: 0; font-size: 2.6rem; font-weight: 700; color: var(--gold); text-shadow: var(--o2); pointer-events: none; z-index: 9; }
+.pop.go { animation: pop .9s var(--spring) forwards; }
+@keyframes pop { 30% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(1); } }
+.result { text-align: center; }
+.result .big { font-size: 3rem; letter-spacing: 4px; }
+.result h2 { margin: 6px 0; font-size: 1.8rem; }
 </style>
 </head>
 <body>
@@ -132,7 +164,7 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
   <section class="card gate" id="gate">
     <div class="trophy">🏆</div>
     <h1>Play your AI Badge</h1>
-    <p>Every lesson is a level. Earn stars, climb the ranks, share your score.</p>
+    <p>Start with one-tap questions on your phone. Earn XP, climb the ranks, finish World 1 to earn your AI Badge.</p>
     <button class="btn wide" id="signin">Sign in with Google</button>
     <div class="note" style="color:var(--ink-soft)">Same account as aibadge.app on your laptop.</div>
   </section>
@@ -156,139 +188,20 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
     <div class="foot out">Your progress syncs with <a href="/">aibadge.app</a> · <a href="#" id="signout">Sign out</a></div>
   </section>
 </main>
+<section class="sheet" id="sheet" hidden aria-modal="true" role="dialog">
+  <div class="sh-top"><button class="x" id="shClose" aria-label="Close">✕</button><div class="dots" id="dots"></div></div>
+  <div class="qcard"><div class="qtag out" id="qtag"></div><div class="card"><p class="qtext" id="qtext"></p></div></div>
+  <div class="ans" id="ans"></div>
+  <div class="why out" id="why" aria-live="polite"></div>
+</section>
+<div class="pop" id="pop"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script src="/assets/js/firebase-app.js?v=8"></script>
-<script>
-// Same lesson list as index.html window._lmsTutorials (8 Dec 2026). Keep in step when a lesson is added there.
-var LESSONS = [
-  ['what-is-html',1,'Hello World','🖥️','tutorials/hello-world/hello-world.html'],
-  ['hello-world-2',1,'Hello World 2','🔄','tutorials/hello-world-2/hello-world-2.html'],
-  ['ai-foundations',1,'AI Foundations 101','🧠','tutorials/ai-foundations/ai-foundations.html',1],
-  ['retro-game',1,'Retro Game','🎮','tutorials/retro-game/retro-game.html'],
-  ['deploy-github',1,'Deploy to GitHub','🚀','tutorials/GitHub/GitHub.html'],
-  ['ai-interviews-you',1,'AI Interviews You','🎤','tutorials/ai-interviews-you/ai-interviews-you.html',1],
-  ['five-innovators',1,'The Five Innovators','🐙','tutorials/five-innovators/five-innovators.html',1],
-  ['thinking-partner',1,'Thinking Partner','🧭','tutorials/thinking-partner/thinking-partner.html',1],
-  ['eu-ai-act',1,'The EU AI Act','⚖️','tutorials/eu-ai-act/eu-ai-act.html',1],
-  ['ai-on-terminal',2,'AI on the Terminal','⌨️','tutorials/ai-on-terminal/ai-on-terminal.html',1],
-  ['opencode',2,'Install OpenCode','🦊','tutorials/opencode/opencode.html'],
-  ['your-ai-workspace',2,'Your AI Workspace','🗂️','tutorials/your-ai-workspace/your-ai-workspace.html',1],
-  ['your-ai-team',2,'Your AI Team','👥','tutorials/your-ai-team/your-ai-team.html',1],
-  ['your-first-skill',2,'Your First Skill','🧰','tutorials/your-first-skill/your-first-skill.html',1],
-  ['the-harness',2,'The Harness','🐎','tutorials/the-harness/the-harness.html'],
-  ['l3-keys',3,'Keys to the Agent','🔑'], ['l3-ship',3,'Ship It Hands-Free','🚀'], ['l3-backend',3,'Your First Backend','🗄️'],
-  ['l3-rules',3,'Lock the Doors','🛡️'], ['l3-signin',3,'Sign In with Google','👤'], ['l3-secrets',3,'Secrets Stay Server-Side','🤫'],
-  ['l3-build-waitlist',3,'Build: The Waitlist App','🧱'], ['l3-build-chat',3,'Build: Chat with Your Data','💬']
-].map(function (a) { return { id: a[0], world: a[1], title: a[2], icon: a[3], path: a[4], submit: !!a[5], pending: !a[4] }; });
+<script src="/assets/js/quest.js?v=1"></script>
 
-var WORLDS = { 1: ['World 1', 'Foundations · earns the certificate'], 2: ['World 2', 'AI on the Terminal · bonus'], 3: ['World 3', 'Full Stack · coming soon'] };
-// Ranks by score; each star is worth 100 points.
-var RANKS = [[0,'Rookie','🐣'],[300,'Explorer','🧭'],[900,'Builder','🛠️'],[1500,'Certified','🏅'],[2400,'Terminal Tamer','⌨️'],[3600,'AI Person','🦾']];
-
-// Stars per lesson: 3 when the lesson counts as done on the desktop rule (isDone in index.html),
-// 1 when a submit lesson was watched but the work is not in yet.
-function starsFor(t, prog, subs) {
-  if (t.pending) return 0;
-  if (t.submit) return subs[t.id] ? 3 : (prog[t.id] ? 1 : 0);
-  return prog[t.id] ? 3 : 0;
-}
-function rankFor(score) {
-  var r = RANKS[0], next = null;
-  for (var i = 0; i < RANKS.length; i++) { if (score >= RANKS[i][0]) { r = RANKS[i]; next = RANKS[i + 1] || null; } }
-  return { r: r, next: next };
-}
-function $(id) { return document.getElementById(id); }
-function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove('on'); }, 2600); }
-
-function render(user, prog, subs) {
-  var stars = 0, levels = 0, nextT = null;
-  LESSONS.forEach(function (t) { t.s = starsFor(t, prog, subs); stars += t.s; if (t.s === 3) levels++; if (!nextT && !t.pending && t.s < 3) nextT = t; });
-  var score = stars * 100, rk = rankFor(score);
-  $('who').textContent = (user.displayName || user.email || 'Player').split(' ')[0];
-  $('rank').textContent = rk.r[2] + ' ' + rk.r[1];
-  if (user.photoURL) { var im = new Image(); im.alt = ''; im.src = user.photoURL; $('ava').replaceChildren(im); }
-  $('sScore').textContent = score; $('sStars').textContent = stars; $('sLevels').textContent = levels + '/' + LESSONS.filter(function (t) { return !t.pending; }).length;
-  $('scoreTop').textContent = score; $('scorePill').hidden = false;
-  var pct = rk.next ? Math.round((score - rk.r[0]) / (rk.next[0] - rk.r[0]) * 100) : 100;
-  $('barTxt').textContent = rk.next ? (rk.next[0] - score) + ' to ' + rk.next[1] : 'Top rank!';
-  requestAnimationFrame(function () { $('barFill').style.width = Math.max(pct, 4) + '%'; });
-  var cont = $('cont');
-  if (nextT) { cont.href = '/' + nextT.path; cont.textContent = '▶ Play next'; cont.title = nextT.title; } else { cont.href = '/'; cont.textContent = '▶ All done'; }
-
-  var html = '', pos = ['c','r','c','l'], firstOpen = nextT && nextT.id;
-  [1,2,3].forEach(function (w) {
-    var list = LESSONS.filter(function (t) { return t.world === w; });
-    var got = list.reduce(function (n, t) { return n + t.s; }, 0);
-    html += '<div class="world out"><h2>' + WORLDS[w][0] + '</h2><p>' + WORLDS[w][1] + (w < 3 ? ' · ' + got + '/' + list.length * 3 + ' ★' : '') + '</p></div><div class="map">';
-    list.forEach(function (t, i) {
-      var cls = t.pending ? 'lock' : t.s === 3 ? 'done' : t.id === firstOpen ? 'now' : '';
-      var st = '';
-      for (var k = 0; k < 3; k++) st += '<span class="' + (k < t.s ? 'on' : 'off') + '">★</span>';
-      var tag = t.id === firstOpen ? '<span class="play-tag">PLAY</span>' : '';
-      var inner = tag + '<span class="bub">' + (t.pending ? '🔒' : t.icon) + '</span><span class="num">' + (i + 1) + '</span>' +
-        (t.pending ? '' : '<span class="stars">' + st + '</span>') + '<span class="lbl">' + t.title + '</span>';
-      html += t.pending ? '<div class="node ' + cls + ' ' + pos[i % 4] + '" aria-disabled="true">' + inner + '</div>'
-                        : '<a class="node ' + cls + ' ' + pos[i % 4] + '" href="/' + t.path + '">' + inner + '</a>';
-    });
-    html += '</div>';
-  });
-  $('worlds').innerHTML = html;
-  $('gate').hidden = true; $('game').hidden = false;
-  drawRoads();
-  render.last = { score: score, rank: rk.r[1], levels: levels };
-}
-
-// Dotted candy road joining the bubbles of each world.
-function drawRoads() {
-  document.querySelectorAll('.map').forEach(function (m) {
-    var b = m.getBoundingClientRect(), pts = [];
-    m.querySelectorAll('.bub').forEach(function (n) { var r = n.getBoundingClientRect(); pts.push([r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]); });
-    var d = pts.map(function (p, i) {
-      if (!i) return 'M' + p[0] + ' ' + p[1];
-      var q = pts[i - 1], my = (q[1] + p[1]) / 2;
-      return 'C' + q[0] + ' ' + my + ' ' + p[0] + ' ' + my + ' ' + p[0] + ' ' + p[1];
-    }).join(' ');
-    var old = m.querySelector('.road'); if (old) old.remove();
-    m.insertAdjacentHTML('afterbegin', '<svg class="road" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#34186B" stroke-width="20" stroke-linecap="round"/>' +
-      '<path d="' + d + '" fill="none" stroke="#FFFBF2" stroke-width="13" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#FF3D6E" stroke-width="13" stroke-dasharray="10 12" stroke-linecap="butt"/></svg>');
-  });
-}
-window.addEventListener('resize', function () { if (!$('game').hidden) drawRoads(); });
-
-$('share').onclick = function () {
-  var s = render.last || { score: 0, rank: 'Rookie', levels: 0 };
-  var text = 'I am a ' + s.rank + ' on AI Badge: ' + s.score + ' points, ' + s.levels + ' levels cleared. Can you beat me?';
-  var url = 'https://aibadge.app/play.html';
-  if (navigator.share) navigator.share({ title: 'AI Badge Quest', text: text, url: url }).catch(function () {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { toast('Copied. Paste it anywhere.'); });
-};
-$('signin').onclick = async function () {
-  var r = await signInWithGoogle();
-  if (!r.success) toast(r.error || 'Sign-in did not finish');
-};
-$('signout').onclick = function (e) { e.preventDefault(); firebase.auth().signOut(); };
-
-// ?demo shows a sample player without signing in (for previews).
-if (/[?&]demo\b/.test(location.search)) {
-  render({ displayName: 'Demo Player' },
-    { 'what-is-html': 1, 'hello-world-2': 1, 'retro-game': 1, 'deploy-github': 1, 'ai-interviews-you': 1, 'five-innovators': 1 },
-    { 'ai-foundations': 1, 'ai-interviews-you': 1 });
-} else if (typeof firebase === 'undefined') {
-  $('signin').disabled = true; toast('Could not reach Google sign-in. Check your connection.');
-} else {
-  initFirebase();
-  firebase.auth().onAuthStateChanged(async function (user) {
-    if (!user) { $('game').hidden = true; $('scorePill').hidden = true; $('gate').hidden = false; return; }
-    var res = await Promise.all([getTutorialCompletions(user.uid), getSubmissions(user.uid)]);
-    var prog = {};
-    Object.keys(res[0]).forEach(function (k) { if (res[0][k] && res[0][k].completed) prog[k] = true; });
-    render(user, prog, res[1]);
-  });
-}
-</script>
 </body>
 </html>
