@@ -33,7 +33,7 @@ var ROUNDS = {
     ['When an AI states a made-up fact with confidence, it is often called a...', ['Glitch', 'Hallucination', 'Cookie', 'Pop-up'], 1, 'Hallucination: fluent, confident and false.']
   ]},
   'mc-2': { world: 1, title: 'Smart habits', kind: 'mc', qs: [
-    ['LLM stands for...', ['Large Language Model', 'Long Live M____', 'Live Link Module', 'Local Logic Map'], 0, 'Large Language Model, the engine behind chatbots.'],
+    ['LLM stands for...', ['Large Language Model', 'Long Live Memes', 'Live Link Module', 'Local Logic Map'], 0, 'Large Language Model, the engine behind chatbots.'],
     ['Best way to improve a weak answer?', ['Type the same thing in capitals', 'Add context and say what you want', 'Use fewer words', 'Close the app'], 1, 'Context plus a clear goal beats repetition.'],
     ['Which should you NOT paste into a public AI chatbot?', ['A spelling question', 'A recipe idea', "A customer's personal data", 'A public news headline'], 2, 'Personal data about other people stays out.']
   ]},
