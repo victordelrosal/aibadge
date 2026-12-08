@@ -84,25 +84,26 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .stat b { display: block; font-size: 1.3rem; }
 .stat small { font-size: .7rem; font-weight: 600; color: var(--ink-soft); }
 
-/* buttons: real keys (8 Dec 2026, Victor: "super hyper realistic 3D buttons"). Light from above: a glossy cap with a
-   bevel highlight on top, a darker wall underneath, an ink rim, and a soft shadow cast on the surface below. Pressing
-   drives the cap down its wall, the cast shadow tightens and the face turns slightly concave; release springs back. */
-.btn { --c: var(--green); --lc: var(--green-d); --lh: 7px; --sa: .38;
-  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--ink); border-radius: 20px; padding: 12px 18px;
+/* buttons: physical keys, v2 (8 Dec 2026, Victor: "still NOT hyper-realistic ... make it springy and hyper-real").
+   Three layers, after Josh Comeau's pushable button: a soft cast shadow, a solid wall (the key's side), and the cap.
+   Only the cap's and the shadow's transform ever animate (compositor, steady 60 fps on a phone); nothing repaints.
+   quest.js drives the motion: a fast bottom-out with a slight squash on press, then a damped spring on release that
+   overshoots above rest, stretches a touch and settles in about half a second. */
+.btn { --c: var(--green); --lc: var(--green-d); --lift: 9px; --r: 20px;
+  position: relative; display: inline-grid; isolation: isolate; border: 0; padding: 0; margin-top: var(--lift); background: none; border-radius: var(--r);
   font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 0 1px rgba(0,0,0,.3);
-  background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 48%, rgba(0,0,0,.0) 50%, rgba(0,0,0,.10) 100%), var(--c);
-  box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(0,0,0,.13),
-    0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink), 0 calc(var(--lh) + 10px) 16px -3px rgba(30,10,70,var(--sa));
-  transform: translateY(0) scale(1);
-  transition: transform .26s var(--spring), box-shadow .26s var(--spring), filter .2s; -webkit-user-select: none; user-select: none; }
-/* gloss: a curved specular sheet across the top of the cap */
-.btn::before { content: ""; position: absolute; left: 7px; right: 7px; top: 3px; height: 44%; border-radius: 15px 15px 50% 50% / 15px 15px 12px 12px;
-  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.08)); pointer-events: none; transition: opacity .2s; }
-.btn > * { position: relative; }
-.btn:active, .btn.down, .btn.held { --lh: 1px; --sa: .18; transform: translateY(6px) scale(.985); transition-duration: .06s;
-  box-shadow: inset 0 4px 8px rgba(0,0,0,.20), inset 0 -2px 0 rgba(255,255,255,.18),
-    0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink), 0 calc(var(--lh) + 4px) 6px -2px rgba(30,10,70,var(--sa)); filter: brightness(.96) saturate(1.06); }
-.btn:active::before, .btn.down::before, .btn.held::before { opacity: .45; }
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.btn > .k-sh, .btn > .k-wall { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; }
+.btn > .k-sh { z-index: 0; background: rgba(30,10,70,.42); filter: blur(5px); transform: translateY(6px); will-change: transform; }
+.btn > .k-wall { z-index: 1; border: 3px solid var(--ink);
+  background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 12%, rgba(255,255,255,.10) 50%, rgba(0,0,0,0) 88%, rgba(0,0,0,.28)), var(--lc); }
+.btn > .k-cap { z-index: 2; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px;
+  border: 3px solid var(--ink); border-radius: var(--r); transform: translateY(calc(-1 * var(--lift))); transform-origin: 50% 100%; will-change: transform;
+  background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 48%, rgba(0,0,0,0) 50%, rgba(0,0,0,.10) 100%), var(--c);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.12); }
+.btn > .k-cap::before { content: ""; position: absolute; left: 7px; right: 7px; top: 3px; height: 44%; border-radius: calc(var(--r) - 5px) calc(var(--r) - 5px) 50% 50% / calc(var(--r) - 5px) calc(var(--r) - 5px) 12px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.08)); pointer-events: none; }
+.btn > .k-cap > * { position: relative; }
 .btn.gold { --c: var(--gold); --lc: var(--gold-d); color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
 .btn.wide { width: 100%; }
 .row { display: flex; gap: 10px; }
@@ -165,10 +166,11 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; margin: 4px 0 0; }
 .ans { display: grid; gap: 12px; max-width: 30rem; width: 100%; margin: 0 auto; }
 .ans.two { grid-template-columns: 1fr 1fr; }
-.ans .btn { min-height: 64px; font-size: 1.2rem; }
-.ans.two .btn { min-height: 110px; font-size: 1.8rem; border-radius: 26px; }
-.ans.two .btn::before { border-radius: 21px 21px 50% 50% / 21px 21px 14px 14px; }
-.ans .btn.opt { --c: var(--cream); color: var(--ink); text-shadow: 0 1px 0 #fff; --lc: var(--ledge); font-size: 1.02rem; text-align: left; justify-content: flex-start; }
+.ans { gap: 8px; }
+.ans .btn { min-height: 60px; font-size: 1.2rem; }
+.ans.two .btn { min-height: 110px; font-size: 1.8rem; --r: 26px; --lift: 11px; }
+.ans .btn.opt { --c: var(--cream); color: var(--ink); text-shadow: 0 1px 0 #fff; --lc: var(--ledge); font-size: 1.02rem; text-align: left; --lift: 7px; }
+.ans .btn.opt > .k-cap { justify-content: flex-start; }
 .ans .btn.no-btn { --c: var(--red); --lc: var(--red-d); }
 .ans .btn.right { --c: var(--green) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0,0,0,.28); --lc: var(--green-d) !important; }
 .ans .btn.wrong { --c: #CFC6E4 !important; color: var(--ink-soft) !important; text-shadow: none; --lc: #9C8FC0 !important; }
@@ -230,7 +232,7 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script src="/assets/js/firebase-app.js?v=8"></script>
-<script src="/assets/js/quest.js?v=4"></script>
+<script src="/assets/js/quest.js?v=5"></script>
 
 </body>
 </html>
