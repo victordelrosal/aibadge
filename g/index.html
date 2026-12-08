@@ -3,15 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Badge · Play</title>
+<title>AI Badge Quest</title>
 <meta name="description" content="Your AI Badge journey as a game: levels, stars and score. Sign in with the same Google account you use on aibadge.app.">
 <meta name="theme-color" content="#3E7BFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="AI Badge · Play">
-<meta property="og:description" content="Levels, stars and score for your AI Badge journey.">
+<meta property="og:title" content="AI Badge Quest">
+<meta property="og:description" content="One tap to start. Earn XP, climb the levels, earn your AI Badge.">
 <meta property="og:url" content="https://aibadge.app/g/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Badge">
+<meta property="og:image" content="https://aibadge.app/g/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Badge Quest: a yes or no question card over a candy map of levels">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Badge Quest">
+<meta name="twitter:description" content="One tap to start. Earn XP, climb the levels, earn your AI Badge.">
+<meta name="twitter:image" content="https://aibadge.app/g/og-cover.png">
+<meta name="apple-mobile-web-app-title" content="AI Quest">
+<link rel="icon" href="/g/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/g/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/g/apple-touch-icon.png">
+<link rel="manifest" href="/g/site.webmanifest">
 <style>
 /* AI Badge Play (8 Dec 2026, Victor: "transform the AI Badge into a game that looks like luas.kluxy.app").
    A mobile skin over the same account and progress as the desktop site. Look borrowed from Luas Candy:
@@ -70,14 +84,26 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .stat b { display: block; font-size: 1.3rem; }
 .stat small { font-size: .7rem; font-weight: 600; color: var(--ink-soft); }
 
-/* buttons: 3D press */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 18px;
-  font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; background: var(--green); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25);
-  --lc: var(--green-d); --lh: 6px; box-shadow: 0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink);
-  transition: transform .22s var(--spring), box-shadow .22s var(--spring), filter .22s; }
-/* pressed: the button sinks onto its ledge like a real key, then springs back up */
-.btn:active, .btn.down, .btn.held { --lh: 1px; transform: translateY(5px); filter: brightness(.94); transition-duration: .05s; }
-.btn.gold { background: var(--gold); color: var(--ink); text-shadow: none; --lc: var(--gold-d); }
+/* buttons: real keys (8 Dec 2026, Victor: "super hyper realistic 3D buttons"). Light from above: a glossy cap with a
+   bevel highlight on top, a darker wall underneath, an ink rim, and a soft shadow cast on the surface below. Pressing
+   drives the cap down its wall, the cast shadow tightens and the face turns slightly concave; release springs back. */
+.btn { --c: var(--green); --lc: var(--green-d); --lh: 7px; --sa: .38;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--ink); border-radius: 20px; padding: 12px 18px;
+  font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 0 1px rgba(0,0,0,.3);
+  background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 48%, rgba(0,0,0,.0) 50%, rgba(0,0,0,.10) 100%), var(--c);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -5px 0 rgba(0,0,0,.13),
+    0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink), 0 calc(var(--lh) + 10px) 16px -3px rgba(30,10,70,var(--sa));
+  transform: translateY(0) scale(1);
+  transition: transform .26s var(--spring), box-shadow .26s var(--spring), filter .2s; -webkit-user-select: none; user-select: none; }
+/* gloss: a curved specular sheet across the top of the cap */
+.btn::before { content: ""; position: absolute; left: 7px; right: 7px; top: 3px; height: 44%; border-radius: 15px 15px 50% 50% / 15px 15px 12px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.08)); pointer-events: none; transition: opacity .2s; }
+.btn > * { position: relative; }
+.btn:active, .btn.down, .btn.held { --lh: 1px; --sa: .18; transform: translateY(6px) scale(.985); transition-duration: .06s;
+  box-shadow: inset 0 4px 8px rgba(0,0,0,.20), inset 0 -2px 0 rgba(255,255,255,.18),
+    0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink), 0 calc(var(--lh) + 4px) 6px -2px rgba(30,10,70,var(--sa)); filter: brightness(.96) saturate(1.06); }
+.btn:active::before, .btn.down::before, .btn.held::before { opacity: .45; }
+.btn.gold { --c: var(--gold); --lc: var(--gold-d); color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
 .btn.wide { width: 100%; }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
@@ -140,11 +166,12 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .ans { display: grid; gap: 12px; max-width: 30rem; width: 100%; margin: 0 auto; }
 .ans.two { grid-template-columns: 1fr 1fr; }
 .ans .btn { min-height: 64px; font-size: 1.2rem; }
-.ans.two .btn { min-height: 96px; font-size: 1.6rem; }
-.ans .btn.opt { background: var(--cream); color: var(--ink); text-shadow: none; --lc: var(--ledge); font-size: 1.02rem; text-align: left; justify-content: flex-start; }
-.ans .btn.no-btn { background: var(--red); --lc: var(--red-d); }
-.ans .btn.right { background: var(--green) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0,0,0,.25); --lc: var(--green-d); }
-.ans .btn.wrong { background: #CFC6E4 !important; color: var(--ink-soft) !important; --lc: #9C8FC0; }
+.ans.two .btn { min-height: 110px; font-size: 1.8rem; border-radius: 26px; }
+.ans.two .btn::before { border-radius: 21px 21px 50% 50% / 21px 21px 14px 14px; }
+.ans .btn.opt { --c: var(--cream); color: var(--ink); text-shadow: 0 1px 0 #fff; --lc: var(--ledge); font-size: 1.02rem; text-align: left; justify-content: flex-start; }
+.ans .btn.no-btn { --c: var(--red); --lc: var(--red-d); }
+.ans .btn.right { --c: var(--green) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0,0,0,.28); --lc: var(--green-d) !important; }
+.ans .btn.wrong { --c: #CFC6E4 !important; color: var(--ink-soft) !important; text-shadow: none; --lc: #9C8FC0 !important; }
 .ans .btn[disabled] { cursor: default; }
 .why { max-width: 30rem; margin: 14px auto 0; min-height: 3.2em; text-align: center; font-weight: 600; }
 .pop { position: fixed; left: 50%; top: 38%; transform: translate(-50%, 0) scale(.4); opacity: 0; font-size: 2.6rem; font-weight: 700; color: var(--gold); text-shadow: var(--o2); pointer-events: none; z-index: 9; }
@@ -203,7 +230,7 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script src="/assets/js/firebase-app.js?v=8"></script>
-<script src="/assets/js/quest.js?v=3"></script>
+<script src="/assets/js/quest.js?v=4"></script>
 
 </body>
 </html>

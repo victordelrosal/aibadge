@@ -211,12 +211,13 @@ function pick(b) {
     if (+x.dataset.v === rightV) x.classList.add('right'); else if (x === b) x.classList.add('wrong');
   });
   R.marks[R.i] = correct ? 'ok' : 'no';
-  if (correct) { R.right++; popXP('+' + XP[L.kind] + ' XP'); }
+  if (correct) { R.right++; popXP('+' + XP[L.kind] + ' XP'); setTimeout(function () { haptic('good'); }, 90); }
+  else setTimeout(function () { haptic('bad'); }, 90);
   $('why').textContent = (correct ? 'Right! ' : 'Not quite. ') + q[L.kind === 'yn' ? 2 : 3];
   setTimeout(function () { R.i++; if (R.i < L.qs.length) showQ(); else finish(); }, correct ? 1300 : 2600);
 }
 
-function popXP(t) { var p = $('pop'); p.textContent = t; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); if (navigator.vibrate) navigator.vibrate(18); }
+function popXP(t) { var p = $('pop'); p.textContent = t; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); }
 
 function finish() {
   var L = R.L, prev = S.quest[R.id] || 0;
@@ -236,6 +237,26 @@ function finish() {
   if ($('again')) $('again').onclick = function () { openRound(R.id); };
 }
 
+// ---- haptics: Android buzzes through navigator.vibrate. iPhone Safari has no vibrate, but toggling a native
+// <input type=checkbox switch> plays the system tick (Safari 18 and later), so a hidden switch stands in for it.
+var hapSwitch = null;
+function hapTick() {
+  if (!hapSwitch) {
+    var lb = document.createElement('label'); lb.setAttribute('aria-hidden', 'true');
+    lb.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('switch', ''); cb.tabIndex = -1;
+    lb.appendChild(cb); document.body.appendChild(lb); hapSwitch = lb;
+  }
+  hapSwitch.click();
+}
+function haptic(kind) {
+  var pat = { tap: 10, good: [14, 60, 22], bad: [40] }[kind] || 10;
+  if (navigator.vibrate) { navigator.vibrate(pat); return; }
+  hapTick();
+  if (kind === 'good') setTimeout(hapTick, 90);
+  if (kind === 'bad') { setTimeout(hapTick, 70); setTimeout(hapTick, 140); }
+}
+
 // ---- press feel: a .down class on pointerdown so the sink shows on every phone (iOS Safari skips :active
 // without a touch listener) and lasts at least 90 ms even on a quick tap ----
 document.addEventListener('touchstart', function () {}, { passive: true });
@@ -243,7 +264,7 @@ document.addEventListener('pointerdown', function (e) {
   var el = e.target.closest('.btn, .x, .node');
   if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
   var t0 = Date.now(); el.classList.add('down');
-  if (navigator.vibrate) navigator.vibrate(8);
+  haptic('tap');
   function up() {
     ['pointerup', 'pointercancel'].forEach(function (n) { window.removeEventListener(n, up); });
     setTimeout(function () { el.classList.remove('down'); }, Math.max(0, 90 - (Date.now() - t0)));

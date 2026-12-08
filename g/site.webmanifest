@@ -1,0 +1,29 @@
+{
+  "name": "AI Badge Quest",
+  "short_name": "AI Quest",
+  "start_url": "/g/",
+  "display": "standalone",
+  "theme_color": "#3E7BFF",
+  "background_color": "#3E7BFF",
+  "icons": [
+    {
+      "src": "/g/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/g/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/g/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "scope": "/g/"
+}
