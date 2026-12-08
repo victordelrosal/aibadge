@@ -204,6 +204,7 @@ function showQ() {
 function pick(b) {
   var L = R.L, q = L.qs[R.i], v = +b.dataset.v;
   var correct = L.kind === 'yn' ? (v === 1) === q[1] : v === q[2];
+  b.classList.add('held');                                         // the tapped answer stays pushed in
   var rightV = L.kind === 'yn' ? (q[1] ? 1 : 0) : q[2];
   $('ans').querySelectorAll('button').forEach(function (x) {
     x.disabled = true;
@@ -234,6 +235,21 @@ function finish() {
   };
   if ($('again')) $('again').onclick = function () { openRound(R.id); };
 }
+
+// ---- press feel: a .down class on pointerdown so the sink shows on every phone (iOS Safari skips :active
+// without a touch listener) and lasts at least 90 ms even on a quick tap ----
+document.addEventListener('touchstart', function () {}, { passive: true });
+document.addEventListener('pointerdown', function (e) {
+  var el = e.target.closest('.btn, .x, .node');
+  if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+  var t0 = Date.now(); el.classList.add('down');
+  if (navigator.vibrate) navigator.vibrate(8);
+  function up() {
+    ['pointerup', 'pointercancel'].forEach(function (n) { window.removeEventListener(n, up); });
+    setTimeout(function () { el.classList.remove('down'); }, Math.max(0, 90 - (Date.now() - t0)));
+  }
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+});
 
 // ---- storage: localStorage now, the user's own doc when signed in ----
 function lsKey() { return 'abquest:' + (S.demo ? 'demo' : S.user.uid); }

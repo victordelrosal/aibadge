@@ -73,10 +73,11 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 /* buttons: 3D press */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 18px;
   font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; background: var(--green); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25);
-  box-shadow: 0 6px 0 var(--green-d), 0 6px 0 3px var(--ink); transition: transform .08s, box-shadow .08s; }
-.btn:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--green-d), 0 1px 0 3px var(--ink); }
-.btn.gold { background: var(--gold); color: var(--ink); text-shadow: none; box-shadow: 0 6px 0 var(--gold-d), 0 6px 0 3px var(--ink); }
-.btn.gold:active { box-shadow: 0 1px 0 var(--gold-d), 0 1px 0 3px var(--ink); }
+  --lc: var(--green-d); --lh: 6px; box-shadow: 0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink);
+  transition: transform .22s var(--spring), box-shadow .22s var(--spring), filter .22s; }
+/* pressed: the button sinks onto its ledge like a real key, then springs back up */
+.btn:active, .btn.down, .btn.held { --lh: 1px; transform: translateY(5px); filter: brightness(.94); transition-duration: .05s; }
+.btn.gold { background: var(--gold); color: var(--ink); text-shadow: none; --lc: var(--gold-d); }
 .btn.wide { width: 100%; }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
@@ -92,12 +93,12 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .node { position: relative; display: flex; flex-direction: column; align-items: center; width: 132px; margin: 0 0 14px; text-decoration: none; }
 .node.l { margin-left: 6%; } .node.c { margin-left: calc(50% - 66px); } .node.r { margin-left: calc(94% - 132px); }
 .bub { width: 78px; height: 78px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font-size: 2.1rem;
-  background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--cream); box-shadow: 0 6px 0 var(--ledge), 0 6px 0 3px var(--ink); transition: transform .15s var(--spring); }
-.node:active .bub { transform: scale(.92); }
-.node.done .bub { background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--gold); box-shadow: 0 6px 0 var(--gold-d), 0 6px 0 3px var(--ink); }
-.node.now .bub { background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--green); box-shadow: 0 6px 0 var(--green-d), 0 6px 0 3px var(--ink); animation: bob 1.6s ease-in-out infinite; }
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--cream); --lc: var(--ledge); --lh: 6px; box-shadow: 0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink); transition: transform .22s var(--spring), box-shadow .22s var(--spring); }
+.node:active .bub, .node.down .bub { --lh: 1px; transform: translateY(5px); animation: none; transition-duration: .05s; }
+.node.done .bub { background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--gold); --lc: var(--gold-d); }
+.node.now .bub { background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--green); --lc: var(--green-d); animation: bob 1.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px) scale(1.05); } }
-.node.lock .bub { background: #CFC6E4; box-shadow: 0 6px 0 #9C8FC0, 0 6px 0 3px var(--ink); filter: grayscale(.6); }
+.node.lock .bub { background: #CFC6E4; --lc: #9C8FC0; filter: grayscale(.6); }
 .node .num { position: absolute; top: -4px; right: 22px; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; border: 2.5px solid var(--ink); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
 .node.done .num { background: var(--green); }
 .stars { margin-top: 6px; font-size: 1rem; letter-spacing: 1px; line-height: 1; text-shadow: 0 1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); }
@@ -128,7 +129,8 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .sheet { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--sky), var(--blue) 50%, var(--violet));
   padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
 .sh-top { display: flex; align-items: center; gap: 10px; max-width: 30rem; width: 100%; margin: 0 auto; }
-.x { width: 44px; height: 44px; border-radius: 14px; border: 3px solid var(--ink); background: var(--cream); font-weight: 700; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+.x { width: 44px; height: 44px; border-radius: 14px; border: 3px solid var(--ink); background: var(--cream); font-weight: 700; font-size: 1.1rem; cursor: pointer; --lh: 4px; box-shadow: 0 var(--lh) 0 var(--ink); transition: transform .22s var(--spring), box-shadow .22s var(--spring); }
+.x:active, .x.down { --lh: 0px; transform: translateY(4px); transition-duration: .05s; }
 .dots { flex: 1; display: flex; gap: 6px; }
 .dots i { flex: 1; height: 14px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff; }
 .dots i.ok { background: var(--green); } .dots i.no { background: var(--red); } .dots i.cur { background: var(--gold); }
@@ -139,10 +141,10 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 .ans.two { grid-template-columns: 1fr 1fr; }
 .ans .btn { min-height: 64px; font-size: 1.2rem; }
 .ans.two .btn { min-height: 96px; font-size: 1.6rem; }
-.ans .btn.opt { background: var(--cream); color: var(--ink); text-shadow: none; box-shadow: 0 6px 0 var(--ledge), 0 6px 0 3px var(--ink); font-size: 1.02rem; text-align: left; justify-content: flex-start; }
-.ans .btn.no-btn { background: var(--red); box-shadow: 0 6px 0 var(--red-d), 0 6px 0 3px var(--ink); }
-.ans .btn.right { background: var(--green) !important; color: #fff !important; box-shadow: 0 6px 0 var(--green-d), 0 6px 0 3px var(--ink) !important; }
-.ans .btn.wrong { background: #CFC6E4 !important; color: var(--ink-soft) !important; box-shadow: 0 6px 0 #9C8FC0, 0 6px 0 3px var(--ink) !important; }
+.ans .btn.opt { background: var(--cream); color: var(--ink); text-shadow: none; --lc: var(--ledge); font-size: 1.02rem; text-align: left; justify-content: flex-start; }
+.ans .btn.no-btn { background: var(--red); --lc: var(--red-d); }
+.ans .btn.right { background: var(--green) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0,0,0,.25); --lc: var(--green-d); }
+.ans .btn.wrong { background: #CFC6E4 !important; color: var(--ink-soft) !important; --lc: #9C8FC0; }
 .ans .btn[disabled] { cursor: default; }
 .why { max-width: 30rem; margin: 14px auto 0; min-height: 3.2em; text-align: center; font-weight: 600; }
 .pop { position: fixed; left: 50%; top: 38%; transform: translate(-50%, 0) scale(.4); opacity: 0; font-size: 2.6rem; font-weight: 700; color: var(--gold); text-shadow: var(--o2); pointer-events: none; z-index: 9; }
@@ -201,7 +203,7 @@ button, a { font: inherit; color: inherit; touch-action: manipulation; }
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script src="/assets/js/firebase-app.js?v=8"></script>
-<script src="/assets/js/quest.js?v=1"></script>
+<script src="/assets/js/quest.js?v=2"></script>
 
 </body>
 </html>
