@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Badge Quest · Lesson</title>
+<meta name="theme-color" content="#3E7BFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI Quest">
+<meta property="og:title" content="AI Badge Quest">
+<meta property="og:description" content="One tap to start. Earn XP, climb the levels, earn your AI Badge.">
+<meta property="og:image" content="https://aibadge.app/g/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aibadge.app/g/og-cover.png">
+<link rel="icon" href="/g/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/g/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/g/apple-touch-icon.png">
+<link rel="manifest" href="/g/site.webmanifest">
+<link rel="stylesheet" href="/g/game.css?v=2">
+<link rel="stylesheet" href="/g/lesson.css?v=2">
+</head>
+<body>
+<div class="ec" aria-hidden="true"><span class="ec-rays"></span></div>
+<main class="app">
+  <nav class="lbar">
+    <a class="btn gold" href="/g/" id="back">◀ Map</a>
+    <span class="lvl out" id="lvl"></span>
+    <div class="pill" id="xpPill" hidden><i>★</i><span id="xp">0</span></div>
+  </nav>
+  <div class="cg-lesson light-mode gl" id="lesson"><div class="lstate out" id="state">Loading the level...</div></div>
+  <section class="lend" id="end" hidden>
+    <div class="card">
+      <h2 id="endTitle">Level done?</h2>
+      <p id="endText"></p>
+      <button class="btn wide" id="done">✓ I finished this lesson · +10 XP</button>
+    </div>
+    <a class="btn gold wide" href="/g/" id="back2">◀ Back to the map</a>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="/assets/js/firebase-app.js?v=8"></script>
+<script src="/g/keys.js?v=1"></script>
+<script src="/g/lessons.js?v=1"></script>
+<script src="/g/lesson-helpers.js?v=1"></script>
+<script>
+// A lesson in the game skin (8 Dec 2026). Loads the lesson file's .cg-main exactly as the desktop app does
+// (index.html fetchLesson), so content, video and submit boxes are the same; only the skin changes.
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+  var id = new URLSearchParams(location.search).get('id');
+  var list = QUEST_LESSONS, L = list.filter(function (t) { return t.id === id && !t.pending; })[0];
+  if (!L) { $('state').textContent = 'That level was not found.'; return; }
+  var n = list.filter(function (t) { return t.world === L.world; }).indexOf(L) + 1;
+  $('lvl').textContent = 'WORLD ' + L.world + ' · LEVEL ' + n;
+  document.title = L.title + ' · AI Badge Quest';
+
+  var user = null;
+  function refreshEnd() {
+    var end = $('end'); end.hidden = false;
+    if (L.submit) {
+      $('endTitle').textContent = 'Clear this level';
+      $('endText').textContent = 'Submit your work above. Once it is in, this level counts towards your AI Badge.';
+      $('done').hidden = true;
+    } else {
+      $('endTitle').textContent = 'Watched it all?';
+      $('endText').textContent = user ? 'Tap to clear this level.' : 'Sign in on the map first, then come back to clear this level.';
+      $('done').hidden = false;
+    }
+  }
+
+  fetch('/' + L.path + '?v=' + Date.now(), { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status); return r.text();
+  }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var main = doc.querySelector('.cg-main'); if (!main) throw new Error('no lesson content');
+    // the lesson's own styles first (its bespoke widgets), the game skin still wins
+    doc.querySelectorAll('head style').forEach(function (s) { var c = document.createElement('style'); c.textContent = s.textContent; document.head.insertBefore(c, document.head.querySelector('link[href^="/g/game.css"]')); });
+    var base = '/' + L.path.substring(0, L.path.lastIndexOf('/') + 1);
+    var content = main.innerHTML
+      .replace(/\ssrc="(?!https?:\/\/|\/\/|data:|\/)/g, ' src="' + base)
+      .replace(/\shref="(?!https?:\/\/|\/\/|#|mailto:|javascript:|\/)/g, ' href="' + base);
+    var host = $('lesson'); host.innerHTML = '<div class="cg-main">' + content + '</div>';
+    // buttons become keys
+    host.querySelectorAll('a[href$=".pdf"]').forEach(function (a) { a.className = 'btn slides'; a.removeAttribute('style'); });
+    host.querySelectorAll('.cg-copy-btn, .cg-submit-btn').forEach(function (b) { b.classList.add('btn'); });
+    host.querySelectorAll('[data-exercise-submission]').forEach(function (b) {
+      b.querySelectorAll('.cg-submit-btn').forEach(function (x) { x.removeAttribute('style'); });
+    });
+    refreshEnd();
+    afterAuth();
+  }).catch(function (e) { $('state').textContent = 'Could not load this level. Check your connection and try again.'; console.warn(e); });
+
+  var authed = false;
+  function afterAuth() {
+    if (!authed || !$('lesson').querySelector('.cg-main')) return;
+    $('lesson').querySelectorAll('[data-exercise-submission]').forEach(function (b) {
+      window.prefillExerciseUrl && window.prefillExerciseUrl({ exerciseId: b.getAttribute('data-exercise-submission'),
+        inputId: b.getAttribute('data-submission-input'), statusId: b.getAttribute('data-submission-status') });
+    });
+  }
+  initFirebase();
+  firebase.auth().onAuthStateChanged(async function (u) {
+    user = u; authed = true; afterAuth(); if (!$('end').hidden) refreshEnd();
+    if (u) {
+      var c = await getTutorialCompletions(u.uid);
+      if (c[L.id] && c[L.id].completed && !L.submit) { $('done').textContent = '✓ Level cleared'; $('done').disabled = true; }
+    }
+  });
+  window.addEventListener('aibadge:submitted', function () { toast('Level cleared! +10 XP'); if (window.haptic) haptic('good'); });
+  $('done').onclick = async function () {
+    if (!user) { location.href = '/g/'; return; }
+    var b = this; b.disabled = true;
+    var r = await saveTutorialCompletion(user.uid, L.id, true);
+    if (r && r.success) { b.textContent = '✓ Level cleared'; toast('Level cleared! +10 XP'); if (window.haptic) haptic('good'); setTimeout(function () { location.href = '/g/'; }, 1200); }
+    else { b.disabled = false; toast('Could not save. Try again.'); }
+  };
+})();
+</script>
+</body>
+</html>

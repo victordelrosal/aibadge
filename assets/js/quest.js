@@ -49,27 +49,7 @@ var ROUNDS = {
   ]}
 };
 
-// Same lesson list as index.html window._lmsTutorials (8 Dec 2026). Keep in step when a lesson is added there.
-var LESSONS = [
-  ['what-is-html',1,'Hello World','🖥️','tutorials/hello-world/hello-world.html'],
-  ['hello-world-2',1,'Hello World 2','🔄','tutorials/hello-world-2/hello-world-2.html'],
-  ['ai-foundations',1,'AI Foundations 101','🧠','tutorials/ai-foundations/ai-foundations.html',1],
-  ['retro-game',1,'Retro Game','🎮','tutorials/retro-game/retro-game.html'],
-  ['deploy-github',1,'Deploy to GitHub','🚀','tutorials/GitHub/GitHub.html'],
-  ['ai-interviews-you',1,'AI Interviews You','🎤','tutorials/ai-interviews-you/ai-interviews-you.html',1],
-  ['five-innovators',1,'The Five Innovators','🐙','tutorials/five-innovators/five-innovators.html',1],
-  ['thinking-partner',1,'Thinking Partner','🧭','tutorials/thinking-partner/thinking-partner.html',1],
-  ['eu-ai-act',1,'The EU AI Act','⚖️','tutorials/eu-ai-act/eu-ai-act.html',1],
-  ['ai-on-terminal',2,'AI on the Terminal','⌨️','tutorials/ai-on-terminal/ai-on-terminal.html',1],
-  ['opencode',2,'Install OpenCode','🦊','tutorials/opencode/opencode.html'],
-  ['your-ai-workspace',2,'Your AI Workspace','🗂️','tutorials/your-ai-workspace/your-ai-workspace.html',1],
-  ['your-ai-team',2,'Your AI Team','👥','tutorials/your-ai-team/your-ai-team.html',1],
-  ['your-first-skill',2,'Your First Skill','🧰','tutorials/your-first-skill/your-first-skill.html',1],
-  ['the-harness',2,'The Harness','🐎','tutorials/the-harness/the-harness.html'],
-  ['l3-keys',3,'Keys to the Agent','🔑'], ['l3-ship',3,'Ship It Hands-Free','🚀'], ['l3-backend',3,'Your First Backend','🗄️'],
-  ['l3-rules',3,'Lock the Doors','🛡️'], ['l3-signin',3,'Sign In with Google','👤'], ['l3-secrets',3,'Secrets Stay Server-Side','🤫'],
-  ['l3-build-waitlist',3,'Build: The Waitlist App','🧱'], ['l3-build-chat',3,'Build: Chat with Your Data','💬']
-].map(function (a) { return { id: a[0], world: a[1], title: a[2], icon: a[3], path: a[4], submit: !!a[5], pending: !a[4], kind: 'lesson' }; });
+var LESSONS = QUEST_LESSONS;
 
 // The map, easiest first: phone rounds, then laptop lessons. World 2 opens with its own warm-up round.
 var MAP = ['yn-1','yn-2','yn-3','yn-4','mc-1','mc-2','mc-3'].map(function (id) { return Object.assign({ id: id }, ROUNDS[id]); })
@@ -130,7 +110,7 @@ function render() {
   var cont = $('cont');
   cont.textContent = nextL ? (nextL.kind === 'lesson' ? '💻 Next lesson' : '▶ Play') : '▶ All done';
   cont.onclick = function (e) { if (nextL && nextL.kind !== 'lesson') { e.preventDefault(); openRound(nextL.id); } };
-  cont.href = nextL && nextL.kind === 'lesson' ? '/' + nextL.path : '#';
+  cont.href = nextL && nextL.kind === 'lesson' ? '/g/lesson.html?id=' + nextL.id : '#';
 
   var html = '', pos = ['c','r','c','l'];
   [1,2,3].forEach(function (w) {
@@ -148,7 +128,7 @@ function render() {
         (L.pending ? '' : '<span class="stars">' + st + '</span>') + '<span class="lbl">' + esc(L.title) + '</span>' + xpTag;
       var p = pos[i % 4];
       if (L.pending) html += '<div class="node ' + cls + ' ' + p + '" aria-disabled="true">' + inner + '</div>';
-      else if (L.kind === 'lesson') html += '<a class="node ' + cls + ' ' + p + '" href="/' + L.path + '">' + inner + '</a>';
+      else if (L.kind === 'lesson') html += '<a class="node ' + cls + ' ' + p + '" href="/g/lesson.html?id=' + L.id + '">' + inner + '</a>';
       else html += '<a class="node ' + cls + ' ' + p + '" href="#" data-round="' + L.id + '">' + inner + '</a>';
     });
     html += '</div>';
@@ -236,117 +216,6 @@ function finish() {
   };
   if ($('again')) $('again').onclick = function () { openRound(R.id); };
 }
-
-// ---- haptics: Android buzzes through navigator.vibrate. iPhone Safari has no vibrate, but toggling a native
-// <input type=checkbox switch> plays the system tick (Safari 18 and later), so a hidden switch stands in for it.
-var hapSwitch = null;
-function hapTick() {
-  if (!hapSwitch) {
-    var lb = document.createElement('label'); lb.setAttribute('aria-hidden', 'true');
-    lb.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none';
-    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('switch', ''); cb.tabIndex = -1;
-    lb.appendChild(cb); document.body.appendChild(lb); hapSwitch = lb;
-  }
-  hapSwitch.click();
-}
-function haptic(kind) {
-  var pat = { tap: 10, good: [14, 60, 22], bad: [40] }[kind] || 10;
-  if (navigator.vibrate) { navigator.vibrate(pat); return; }
-  hapTick();
-  if (kind === 'good') setTimeout(hapTick, 90);
-  if (kind === 'bad') { setTimeout(hapTick, 70); setTimeout(hapTick, 140); }
-}
-
-// ---- press feel: physical keys with a real spring (8 Dec 2026, v2) ----
-// Every .btn gets three layers (shadow, wall, cap). A MutationObserver re-wraps a button whenever its text is replaced.
-function keyify(btn) {
-  if (btn.querySelector(':scope > .k-cap')) return;
-  var cap = document.createElement('span'); cap.className = 'k-cap';
-  while (btn.firstChild) cap.appendChild(btn.firstChild);
-  var sh = document.createElement('span'); sh.className = 'k-sh';
-  var wall = document.createElement('span'); wall.className = 'k-wall';
-  btn.append(sh, wall, cap);
-  if (btn.classList.contains('held')) pose(btn, 1, 0);
-}
-function keyifyAll(root) { (root.querySelectorAll ? root : document).querySelectorAll('.btn').forEach(keyify); }
-new MutationObserver(function (ms) {
-  ms.forEach(function (m) {
-    var b = m.target.closest && m.target.closest('.btn');
-    if (b && !b.querySelector(':scope > .k-cap')) keyify(b);
-    m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches('.btn')) keyify(n); keyifyAll(n); } });
-  });
-}).observe(document.body, { childList: true, subtree: true, characterData: true });
-keyifyAll(document);
-
-var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function liftOf(btn) { return parseFloat(getComputedStyle(btn).getPropertyValue('--lift')) || 9; }
-// Pose of a key at depth d (0 = rest, 1 = bottomed out) with squash q (+ squashes, - stretches).
-function capT(L, d, q) { return 'translateY(' + (-L + d * (L - 1)).toFixed(2) + 'px) scale(' + (1 + q * 0.012).toFixed(4) + ',' + (1 - q * 0.03).toFixed(4) + ')'; }
-function shT(d) { return 'translateY(' + (6 - d * 5).toFixed(2) + 'px) scale(' + (1 - d * 0.03).toFixed(4) + ')'; }
-function pose(btn, d, q) {
-  var cap = btn.querySelector(':scope > .k-cap'), sh = btn.querySelector(':scope > .k-sh'); if (!cap) return;
-  var L = liftOf(btn); cap.getAnimations().forEach(function (a) { a.cancel(); }); sh.getAnimations().forEach(function (a) { a.cancel(); });
-  cap.style.transform = capT(L, d, q); sh.style.transform = shT(d); sh.style.opacity = String(1 - d * 0.45);
-}
-// Damped spring from depth 1 back to 0: x'' = -k x - c x'. Sampled at 60 fps until it settles; squash follows the
-// spring's acceleration so the cap stretches as it shoots up and squashes when it lands.
-function springFrames(k, c) {
-  var x = 1, v = 0, dt = 1 / 60, out = [];
-  for (var i = 0; i < 90; i++) {
-    var acc = -k * x - c * v; v += acc * dt; x += v * dt;
-    out.push({ d: x, q: Math.max(-1, Math.min(1, acc / 900)) });
-    if (i > 12 && Math.abs(x) < 0.004 && Math.abs(v) < 0.05) break;
-  }
-  out.push({ d: 0, q: 0 });
-  return out;
-}
-var SPRING = springFrames(620, 15);        // ~0.45 s, overshoots about a fifth of the travel above rest, one small bounce
-function press(btn) {
-  var cap = btn.querySelector(':scope > .k-cap'), sh = btn.querySelector(':scope > .k-sh'); if (!cap) return;
-  var L = liftOf(btn), from = getComputedStyle(cap).transform, fromSh = getComputedStyle(sh).transform;
-  cap.getAnimations().forEach(function (a) { a.cancel(); }); sh.getAnimations().forEach(function (a) { a.cancel(); });
-  var dur = REDUCED ? 1 : 55;
-  cap.animate([{ transform: from === 'none' ? capT(L, 0, 0) : from }, { transform: capT(L, 1, 1) }], { duration: dur, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'forwards' });
-  sh.animate([{ transform: fromSh === 'none' ? shT(0) : fromSh, opacity: 1 }, { transform: shT(1), opacity: .55 }], { duration: dur, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'forwards' });
-}
-function release(btn) {
-  var cap = btn.querySelector(':scope > .k-cap'), sh = btn.querySelector(':scope > .k-sh'); if (!cap) return;
-  var L = liftOf(btn);
-  cap.getAnimations().forEach(function (a) { a.cancel(); }); sh.getAnimations().forEach(function (a) { a.cancel(); });
-  if (REDUCED) { pose(btn, 0, 0); return; }
-  cap.style.transform = ''; sh.style.transform = ''; sh.style.opacity = '';
-  var dur = SPRING.length * 1000 / 60;
-  cap.animate(SPRING.map(function (f) { return { transform: capT(L, f.d, f.q) }; }), { duration: dur, easing: 'linear' });
-  sh.animate(SPRING.map(function (f) { var d = Math.max(-0.4, f.d); return { transform: shT(d), opacity: Math.min(1, 1 - d * 0.45) }; }), { duration: dur, easing: 'linear' });
-}
-// Map bubbles: a squeeze, then a springy pop back.
-function bubPress(bub) { bub.getAnimations().forEach(function (a) { if (a.id === 'k') a.cancel(); }); var a = bub.animate([{ transform: 'scale(1)' }, { transform: 'translateY(4px) scale(1.04,.9)' }], { duration: 60, easing: 'ease-out', fill: 'forwards' }); a.id = 'k'; }
-function bubRelease(bub) { bub.getAnimations().forEach(function (a) { if (a.id === 'k') a.cancel(); }); if (REDUCED) return;
-  var a = bub.animate(SPRING.map(function (f) { return { transform: 'translateY(' + (f.d * 4).toFixed(2) + 'px) scale(' + (1 + f.d * 0.04).toFixed(3) + ',' + (1 - f.d * 0.1).toFixed(3) + ')' }; }), { duration: SPRING.length * 1000 / 60 }); a.id = 'k'; }
-
-document.addEventListener('touchstart', function () {}, { passive: true });
-document.addEventListener('pointerdown', function (e) {
-  var el = e.target.closest('.btn, .x, .node');
-  if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
-  var t0 = performance.now(), isBtn = el.classList.contains('btn'), bub = el.classList.contains('node') ? el.querySelector('.bub') : null;
-  if (isBtn) press(el); else if (bub) bubPress(bub); else el.classList.add('down');
-  haptic('tap');
-  function up() {
-    ['pointerup', 'pointercancel'].forEach(function (n) { window.removeEventListener(n, up); });
-    // a quick tap still bottoms out before it springs back; a held answer stays down
-    setTimeout(function () {
-      if (isBtn) { if (!el.classList.contains('held') && el.isConnected) release(el); }
-      else if (bub) bubRelease(bub); else el.classList.remove('down');
-    }, Math.max(0, 70 - (performance.now() - t0)));
-  }
-  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
-});
-// Links wait for the key to come back up before they leave the page, so the press is seen and felt.
-document.addEventListener('click', function (e) {
-  var a = e.target.closest('a.btn, a.node'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
-  var href = a.getAttribute('href'); if (!href || href === '#') return;
-  e.preventDefault(); setTimeout(function () { location.href = href; }, REDUCED ? 0 : 260);
-});
 
 // ---- storage: localStorage now, the user's own doc when signed in ----
 function lsKey() { return 'abquest:' + (S.demo ? 'demo' : S.user.uid); }

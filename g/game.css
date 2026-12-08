@@ -1,0 +1,155 @@
+/* AI Badge Play (8 Dec 2026, Victor: "transform the AI Badge into a game that looks like luas.kluxy.app").
+   A mobile skin over the same account and progress as the desktop site. Look borrowed from Luas Candy:
+   sky to violet backdrop, light rays, Fredoka with an ink outline, cream cards on a ledge, 3D press buttons. */
+@font-face { font-family: "Fredoka"; src: url(/assets/fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root {
+  --ink: #34186B; --ink-soft: #6B5A8E; --cream: #FFFBF2; --cream-2: #FFEBC8; --ledge: #DDA15A;
+  --sky: #6FD6FF; --blue: #3E7BFF; --violet: #7B4DFF;
+  --gold: #FFD23F; --gold-d: #E08A00; --red: #FF3D6E; --red-d: #B8124A; --green: #2FCB5F; --green-d: #17853A;
+  --o2: 0 2px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink), 1.5px 1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px -1.5px 0 var(--ink);
+  --spring: cubic-bezier(.3,1.6,.5,1);
+}
+* { box-sizing: border-box; }
+html { font-family: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 17px; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--blue); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button, a { font: inherit; color: inherit; touch-action: manipulation; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 14px; }
+
+.ec { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(120% 60% at 50% -10%, #A8ECFF 0%, transparent 60%), linear-gradient(180deg, var(--sky) 0%, var(--blue) 46%, var(--violet) 100%); }
+.ec-rays { position: absolute; left: 50%; top: -60vmax; width: 160vmax; height: 160vmax; margin-left: -80vmax; opacity: .22;
+  background: repeating-conic-gradient(from 0deg, #fff 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 75%); mask-image: radial-gradient(closest-side, #000 20%, transparent 75%);
+  animation: spin 120s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ec-rays, .node.now .bub { animation: none !important; } }
+
+.app { max-width: 30rem; margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.out { color: #fff; text-shadow: var(--o2); }
+
+/* top bar: brand, then score pill */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 14px; }
+.brand { font-weight: 700; font-size: 1.45rem; letter-spacing: .01em; }
+.brand small { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .08em; opacity: .95; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 700;
+  background: var(--cream); border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.pill i { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); border: 2px solid var(--ink); font-size: .85rem; }
+
+/* cards */
+.card { background: var(--cream); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ledge), 0 6px 0 3px var(--ink); padding: 16px; margin-bottom: 22px; }
+
+/* hero: player card */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.ava { width: 64px; height: 64px; border-radius: 18px; border: 3px solid var(--ink); background: var(--gold); display: grid; place-items: center; font-size: 2rem; overflow: hidden; box-shadow: 0 4px 0 var(--gold-d); }
+.ava img { width: 100%; height: 100%; object-fit: cover; }
+.who { font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+.rank { font-weight: 600; color: var(--ink-soft); font-size: .9rem; }
+.bar { grid-column: 1 / -1; height: 22px; border-radius: 999px; border: 3px solid var(--ink); background: #fff; overflow: hidden; position: relative; }
+.bar b { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, var(--gold) 0 10px, #FFE27A 10px 20px); transition: width .9s var(--spring); }
+.bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: .72rem; font-weight: 700; }
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { text-align: center; background: var(--cream-2); border: 2px solid var(--ink); border-radius: 14px; padding: 6px 4px; }
+.stat b { display: block; font-size: 1.3rem; }
+.stat small { font-size: .7rem; font-weight: 600; color: var(--ink-soft); }
+
+/* buttons: physical keys, v2 (8 Dec 2026, Victor: "still NOT hyper-realistic ... make it springy and hyper-real").
+   Three layers, after Josh Comeau's pushable button: a soft cast shadow, a solid wall (the key's side), and the cap.
+   Only the cap's and the shadow's transform ever animate (compositor, steady 60 fps on a phone); nothing repaints.
+   quest.js drives the motion: a fast bottom-out with a slight squash on press, then a damped spring on release that
+   overshoots above rest, stretches a touch and settles in about half a second. */
+.btn { --c: var(--green); --lc: var(--green-d); --lift: 9px; --r: 20px;
+  position: relative; display: inline-grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; border: 0; padding: 0; margin-top: var(--lift); background: none; border-radius: var(--r);
+  font-weight: 700; font-size: 1.05rem; cursor: pointer; text-decoration: none; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 0 1px rgba(0,0,0,.3);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.btn > .k-sh, .btn > .k-wall { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; }
+.btn > .k-sh { z-index: 0; background: rgba(30,10,70,.42); filter: blur(5px); transform: translateY(6px); will-change: transform; }
+.btn > .k-wall { z-index: 1; border: 3px solid var(--ink);
+  background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 12%, rgba(255,255,255,.10) 50%, rgba(0,0,0,0) 88%, rgba(0,0,0,.28)), var(--lc); }
+.btn > .k-cap { z-index: 2; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px;
+  border: 3px solid var(--ink); border-radius: var(--r); transform: translateY(calc(-1 * var(--lift))); transform-origin: 50% 100%; will-change: transform;
+  background: linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 48%, rgba(0,0,0,0) 50%, rgba(0,0,0,.10) 100%), var(--c);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.12); }
+.btn > .k-cap::before { content: ""; position: absolute; left: 7px; right: 7px; top: 3px; height: 44%; border-radius: calc(var(--r) - 5px) calc(var(--r) - 5px) 50% 50% / calc(var(--r) - 5px) calc(var(--r) - 5px) 12px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.08)); pointer-events: none; }
+.btn > .k-cap > * { position: relative; }
+.btn.gold { --c: var(--gold); --lc: var(--gold-d); color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.btn.wide { width: 100%; }
+.row { display: flex; gap: 10px; }
+.row .btn { flex: 1; }
+
+/* world banner */
+.world { text-align: center; margin: 26px 0 6px; }
+.world h2 { margin: 0; font-size: 1.5rem; }
+.world p { margin: 2px 0 0; font-weight: 600; font-size: .9rem; }
+
+/* the map: nodes zigzag down a candy-striped road */
+.map { position: relative; padding: 40px 0 4px; }
+.road { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.node { position: relative; display: flex; flex-direction: column; align-items: center; width: 132px; margin: 0 0 14px; text-decoration: none; }
+.node.l { margin-left: 6%; } .node.c { margin-left: calc(50% - 66px); } .node.r { margin-left: calc(94% - 132px); }
+.bub { width: 78px; height: 78px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font-size: 2.1rem;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--cream); --lc: var(--ledge); --lh: 6px; box-shadow: 0 var(--lh) 0 var(--lc), 0 var(--lh) 0 3px var(--ink); transition: transform .22s var(--spring), box-shadow .22s var(--spring); }
+.node:active .bub, .node.down .bub { --lh: 1px; transform: translateY(5px); animation: none; transition-duration: .05s; }
+.node.done .bub { background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--gold); --lc: var(--gold-d); }
+.node.now .bub { background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 13%), var(--green); --lc: var(--green-d); animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px) scale(1.05); } }
+.node.lock .bub { background: #CFC6E4; --lc: #9C8FC0; filter: grayscale(.6); }
+.node .num { position: absolute; top: -4px; right: 22px; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; border: 2.5px solid var(--ink); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
+.node.done .num { background: var(--green); }
+.stars { margin-top: 6px; font-size: 1rem; letter-spacing: 1px; line-height: 1; text-shadow: 0 1px 0 var(--ink), 1px 0 0 var(--ink), -1px 0 0 var(--ink), 0 -1px 0 var(--ink); }
+.stars .off { color: rgba(255,255,255,.45); }
+.stars .on { color: var(--gold); }
+.lbl { margin-top: 4px; font-weight: 700; font-size: .82rem; text-align: center; line-height: 1.15; color: #fff; text-shadow: var(--o2); }
+.play-tag { position: absolute; top: -30px; background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; padding: 2px 10px; font-weight: 700; font-size: .78rem; white-space: nowrap; }
+.play-tag::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--ink); }
+
+/* sign-in */
+.gate { text-align: center; padding: 26px 18px; }
+.gate h1 { margin: 6px 0 4px; font-size: 1.9rem; }
+.gate p { margin: 0 0 18px; color: var(--ink-soft); font-weight: 500; }
+.trophy { font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 0 var(--ledge)); }
+.note { text-align: center; font-size: .8rem; font-weight: 600; margin-top: 10px; }
+.foot { text-align: center; font-size: .82rem; font-weight: 600; margin-top: 18px; }
+.foot a { color: #fff; }
+
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 40px); opacity: 0; visibility: hidden; transition: transform .35s var(--spring), opacity .2s, visibility .2s;
+  background: var(--ink); color: #fff; border-radius: 16px; padding: 10px 16px; font-weight: 600; z-index: 9; }
+.toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+/* level kinds: phone rounds first, laptop lessons later */
+.node .kind { position: absolute; top: -4px; left: 22px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink); display: grid; place-items: center; font-size: .8rem; }
+.node.q .bub { font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+.xp { font-weight: 700; font-size: .7rem; background: var(--ink); color: #fff; border-radius: 8px; padding: 1px 7px; margin-top: 4px; }
+
+/* question sheet */
+.sheet { position: fixed; inset: 0; z-index: 8; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--sky), var(--blue) 50%, var(--violet));
+  padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
+.sh-top { display: flex; align-items: center; gap: 10px; max-width: 30rem; width: 100%; margin: 0 auto; }
+.x { width: 44px; height: 44px; border-radius: 14px; border: 3px solid var(--ink); background: var(--cream); font-weight: 700; font-size: 1.1rem; cursor: pointer; --lh: 4px; box-shadow: 0 var(--lh) 0 var(--ink); transition: transform .22s var(--spring), box-shadow .22s var(--spring); }
+.x:active, .x.down { --lh: 0px; transform: translateY(4px); transition-duration: .05s; }
+.dots { flex: 1; display: flex; gap: 6px; }
+.dots i { flex: 1; height: 14px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff; }
+.dots i.ok { background: var(--green); } .dots i.no { background: var(--red); } .dots i.cur { background: var(--gold); }
+.qcard { max-width: 30rem; width: 100%; margin: auto; text-align: center; }
+.qtag { display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .06em; margin-bottom: 10px; }
+.qtext { font-size: 1.55rem; font-weight: 700; line-height: 1.2; margin: 4px 0 0; }
+.ans { display: grid; gap: 12px; max-width: 30rem; width: 100%; margin: 0 auto; }
+.ans.two { grid-template-columns: 1fr 1fr; }
+.ans { gap: 8px; }
+.ans .btn { min-height: 60px; font-size: 1.2rem; }
+.ans.two .btn { min-height: 110px; font-size: 1.8rem; --r: 26px; --lift: 11px; }
+.ans .btn.opt { --c: var(--cream); color: var(--ink); text-shadow: 0 1px 0 #fff; --lc: var(--ledge); font-size: 1.02rem; text-align: left; --lift: 7px; }
+.ans .btn.opt > .k-cap { justify-content: flex-start; }
+.ans .btn.no-btn { --c: var(--red); --lc: var(--red-d); }
+.ans .btn.right { --c: var(--green) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0,0,0,.28); --lc: var(--green-d) !important; }
+.ans .btn.wrong { --c: #CFC6E4 !important; color: var(--ink-soft) !important; text-shadow: none; --lc: #9C8FC0 !important; }
+.ans .btn[disabled] { cursor: default; }
+.why { max-width: 30rem; margin: 14px auto 0; min-height: 3.2em; text-align: center; font-weight: 600; }
+.pop { position: fixed; left: 50%; top: 38%; transform: translate(-50%, 0) scale(.4); opacity: 0; font-size: 2.6rem; font-weight: 700; color: var(--gold); text-shadow: var(--o2); pointer-events: none; z-index: 9; }
+.pop.go { animation: pop .9s var(--spring) forwards; }
+@keyframes pop { 30% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(1); } }
+.result { text-align: center; }
+.result .big { font-size: 3rem; letter-spacing: 4px; }
+.result h2 { margin: 6px 0; font-size: 1.8rem; }

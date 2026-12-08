@@ -1,0 +1,122 @@
+/* AI Badge Quest: lessons in the game skin (8 Dec 2026, Victor: "recreate it entirely in the same game skin while
+   leaving the video intact"). The lesson's own .cg-main is loaded into .cg-lesson.light-mode.gl, so its light-mode
+   rules keep every bespoke widget readable; these rules then turn the shared cg-* parts into the candy look.
+   The YouTube embed itself is untouched: only its frame changes. */
+html body { background: var(--blue); color: var(--ink); font-family: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+.gl { --cg-text-primary: var(--ink); --cg-text-secondary: var(--ink-soft); --cg-text-tertiary: var(--ink-soft); --cg-text-muted: var(--ink-soft);
+  --cg-border: rgba(52,24,107,.22); --cg-cyan: #3E7BFF; --cg-electric: #3E7BFF; --cg-ice: #3E7BFF; --cg-bg-dark: transparent; --cg-card-shadow: none;
+  background: none !important; min-height: 0 !important; font-family: inherit !important; color: var(--ink) !important; }
+.gl .cg-main { max-width: none !important; padding: 0 !important; margin: 0 !important; font-family: inherit; }
+.gl .cg-main p, .gl .cg-main li, .gl .cg-main td, .gl .cg-main th { font-family: "Fredoka", ui-rounded, system-ui, sans-serif; font-size: 1.02rem; line-height: 1.55; color: var(--ink); }
+.gl .cg-main h3 { font-family: inherit; font-size: 1.2rem; font-weight: 700; color: var(--ink); margin: 1.4rem 0 .4rem; }
+.gl .cg-main h4, .gl .cg-main h5 { font-family: inherit; color: var(--ink); font-weight: 700; }
+.gl .cg-main a:not(.btn) { color: #2B5FE0; font-weight: 600; }
+.gl .cg-main code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--cream-2); color: var(--ink); border: 1.5px solid rgba(52,24,107,.2); border-radius: 7px; padding: 1px 6px; }
+.gl .cg-main strong { color: var(--ink); }
+
+/* hero */
+.gl .cg-course-header { text-align: center; padding: 6px 4px 4px !important; margin: 0 0 18px !important; border: 0 !important; background: none !important; }
+.gl .cg-course-header h1 { font-family: inherit !important; font-size: 2.1rem !important; line-height: 1.05; font-weight: 700 !important; letter-spacing: 0 !important; margin: 0 0 10px; color: #fff !important;
+  -webkit-text-fill-color: #fff !important; background: none !important; text-shadow: var(--o2), 0 5px 0 rgba(52,24,107,.35); }
+.gl .cg-subtitle { color: #fff !important; font-weight: 600 !important; font-size: 1.05rem !important; line-height: 1.35; text-shadow: 0 1.5px 0 rgba(52,24,107,.9), 0 0 2px rgba(52,24,107,.9); margin: 0 auto 14px !important; max-width: 30rem; }
+.gl .cg-meta { display: flex !important; justify-content: center; gap: 8px !important; flex-wrap: wrap; }
+.gl .cg-meta > span { display: inline-flex !important; align-items: center; gap: 6px; background: var(--cream); color: var(--ink) !important; border: 2.5px solid var(--ink);
+  border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .85rem; box-shadow: 0 3px 0 var(--ink); }
+.gl .cg-meta svg { color: var(--ink); }
+
+/* video: intact, now in a TV frame */
+.gl .cg-video-wrapper { border: 4px solid var(--ink) !important; border-radius: 22px !important; overflow: hidden; background: #000;
+  box-shadow: 0 7px 0 var(--ink), 0 18px 24px -8px rgba(30,10,70,.5) !important; margin: 0 0 18px !important; }
+
+/* sessions: cream cards on a ledge, each a level step */
+.gl .cg-session { background: var(--cream) !important; border: 3px solid var(--ink) !important; border-radius: 22px !important; overflow: hidden;
+  box-shadow: 0 6px 0 var(--ledge), 0 6px 0 3px var(--ink) !important; margin: 0 0 22px !important; }
+.gl .cg-session-header { background: none !important; border: 0 !important; padding: 14px 14px !important; gap: 12px !important; align-items: center; }
+.gl .cg-session-number { width: 48px !important; height: 48px !important; min-width: 48px; border-radius: 50% !important; background: var(--gold) !important; color: var(--ink) !important;
+  border: 3px solid var(--ink) !important; box-shadow: 0 4px 0 var(--gold-d), 0 4px 0 3px var(--ink) !important; display: grid !important; place-items: center; }
+.gl .cg-session-number svg { stroke: var(--ink); width: 22px; height: 22px; }
+.gl .cg-session-info h2 { font-family: inherit !important; font-size: 1.15rem !important; font-weight: 700 !important; color: var(--ink) !important; margin: 0 !important; line-height: 1.2; }
+.gl .cg-session-meta { color: var(--ink-soft) !important; font-size: .85rem !important; font-weight: 500; }
+.gl .cg-session-toggle { width: 36px; height: 36px; min-width: 36px; border-radius: 12px; background: #fff; border: 2.5px solid var(--ink); display: grid !important; place-items: center;
+  box-shadow: 0 3px 0 var(--ink); color: var(--ink) !important; transition: transform .3s var(--spring); }
+.gl .cg-session-toggle svg { width: 20px; height: 20px; }
+.gl .cg-session-content { background: #fff !important; border: 0 !important; border-top: 3px dashed rgba(52,24,107,.18) !important; border-radius: 0 !important; padding: 16px 16px 18px !important; }
+
+/* step and concept tiles */
+.gl .cg-step-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; margin: 14px 0 !important; }
+@media (min-width: 640px) { .gl .cg-step-grid { grid-template-columns: 1fr 1fr !important; } }
+.gl .cg-step-card, .gl .cg-concept-card { background: var(--cream) !important; border: 2.5px solid var(--ink) !important; border-radius: 16px !important;
+  box-shadow: 0 4px 0 var(--ledge), 0 4px 0 2.5px var(--ink) !important; padding: 12px 14px !important; margin: 0 0 12px; }
+.gl .cg-step-grid .cg-step-card { margin: 0; }
+.gl .cg-step-num { width: 34px !important; height: 34px !important; border-radius: 50% !important; display: grid !important; place-items: center; font-weight: 700 !important;
+  color: #fff !important; background: var(--blue) !important; border: 2.5px solid var(--ink) !important; text-shadow: 0 1px 0 rgba(0,0,0,.3); margin-bottom: 6px; font-family: inherit !important; }
+.gl .cg-step-card:nth-child(5n+2) .cg-step-num { background: var(--red) !important; }
+.gl .cg-step-card:nth-child(5n+3) .cg-step-num { background: var(--green) !important; }
+.gl .cg-step-card:nth-child(5n+4) .cg-step-num { background: var(--violet) !important; }
+.gl .cg-step-card:nth-child(5n+5) .cg-step-num { background: var(--gold-d) !important; }
+.gl .cg-step-card h5, .gl .cg-concept-card h4 { margin: 0 0 4px !important; font-size: 1.02rem !important; }
+.gl .cg-step-card p, .gl .cg-concept-card p { margin: 0 !important; font-size: .95rem !important; }
+
+/* callouts */
+.gl .cg-callout { border: 2.5px solid var(--ink) !important; border-radius: 16px !important; padding: 12px 14px !important; margin: 14px 0 !important; background: #E6F0FF !important; box-shadow: 0 4px 0 var(--ink) !important; }
+.gl .cg-callout.success { background: #E3F8EA !important; }
+.gl .cg-callout.warning { background: #FFF3C4 !important; }
+.gl .cg-callout h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px !important; font-size: 1rem !important; color: var(--ink) !important; }
+.gl .cg-callout p { margin: 0 !important; }
+
+/* code blocks: an ink screen with a gold copy key */
+.gl .cg-code-block { background: #24104F !important; border: 3px solid var(--ink) !important; border-radius: 18px !important; overflow: hidden; margin: 14px 0 !important; box-shadow: 0 5px 0 var(--ink) !important; }
+.gl .cg-code-header, .gl .cg-code-footer { background: rgba(255,255,255,.06) !important; border: 0 !important; padding: 8px 10px !important; display: flex; justify-content: flex-end; }
+.gl .cg-code-block pre { background: none !important; color: #FFF6DE !important; font-family: ui-monospace, "SF Mono", Menlo, monospace !important; font-size: .84rem !important;
+  line-height: 1.5; white-space: pre-wrap !important; word-break: break-word; padding: 12px 14px !important; margin: 0 !important; border: 0 !important; }
+.gl .cg-code-block pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+/* lesson buttons become keys (keys.js wraps them; these set the colours) */
+.gl .btn { font-size: .98rem; }
+/* the lesson's own button rules (display:flex, padding, gradients) must not reshape the key */
+.gl .btn { display: inline-grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-content: stretch !important; justify-items: stretch !important; align-items: stretch !important; }
+.gl .btn > .k-cap { justify-self: stretch; }
+.gl .cg-submit-row .btn.cg-submit-btn { width: 100%; }
+.gl .btn.cg-copy-btn { --c: var(--gold); --lc: var(--gold-d); --lift: 6px; --r: 14px; color: var(--ink); text-shadow: 0 1px 0 rgba(255,255,255,.6); font-weight: 700;
+  background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.gl .btn.cg-copy-btn > .k-cap { padding: 6px 12px; font-size: .85rem; }
+.gl .btn.cg-copy-btn svg { width: 16px; height: 16px; }
+.gl .btn.cg-submit-btn { --c: var(--green); --lc: var(--green-d); background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0; }
+.gl .btn.cg-submit-btn > .k-cap { padding: 14px 18px; }
+.gl .btn.cg-submit-btn.secondary { --c: var(--cream); --lc: var(--ledge); color: var(--ink); text-shadow: none; }
+.gl .btn.cg-submit-btn.danger { --c: var(--red); --lc: var(--red-d); color: #fff; }
+.gl .btn.cg-submit-btn[disabled] { opacity: .6; }
+.gl .btn.slides { --c: var(--cream); --lc: var(--ledge); color: var(--ink); text-shadow: 0 1px 0 #fff; background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+.gl .btn.slides > .k-cap { padding: 12px 18px; }
+
+/* submit box */
+.gl .cg-submit-box { background: var(--cream-2) !important; border: 3px solid var(--ink) !important; border-radius: 20px !important; box-shadow: 0 5px 0 var(--ink) !important; padding: 16px !important; }
+.gl .cg-submit-label { color: var(--ink) !important; font-weight: 700 !important; letter-spacing: .06em; }
+.gl .cg-submit-input { background: #fff !important; color: var(--ink) !important; border: 3px solid var(--ink) !important; border-radius: 14px !important; font-family: inherit !important; font-size: 1rem !important; padding: 14px !important; }
+.gl .cg-submit-input:focus { box-shadow: 0 0 0 4px var(--gold) !important; outline: none; }
+.gl .cg-submit-row { gap: 10px !important; }
+.gl .cg-submit-status { font-family: inherit; border-radius: 12px !important; }
+.gl .cg-submit-status.ok { background: #E3F8EA !important; color: #17633A !important; border-left: 4px solid var(--green) !important; }
+.gl .cg-submit-status.err { background: #FFE4EA !important; color: #A0123F !important; border-left: 4px solid var(--red) !important; }
+.gl .cg-submitted-card { background: #E3F8EA !important; border: 2.5px solid var(--ink) !important; border-radius: 16px !important; }
+.gl .cg-submitted-label { color: #17633A !important; }
+.gl .cg-submitted-url { color: #2B5FE0 !important; }
+.gl .cg-submit-fab { display: none !important; }
+
+/* tables and the rest */
+.gl table { background: #fff; border-collapse: separate !important; border-spacing: 0; border: 2.5px solid var(--ink) !important; border-radius: 14px; overflow: hidden; width: 100%; }
+.gl th { background: var(--cream-2) !important; color: var(--ink) !important; }
+.gl th, .gl td { border-color: rgba(52,24,107,.15) !important; padding: 8px 10px !important; }
+.gl .cg-footer { display: none !important; }
+.gl img { max-width: 100%; border-radius: 12px; }
+
+/* the game frame around the lesson */
+.lbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+.lbar .btn > .k-cap { padding: 8px 14px; font-size: .95rem; }
+.lbar .btn { --lift: 6px; --r: 16px; }
+.lvl { font-weight: 700; font-size: .78rem; letter-spacing: .08em; }
+.lend { text-align: center; margin: 8px 0 12px; }
+.lend .card { margin-bottom: 14px; }
+.lend h2 { margin: 2px 0 6px; font-size: 1.4rem; }
+.lend p { margin: 0 0 14px; color: var(--ink-soft); font-weight: 600; }
+.lstate { padding: 40px 10px; text-align: center; font-weight: 700; }
