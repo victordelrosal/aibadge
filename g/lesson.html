@@ -33,6 +33,7 @@
       <h2 id="endTitle">Level done?</h2>
       <p id="endText"></p>
       <button class="btn wide" id="done">✓ I finished this lesson · +10 XP</button>
+      <a class="btn gold wide" id="check" href="#" hidden style="margin-top:14px">✅ Take the lesson check</a>
     </div>
     <a class="btn gold wide" href="/g/" id="back2">◀ Back to the map</a>
   </section>
@@ -45,6 +46,7 @@
 <script src="/assets/js/firebase-app.js?v=8"></script>
 <script src="/g/keys.js?v=1"></script>
 <script src="/g/lessons.js?v=1"></script>
+<script src="/g/checks.js?v=1"></script>
 <script src="/g/lesson-helpers.js?v=1"></script>
 <script>
 // A lesson in the game skin (8 Dec 2026). Loads the lesson file's .cg-main exactly as the desktop app does
@@ -60,6 +62,8 @@
   document.title = L.title + ' · AI Badge Quest';
 
   var user = null;
+  var checkUrl = '/g/?play=ck-' + L.id + (location.search.indexOf('demo') >= 0 ? '&demo' : '');
+  if (window.QUEST_CHECKS && QUEST_CHECKS[L.id]) { $('check').href = checkUrl; $('check').hidden = false; }
   function refreshEnd() {
     var end = $('end'); end.hidden = false;
     if (L.submit) {
@@ -116,7 +120,7 @@
     if (!user) { location.href = '/g/'; return; }
     var b = this; b.disabled = true;
     var r = await saveTutorialCompletion(user.uid, L.id, true);
-    if (r && r.success) { b.textContent = '✓ Level cleared'; toast('Level cleared! +10 XP'); if (window.haptic) haptic('good'); setTimeout(function () { location.href = '/g/'; }, 1200); }
+    if (r && r.success) { b.textContent = '✓ Level cleared'; toast('Level cleared! +10 XP'); if (window.haptic) haptic('good'); setTimeout(function () { location.href = (window.QUEST_CHECKS && QUEST_CHECKS[L.id]) ? checkUrl : '/g/'; }, 1200); }
     else { b.disabled = false; toast('Could not save. Try again.'); }
   };
 })();

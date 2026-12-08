@@ -52,10 +52,22 @@ var ROUNDS = {
 var LESSONS = QUEST_LESSONS;
 
 // The map, easiest first: phone rounds, then laptop lessons. World 2 opens with its own warm-up round.
+// After every lesson, a check round written from that lesson's own text (g/checks.js, 8 Dec 2026, Victor:
+// "levels themselves verified with lovely questions"). Its questions come in the same shape as the rounds above.
+var CHECKS = window.QUEST_CHECKS || {};
+Object.keys(CHECKS).forEach(function (id) {
+  var c = CHECKS[id], les = LESSONS.filter(function (t) { return t.id === id; })[0]; if (!les) return;
+  ROUNDS['ck-' + id] = { world: les.world, title: c.title, kind: 'mc', check: id, qs: c.qs.map(function (x) { return [x.q, x.options, x.answer, x.why]; }) };
+});
+function withChecks(list) {
+  var out = [];
+  list.forEach(function (t) { out.push(t); if (ROUNDS['ck-' + t.id]) out.push(Object.assign({ id: 'ck-' + t.id }, ROUNDS['ck-' + t.id])); });
+  return out;
+}
 var MAP = ['yn-1','yn-2','yn-3','yn-4','mc-1','mc-2','mc-3'].map(function (id) { return Object.assign({ id: id }, ROUNDS[id]); })
-  .concat(LESSONS.filter(function (t) { return t.world === 1; }))
+  .concat(withChecks(LESSONS.filter(function (t) { return t.world === 1; })))
   .concat([Object.assign({ id: 'mc-4' }, ROUNDS['mc-4'])])
-  .concat(LESSONS.filter(function (t) { return t.world > 1; }));
+  .concat(withChecks(LESSONS.filter(function (t) { return t.world > 1; })));
 
 var XP = { yn: 1, mc: 2, lesson: 10 };
 var WORLDS = { 1: ['World 1', 'Foundations · earns your AI Badge'], 2: ['World 2', 'AI on the Terminal · bonus'], 3: ['World 3', 'Full Stack · coming soon'] };
@@ -94,6 +106,7 @@ function rankOf() {
   return { cur: steps[i], next: steps[i + 1] || null, w1done: w1done, w1len: w1.length };
 }
 
+var PLAY = (location.search.match(/[?&]play=([\w-]+)/) || [])[1];
 function render() {
   var xp = 0, stars = 0, nextL = null;
   MAP.forEach(function (L) { var s = scoreOf(L); L.s = s; xp += s.xp; stars += s.stars; if (!nextL && !L.pending && s.stars < 3) nextL = L; });
@@ -120,7 +133,7 @@ function render() {
       var s = L.s, isNext = nextL && L.id === nextL.id;
       var cls = (L.pending ? 'lock' : s.stars === 3 ? 'done' : isNext ? 'now' : '') + (L.kind !== 'lesson' ? ' q' : '');
       var st = ''; for (var k = 0; k < 3; k++) st += '<span class="' + (k < s.stars ? 'on' : 'off') + '">★</span>';
-      var face = L.pending ? '🔒' : L.kind === 'yn' ? '👍' : L.kind === 'mc' ? 'ABC' : L.icon;
+      var face = L.pending ? '🔒' : L.check ? '✅' : L.kind === 'yn' ? '👍' : L.kind === 'mc' ? 'ABC' : L.icon;
       var kindIcon = L.kind === 'lesson' ? '💻' : '📱';
       var xpTag = L.pending ? '' : '<span class="xp">' + (L.kind === 'lesson' ? '+10 XP' : '+' + XP[L.kind] + ' XP each') + '</span>';
       var inner = (isNext ? '<span class="play-tag">' + (L.kind === 'lesson' ? 'ON A LAPTOP' : 'PLAY') + '</span>' : '') +
@@ -138,6 +151,7 @@ function render() {
   $('gate').hidden = true; $('game').hidden = false;
   drawRoads();
   render.last = { xp: xp, rank: rk.cur[0], w1: rk.w1done + '/' + rk.w1len };
+  if (PLAY && ROUNDS[PLAY]) { var pid = PLAY; PLAY = null; history.replaceState(null, '', location.pathname + location.search.replace(/[?&]play=[\w-]+/, '').replace(/^&/, '?')); setTimeout(function () { openRound(pid); }, 250); }
 }
 
 // Dotted candy road joining the bubbles of each world.
@@ -170,7 +184,7 @@ $('shClose').onclick = closeRound;
 function showQ() {
   var L = R.L, q = L.qs[R.i];
   $('dots').innerHTML = L.qs.map(function (_, k) { return '<i class="' + (R.marks[k] || (k === R.i ? 'cur' : '')) + '"></i>'; }).join('');
-  $('qtag').textContent = (L.kind === 'yn' ? 'YES OR NO' : 'PICK ONE') + ' · +' + XP[L.kind] + ' XP';
+  $('qtag').textContent = (L.check ? 'LESSON CHECK' : L.kind === 'yn' ? 'YES OR NO' : 'PICK ONE') + ' · +' + XP[L.kind] + ' XP';
   $('qtext').textContent = q[0];
   $('why').textContent = '';
   var ans = $('ans');
