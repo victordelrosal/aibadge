@@ -248,7 +248,7 @@ function saveQuest() {
 $('share').onclick = function () {
   var s = render.last || { xp: 0, rank: 'Rookie', w1: '0/9' };
   var text = 'I am ' + (/^[AEIOU]/.test(s.rank) ? 'an ' : 'a ') + s.rank + ' on AI Badge Quest with ' + s.xp + ' XP. Can you beat me?';
-  var url = 'https://aibadge.app/play.html';
+  var url = 'https://aibadge.app/g/';
   if (navigator.share) navigator.share({ title: 'AI Badge Quest', text: text, url: url }).catch(function () {});
   else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { toast('Copied. Paste it anywhere.'); });
 };
