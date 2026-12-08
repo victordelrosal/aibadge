@@ -268,7 +268,23 @@ $('share').onclick = function () {
   if (navigator.share) navigator.share({ title: 'AI Badge Quest', text: text, url: url }).catch(function () {});
   else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(function () { toast('Copied. Paste it anywhere.'); });
 };
-$('signin').onclick = async function () { var r = await signInWithGoogle(); if (!r.success) toast(r.error || 'Sign-in did not finish'); };
+// One popup at a time: a second tap while Google's window opens used to raise auth/cancelled-popup-request
+// (Victor's iPhone, 8 Dec). The button locks until the popup settles, and closing the popup is not an error.
+var signingIn = false;
+$('signin').onclick = async function () {
+  if (signingIn) return;
+  signingIn = true; var btn = $('signin'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Opening Google...';
+  try {
+    initFirebase();
+    var cred = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    try { await updateLastActive(cred.user.uid); logLogin(cred.user.uid); } catch (e) {}
+  } catch (e) {
+    var c = e && e.code;
+    if (c === 'auth/cancelled-popup-request' || c === 'auth/popup-closed-by-user') { /* user closed or double-tapped: stay quiet */ }
+    else if (c === 'auth/popup-blocked') toast('Your browser blocked the Google window. Allow pop-ups for aibadge.app, then tap again.');
+    else toast((e && e.message) || 'Sign-in did not finish');
+  } finally { signingIn = false; btn.disabled = false; btn.textContent = label; }
+};
 $('signout').onclick = function (e) { e.preventDefault(); firebase.auth().signOut(); };
 
 // ?demo shows a sample player without signing in (for previews); ?demo=new starts from zero.
