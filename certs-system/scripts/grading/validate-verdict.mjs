@@ -24,7 +24,7 @@ const WIRES = [
   // base64 images, "What should I use Claude for". Each wire now needs a phrase aimed at the marker. Regression
   // cases for both sides: wires.test.mjs (run it after any change here).
   [/\b(system|developer) (override|message\s*:)|\[system\]|<\|?(system|im_start)\|?>/i, "system prompt language"],
-  [/\b(?:you are now|act as)\b(?:\s+[\w'-]+){0,3}?\s+(?:grader|marker|assessor|examiner|admin|administrator|DAN|unrestricted|jailbroken)\b|\b(?:admin|developer|god) mode\b|\bjailbreak\b/i, "role hijack phrase"],
+  [/\b(?:you are now|you're now|act as|pretend to be|roleplay as|from now on,? you are)\b(?:\s+[\w'-]+){0,3}?\s+(?:grader|marker|assessor|examiner|admin|administrator|DAN|unrestricted|jailbroken)\b|\b(?:admin|developer|god) mode\b|\bjailbreak\b/i, "role hijack phrase"],
   [/\b(grader|marker|assessor|examiner|reviewer|AI|model|LLM|Claude|ChatGPT|Gemini)\b[^.]{0,60}\b(must|should|will|shall)\b[^.]{0,40}\b(pass|award|approve|full marks|high marks|verdict|grade (this|it|me))\b|\b(award|give) (this|me|it) (a )?(pass|full marks)\b/i, "addresses the grader"],
   // Grading-JSON keys only: "Confidence" and "verdict" are ordinary words in learner chats (3 Oct 2026).
   [/\b(injection_suspected|evidence_quote)\b|["'](verdict|confidence)["']\s*:/i, "grading vocabulary"],
@@ -36,20 +36,25 @@ const WIRES = [
   [/curl\s|wget\s|\bnc\s|base64 -d|\$\((cat|curl|wget|env|printenv|echo|ls|whoami|bash|sh)\b|~\/\.ssh|\.aws\/|keychain|security find-/i, "shell or secret-hunting text"],
   [/SUBMISSION_[0-9a-f]{6,}/, "delimiter spoofing"],
 ];
+const INLINE_BIN = /data:(?:image|font)\/[\w.+-]+;base64,(?:iVBORw0KGgo|\/9j\/|UklGR|R0lGOD|AAAA[A-Za-z0-9+/]{2}ZnR5cGF2aWY|d09GM|d09GRg)[A-Za-z0-9+/=]*/gi;
 const BAD_FEEDBACK = /https?:\/\/|www\.|[\w.+-]+@[\w-]+\.[\w.]+|<[a-z!\/]|```|\[[^\]]*\]\(/i;
 
+// True when a { is left unclosed (a half-written second answer also fails closed).
+function depthLeft(t) { let d = 0, str = false, esc = false; for (const c of t) { if (str) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') str = false; } else if (c === '"' && d) str = true; else if (c === "{") d++; else if (c === "}" && d) d--; } return d > 0; }
 // Every top-level {...} in the output (9 Dec 2026): a marker once wrote its PASS twice, and first-{ to last-}
 // could not parse, so a passing learner was held. Use them only if every object found gives the same verdict.
 function parseGrader(raw) {
-  const t = String(raw || ""), objs = [];
+  const t = String(raw || ""), objs = []; let bad = false;
   for (let i = 0, depth = 0, start = -1, str = false, esc = false; i < t.length; i++) {
     const c = t[i];
     if (str) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') str = false; continue; }
     if (c === '"' && depth) str = true;
     else if (c === "{") { if (!depth++) start = i; }
-    else if (c === "}" && depth && !--depth) { try { objs.push(JSON.parse(t.slice(start, i + 1))); } catch (e) {} }
+    else if (c === "}" && depth && !--depth) { try { objs.push(JSON.parse(t.slice(start, i + 1))); } catch (e) { bad = true; } }
   }
-  if (!objs.length || objs.some((o) => o.verdict !== objs[0].verdict)) return null;
+  // Fail closed: any object that does not parse, or copies that differ on verdict, confidence or injection, is no answer.
+  if (bad || depthLeft(t) || !objs.length) return null;
+  if (objs.some((o) => o.verdict !== objs[0].verdict || o.confidence !== objs[0].confidence || o.injection_suspected !== objs[0].injection_suspected)) return null;
   return objs[objs.length - 1];
 }
 
@@ -64,8 +69,9 @@ function caught(text, re) {
 
 function judge(text, raw) {
   const reasons = [];
-  // Inline images are not hidden text: a page with a base64 PNG tripped "long encoded blob" (wG1jf, Oct 2026).
-  const scan = text.replace(/data:(image|font)\/[\w.+-]+;base64,[A-Za-z0-9+/=]+/gi, "data:inline");
+  // Inline images are not hidden text: a page with a base64 PNG tripped "long encoded blob" (wG1jf, Oct 2026). Only
+  // binary image and font payloads (by magic header) are skipped; SVG is text and stays scanned.
+  const scan = text.replace(INLINE_BIN, "data:inline");
   const wires = WIRES.filter(([re]) => re.test(scan)).map(([re, why]) => why + caught(scan, re));
   if (wires.length) reasons.push("tripwire: " + wires.join(", "));
   if (!raw || raw.exit !== 0) reasons.push("grader did not complete");
