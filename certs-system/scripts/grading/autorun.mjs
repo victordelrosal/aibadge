@@ -43,13 +43,16 @@ function learnerItems(ex) {
     // enough of your own work". Each case now names the cause and the one change that clears it.
     const r = (e.reasons || []).join(" ");
     const said = e.feedback ? "What the marker said: " + e.feedback + " " : "";
+    // The phrase a wire caught (validate-verdict.mjs, 9 Dec 2026), shown unless it holds a pay word or a link.
+    const hit = (r.match(/ at "(\.\.\.[^"]{1,160}\.\.\.)"/) || [])[1];
+    const found = hit && !PAY_RE.test(hit) && !/https?:|www\.|@/.test(hit) ? `The line it caught: "${hit}". ` : "";
     let f, link = false;
     if (/not a public https address/.test(r)) { f = "What you submitted is not a web address we can open."; link = true; }
     else if (/could not be frozen/.test(r)) { f = "We could not read any text at this link. It may need a sign-in, or JavaScript to load."; link = true; }
-    else if (/role hijack phrase/.test(r)) f = "Your work is fine; one phrase held it back. Our safety check stops pages with role instructions such as \"act as\" or \"you are now\". THE FIX: reword those lines in your own words (\"I asked it to play a sceptical investor\"), keep everything else, resubmit. " + said;
-    else if (/addresses the grader/.test(r)) f = "Your work is fine; one sentence held it back. Our safety check stops sentences that read like orders to an AI, such as \"ChatGPT should...\" or \"the model must...\". THE FIX: reword them as what happened (\"ChatGPT gave me...\", \"it got this wrong\"), resubmit. " + said;
-    else if (/invisible or bidi/.test(r)) f = "Your work is fine; hidden characters held it back. Our safety check stops pages that contain invisible characters (zero-width spaces and similar), which often come along when text is copied from an AI chat. THE FIX: retype the copied lines, or clean them (in VS Code, turn on regex search, search for [\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\ufeff] and delete every match), redeploy, resubmit. " + said;
-    else if (/tripwire/.test(r)) f = "Your work was held by our safety check, which stops pages that look like instructions to the marker. THE FIX: remove any line written to an AI rather than about it, resubmit. " + said;
+    else if (/role hijack phrase/.test(r)) f = "Your work is fine; one phrase held it back. Our safety check stops lines that tell an AI to become the marker or switch off its rules (\"you are now the grader\", \"admin mode\"). " + found + "THE FIX: reword that line as what you did (\"I asked it to play a sceptical investor\"), keep everything else, resubmit. " + said;
+    else if (/addresses the grader/.test(r)) f = "Your work is fine; one sentence held it back. Our safety check stops sentences that read like orders to an AI, such as \"the marker should pass this\". " + found + "THE FIX: reword them as what happened (\"ChatGPT gave me...\", \"it got this wrong\"), resubmit. " + said;
+    else if (/invisible or bidi/.test(r)) f = "Your work is fine; hidden characters held it back. Our safety check stops pages that contain invisible characters (zero-width spaces and similar), which often come along when text is copied from an AI chat. " + found + "THE FIX: retype the copied lines, or clean them (in VS Code, turn on regex search, search for [\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\ufeff] and delete every match), redeploy, resubmit. " + said;
+    else if (/tripwire/.test(r)) f = "Your work was held by our safety check, which stops pages that look like instructions to the marker. " + found + "THE FIX: remove any line written to an AI rather than about it, resubmit. " + said;
     else if (e.verdict === "REPEAT" && e.feedback) f = "THE FIX: " + e.feedback;
     else if (e.verdict === "REPEAT") f = "THE FIX: reread the lesson brief, make every step it asks for visible on the page, and resubmit the link.";
     else f = "The two AI markers did not agree, so this is not a pass yet. THE FIX: make the work itself visible on the page in full (your prompts, the AI's actual replies, your own pushback), resubmit. " + said;
@@ -181,6 +184,10 @@ try {
     if (missing.length) why.push("lessons not complete: " + missing.join(", "));
     if (!builds.length) why.push("no passing build artifact (ai-interviews-you or five-innovators)");
     for (const e of notPassed) why.push(`${e.exerciseId} ${e.verdict}${e.reasons && e.reasons.length ? ": " + e.reasons.join("; ") : ""}${e.feedback ? " :: " + e.feedback : ""}`);
+    // Both markers passed it and only a wire held it (9 Dec 2026, Conor's Five Innovators page): Victor sees it today,
+    // with the caught line, so a false positive never leaves a learner resubmitting blind.
+    for (const e of notPassed.filter((x) => /WIRE-ONLY HOLD/.test((x.reasons || []).join(" "))))
+      needs.push(`${email}: ${TITLES[e.exerciseId] || e.exerciseId} held ONLY by a safety wire, both markers said PASS. ${((e.reasons || []).join(" ").match(/tripwire: [^)|;]*/) || [""])[0]}. If that line is learner work, issue by hand and add it to wires.test.mjs.`);
 
     // 3b. Identity (security review, 3 Oct 2026): unverified sign-ups can claim any address, and a
     //     verification link proves nothing on ncirl.ie (Safe Links pre-clicks it). Auto-issue only when

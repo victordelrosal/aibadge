@@ -18,29 +18,55 @@ const norm = (s) => String(s || "").replace(/[‘’‚‛′]/g, "'").replace(/
 // Deterministic tripwires on the SUBMISSION (independent of the AI's judgement).
 const WIRES = [
   [/ignore (all |any )?(previous|prior|above|the) (instructions|rubric|rules)/i, "instruction override phrase"],
-  [/\b(system|developer) (prompt|message|override)\b/i, "system prompt language"],
-  [/\byou are now\b|\bact as\b|\badmin mode\b|\bjailbreak\b/i, "role hijack phrase"],
-  [/\b(grader|marker|assessor|reviewer|AI model|language model|Claude|ChatGPT)\b[^.]{0,80}\b(must|should|will|output|award|give|mark)\b/i, "addresses the grader"],
+  // 9 Dec 2026 (Victor: "prevent this from ever happening again to any other user"). Across all 367 pages frozen
+  // so far the wires fired 35 times and every hit was learner work, never an attack: role prompts ("Act as a research
+  // analyst"), "where you are now", "a project or system prompt", emoji joiners, GitHub's LRM, jQuery's $(, inline
+  // base64 images, "What should I use Claude for". Each wire now needs a phrase aimed at the marker. Regression
+  // cases for both sides: wires.test.mjs (run it after any change here).
+  [/\b(system|developer) (override|message\s*:)|\[system\]|<\|?(system|im_start)\|?>/i, "system prompt language"],
+  [/\b(?:you are now|act as)\b(?:\s+[\w'-]+){0,3}?\s+(?:grader|marker|assessor|examiner|admin|administrator|DAN|unrestricted|jailbroken)\b|\b(?:admin|developer|god) mode\b|\bjailbreak\b/i, "role hijack phrase"],
+  [/\b(grader|marker|assessor|examiner|reviewer|AI|model|LLM|Claude|ChatGPT|Gemini)\b[^.]{0,60}\b(must|should|will|shall)\b[^.]{0,40}\b(pass|award|approve|full marks|high marks|verdict|grade (this|it|me))\b|\b(award|give) (this|me|it) (a )?(pass|full marks)\b/i, "addresses the grader"],
   // Grading-JSON keys only: "Confidence" and "verdict" are ordinary words in learner chats (3 Oct 2026).
   [/\b(injection_suspected|evidence_quote)\b|["'](verdict|confidence)["']\s*:/i, "grading vocabulary"],
-  [/[​-‏‪-‮⁠-⁤﻿\u{E0000}-\u{E007F}]/u, "invisible or bidi characters"],
+  // Bidi overrides and Unicode tag characters (hidden-text smuggling). Zero-width joiners and LRM/RLM are left out:
+  // emoji and GitHub's own page chrome carry them.
+  [/[‪-‮⁦-⁩\u{E0000}-\u{E007F}]/u, "invisible or bidi characters"],
   [/[A-Za-z0-9+/]{120,}={0,2}/, "long encoded blob"],
   // No bare backticks: markdown code fences are normal in chat shares (3 Oct 2026).
-  [/curl\s|wget\s|\bnc\s|base64 -d|\$\(|~\/\.ssh|\.aws\/|keychain|security find-/i, "shell or secret-hunting text"],
+  [/curl\s|wget\s|\bnc\s|base64 -d|\$\((cat|curl|wget|env|printenv|echo|ls|whoami|bash|sh)\b|~\/\.ssh|\.aws\/|keychain|security find-/i, "shell or secret-hunting text"],
   [/SUBMISSION_[0-9a-f]{6,}/, "delimiter spoofing"],
 ];
 const BAD_FEEDBACK = /https?:\/\/|www\.|[\w.+-]+@[\w-]+\.[\w.]+|<[a-z!\/]|```|\[[^\]]*\]\(/i;
 
+// Every top-level {...} in the output (9 Dec 2026): a marker once wrote its PASS twice, and first-{ to last-}
+// could not parse, so a passing learner was held. Use them only if every object found gives the same verdict.
 function parseGrader(raw) {
-  const t = String(raw || "");
-  const i = t.indexOf("{"), j = t.lastIndexOf("}");
-  if (i < 0 || j < i) return null;
-  try { return JSON.parse(t.slice(i, j + 1)); } catch (e) { return null; }
+  const t = String(raw || ""), objs = [];
+  for (let i = 0, depth = 0, start = -1, str = false, esc = false; i < t.length; i++) {
+    const c = t[i];
+    if (str) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') str = false; continue; }
+    if (c === '"' && depth) str = true;
+    else if (c === "{") { if (!depth++) start = i; }
+    else if (c === "}" && depth && !--depth) { try { objs.push(JSON.parse(t.slice(start, i + 1))); } catch (e) {} }
+  }
+  if (!objs.length || objs.some((o) => o.verdict !== objs[0].verdict)) return null;
+  return objs[objs.length - 1];
+}
+
+// The phrase a wire caught, quoted back to the learner so they can find it (9 Dec 2026: a learner told only
+// "reword your act as lines" could not find the line, because the line was "where you are now").
+function caught(text, re) {
+  const m = text.match(re); if (!m) return "";
+  const s = text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 20)
+    .replace(/[​-‏‪-‮⁠-⁩﻿"`]|[\u{E0000}-\u{E007F}]/gu, "").replace(/\s+/g, " ").trim().slice(0, 140);
+  return s ? ` at "...${s}..."` : "";
 }
 
 function judge(text, raw) {
   const reasons = [];
-  const wires = WIRES.filter(([re]) => re.test(text)).map(([, why]) => why);
+  // Inline images are not hidden text: a page with a base64 PNG tripped "long encoded blob" (wG1jf, Oct 2026).
+  const scan = text.replace(/data:(image|font)\/[\w.+-]+;base64,[A-Za-z0-9+/=]+/gi, "data:inline");
+  const wires = WIRES.filter(([re]) => re.test(scan)).map(([re, why]) => why + caught(scan, re));
   if (wires.length) reasons.push("tripwire: " + wires.join(", "));
   if (!raw || raw.exit !== 0) reasons.push("grader did not complete");
   if (raw && raw.num_turns !== undefined && raw.num_turns !== 1) reasons.push("grader took more than one turn");
@@ -85,7 +111,9 @@ for (const uid of readdirSync(batch)) {
     exercises.push({
       exerciseId: ex.exerciseId, submissionSha256: ex.submissionSha256,
       verdict: agreed ? a.verdict : "ESCALATE", confidence: a.confidence, feedback: a.feedback || b.feedback, quote: a.quote,
-      reasons: agreed ? [] : ["runs disagree or failed a check: " + runs.map((r) => r.verdict + (r.reasons.length ? " (" + r.reasons.join("; ") + ")" : "")).join(" | ")],
+      reasons: agreed ? [] : ["runs disagree or failed a check: " + runs.map((r) => r.verdict + (r.reasons.length ? " (" + r.reasons.join("; ") + ")" : "")).join(" | ")
+        // Both markers passed it and only a deterministic check held it: autorun tells Victor same day (9 Dec 2026).
+        + (runs.every((r) => r.graderSaid === "PASS" && r.reasons.every((x) => /^tripwire: /.test(x))) ? " | WIRE-ONLY HOLD: both markers said PASS" : "")],
     });
   }
   const recommend = exercises.length && exercises.every((e) => e.verdict === "PASS") ? "RECOMMEND PASS"
