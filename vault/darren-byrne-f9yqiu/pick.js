@@ -2,6 +2,13 @@
 (() => {
   const box = document.querySelector('#pick-times'), state = document.querySelector('#pick-state');
   if (!box) return;
+  // Darren chose Tue 15 Dec 14:00 by email (14 Dec 2026, 10:56).
+  const BOOKED = 'Tuesday 15 December at 14:00 Dublin time';
+  if (BOOKED) {
+    document.querySelector('#pick-heading').innerHTML = 'Your first session is <em>booked.</em>';
+    state.textContent = BOOKED + '. One hour, online. Your calendar invitation has the joining link.';
+    box.remove(); return;
+  }
   if (!document.querySelector('#paid-welcome')?.hidden) { document.querySelector('#first-pick').hidden = true; return; }
   const fmt = o => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', ...o });
   const day = fmt({ weekday: 'short', day: 'numeric', month: 'short' }), time = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });
