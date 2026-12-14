@@ -23,7 +23,7 @@
      the SAIBL DEL hub's ideas: progress strip, ring and whose-move cards, week cards that open into a sheet, one thread. -->
 <style>
 :root{
-  --bg:#050822;--bg2:#08102e;--paper:#f5f0e6;--paper2:#ece5d6;--navy:#0b1236;
+  --bg:#000036;--bg2:#02066F;--paper:#f5f0e6;--paper2:#ece5d6;--navy:#0b1236;
   --ink:#f3efe6;--ink2:#c3bfb6;--ink3:#8d8fa3;
   --gold:#e3c878;--gold2:#f4e2a6;--goldd:#a9761f;
   --serif:"Fraunces","Iowan Old Style",Georgia,serif;--disp:"Jost",Futura,sans-serif;
@@ -91,8 +91,8 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 
 /* hero: the night painting, one person on a bridge still forming */
 .hero{padding:0;min-height:min(860px,96vh);display:flex;align-items:center;overflow:hidden}
-.hero .art{position:absolute;inset:0;background:url(/build/art/hero-1600.webp) 70% 50%/cover no-repeat}
-.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,34,.96) 0%,rgba(5,8,34,.82) 40%,rgba(5,8,34,.25) 75%,rgba(5,8,34,.45)),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero .art{position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(47,120,255,.28),transparent 70%),linear-gradient(160deg,#000036,#02066F)}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(90% 90% at 70% 30%,#000,transparent 85%);mask:radial-gradient(90% 90% at 70% 30%,#000,transparent 85%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:56px;align-items:end;padding:120px 0 170px}
 .chip{display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;border:1px solid rgba(227,200,120,.4);background:rgba(5,8,34,.5);font:500 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:26px}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
@@ -239,10 +239,10 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
   .paybar .gbtn{width:100%;justify-content:center}.fine{font-size:12.5px}}
 
 /* dawn: the bridge built, two people crossing */
-.dawn{padding:0;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
-.dawn .art{position:absolute;inset:0;background:url(/build/art/dawn-1600.webp) 50% 60%/cover no-repeat}
-.dawn .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(5,8,34,.35) 30%,rgba(5,8,34,.2) 55%,rgba(5,8,34,.92) 100%)}
-.dawn .wrap{position:relative;padding:220px 0 70px}
+.dawn{padding:0;min-height:0;display:flex;align-items:flex-end;overflow:hidden}
+.dawn .art{position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(47,120,255,.28),transparent 70%),linear-gradient(160deg,#000036,#02066F)}
+.dawn .art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(90% 90% at 70% 30%,#000,transparent 85%);mask:radial-gradient(90% 90% at 70% 30%,#000,transparent 85%)}
+.dawn .wrap{position:relative;padding:96px 0 80px}
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .steps li{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:rgba(5,8,34,.72);border:1px solid var(--card-b);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 17px var(--disp)}
 .steps i{font:400 24px/1 var(--serif);font-style:normal;color:var(--gold);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(227,200,120,.5)}
@@ -298,7 +298,7 @@ h1 em,h2 em{font-weight:700}
 /* the ground, after MexNet (/ie/): a slow gold and blue wash, the fiveinnolabs mark as a diffused drifting pattern,
    film grain on top. Moves by transform only; reduced motion stops it (Victor, 30 Nov 2026: "lovely gradient and the
    diffused logo scrolling in background ... fiveinnolabs, subtle understated but yes patterned") */
-.ground{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ground{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(170deg,#000036,#02066F 70%,#000036)}
 main,footer{position:relative;z-index:1}
 .ground .wash{position:absolute;inset:-20%;will-change:transform;background:radial-gradient(34% 30% at 20% 28%,rgba(227,200,120,.16),transparent 72%),radial-gradient(36% 32% at 82% 74%,rgba(47,120,255,.22),transparent 72%),radial-gradient(16% 14% at 64% 20%,rgba(120,90,255,.10),transparent 70%);animation:gfloat 38s ease-in-out infinite alternate}
 @keyframes gfloat{to{transform:translate3d(4%,-3%,0) scale(1.06)}}
@@ -392,7 +392,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 #pick-times button:hover{transform:translateY(-2px)}#pick-times button[aria-pressed="true"]{background:#fff;box-shadow:0 0 0 3px #ecce87}
 #pick-times button:focus-visible{outline:3px solid white;outline-offset:2px}
 #paid-welcome [hidden],#paid-welcome[hidden]{display:none}
-.welcome-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c2036 5%,rgba(12,32,54,.95) 45%,rgba(12,32,54,.55)),url(img/welcome-bridge.jpg) center/cover}
+.welcome-art{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 85% 20%,rgba(47,120,255,.28),transparent 70%),linear-gradient(160deg,#000036,#02066F)}
+.welcome-art::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(90% 90% at 70% 30%,#000,transparent 85%);mask:radial-gradient(90% 90% at 70% 30%,#000,transparent 85%)}
 .welcome-content{padding-block:clamp(40px,7vw,95px);min-height:320px}
 .welcome-content h2{font:clamp(40px,6vw,76px)/1.05 Georgia,serif;color:white;margin:12px 0}
 .welcome-content h2 em{color:#ecce87}.welcome-content p{line-height:1.55}
@@ -554,7 +555,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
     </div>
   </section>
 
-  <section id="thread">
+  <section id="thread" class="paper">
     <div class="wrap">
       <p class="k rv">From week 1 · Messages</p>
       <h2 class="rv">One place <em>to ask.</em></h2>
