@@ -13,6 +13,7 @@ window.DB_HELD = new Set([
 (() => {
   const details = document.querySelector('#availability');
   const list = document.querySelector('#available-times');
+  if (!details || !list) return;
   const format = options => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', ...options });
   const day = format({ weekday: 'short', day: 'numeric', month: 'short' });
   const time = format({ hour: '2-digit', minute: '2-digit', hour12: false });

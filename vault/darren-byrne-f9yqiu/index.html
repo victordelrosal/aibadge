@@ -375,7 +375,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 #available-times p{margin:.25rem 0;font-variant-numeric:tabular-nums}
 #available-times s{color:#d9363e;text-decoration-color:#d9363e;text-decoration-thickness:2px;opacity:.85}
 #available-times .key{font-size:.85em;opacity:.8}
-#paid-welcome{position:relative;isolation:isolate;overflow:hidden;background:#0e2136;color:#fff}
+#paid-welcome,#first-pick{position:relative;isolation:isolate;overflow:hidden;background:#0e2136;color:#fff}
+#first-pick[hidden]{display:none}
+#pick-times{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#pick-times button{font:600 16px Arial;color:#102237;background:#f2deac;border:0;border-radius:24px;padding:12px 20px;cursor:pointer;transition:transform .15s}
+#pick-times button:hover{transform:translateY(-2px)}#pick-times button[aria-pressed="true"]{background:#fff;box-shadow:0 0 0 3px #ecce87}
+#pick-times button:focus-visible{outline:3px solid white;outline-offset:2px}
 #paid-welcome [hidden],#paid-welcome[hidden]{display:none}
 .welcome-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c2036 5%,rgba(12,32,54,.95) 45%,rgba(12,32,54,.55)),url(img/welcome-bridge.jpg) center/cover}
 .welcome-content{padding-block:clamp(40px,7vw,95px);min-height:320px}
@@ -386,6 +391,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 #welcome-times legend{color:#edd6a3;font-weight:700}
 #welcome-times button{font:600 16px Arial;color:#102237;background:#f2deac;border:0;border-radius:24px;padding:11px 19px;cursor:pointer}
 #welcome-times button:focus-visible{outline:3px solid white;outline-offset:2px}
+.receipt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:22px 26px;margin:6px 0 10px}.receipt b{font-size:17px}.receipt p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
 .ribbon{position:relative;z-index:51;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:9px 16px;background:linear-gradient(90deg,#5a1018,#8f1c26 50%,#5a1018);color:#fff;font:500 14px/1.4 var(--body);text-align:center;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)}
 .ribbon b{letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .ribbon s{color:#ffb3b8;text-decoration-thickness:2px}
@@ -397,7 +403,6 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 <body>
 <div class="ground" aria-hidden="true"><i class="wash"></i><i class="pat"></i></div>
 <div class="pbar"><b>Private</b><span>Darren’s private link. You can connect LinkedIn or Google whenever you like.</span></div>
-<a class="ribbon" href="#availability" id="availRibbon"><span>Some dates have become unavailable.</span><u>See availability</u></a>
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>· Darren Byrne</span></a>
@@ -416,6 +421,15 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
       <p id="welcome-state" role="status">Checking your payment…</p>
       <div id="welcome-times" aria-label="Available appointments in Dublin time"></div>
       <a id="welcome-meet" class="gbtn" hidden target="_blank" rel="noopener">Join on Google Meet</a>
+    </div>
+  </section>
+  <section id="first-pick" aria-labelledby="pick-heading">
+    <div class="welcome-art" aria-hidden="true"></div>
+    <div class="wrap welcome-content">
+      <p class="k">AI Competency Programme · paid in full, thank you</p>
+      <h2 id="pick-heading">Pick your first <em>session.</em></h2>
+      <p id="pick-state">One hour, online, Dublin time. Choose a time and your email opens with it filled in; I'll send the calendar invitation.</p>
+      <div id="pick-times" aria-label="Times for our first session, Dublin time">Checking my calendar…</div>
     </div>
   </section>
   <section class="hero">
@@ -492,7 +506,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
     </div>
   </section>
 
-  <div class="locked" id="locked">
+  <div class="locked open" id="locked">
   <section class="paper" id="build">
     <div class="wrap">
       <div class="two">
@@ -544,40 +558,12 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 
   <section id="fee" class="paywall">
     <div class="wrap">
-      <p class="unlockline rv"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>The rest of your hub opens when you choose how to start.</p>
-      <h2 class="rv">One fee, <em>two ways</em> to pay.</h2>
-      <p class="lede rv">The same eight weeks whichever you choose. Paying in full saves you €140.</p>
-      <div class="availability">
-        <p>See my available times below. After payment, pick one here for our first one-hour session.</p>
-        <details id="availability"><summary>View live availability · Dublin time</summary><div id="available-times">Checking my calendar…</div></details>
+      <h2 class="rv">Paid in full. <em>Thank you</em>, Darren.</h2>
+      <p class="lede rv">I've received your €3,860 for the eight weeks. Your place is confirmed and your hub stays open for 365 days after our last session.</p>
+      <div class="receipt glass rv">
+        <div><b>Receipt · Invoice 26A1903</b><p>14 December 2026 · €4,000 less 3.5% for paying in full · €3,860 paid by Revolut · balance €0</p></div>
+        <a class="gbtn" href="https://book.vdr.me/r/aN56dj6uvkXvBjRj/fiveinnolabs-26A1903-Darren-Byrne.pdf" download target="_blank" rel="noopener"><span>Download receipt (PDF)</span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
       </div>
-      <fieldset id="payment-options" aria-label="Payment options"><div class="plans rv" role="radiogroup" aria-label="How you'd like to pay">
-        <button class="plan" type="button" role="radio" aria-checked="true" data-plan="full" data-amt="3860" style="--c:var(--c1)">
-          <span class="pk">Pay in full</span><span class="badge">Save €140</span>
-          <span class="amt"><sup>€</sup>3,860</span>
-          <span class="sub">€140 off for paying in full · 3.5%</span>
-          <span class="rail"><i style="--d:0"></i></span>
-          <span class="when">One payment, on acceptance</span>
-          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>
-        </button>
-        <button class="plan" type="button" role="radio" aria-checked="false" data-plan="half" data-amt="2000" style="--c:var(--c3)">
-          <span class="pk">Half and half</span><span class="badge soft">Two payments</span>
-          <span class="amt"><sup>€</sup>2,000<small>+ €2,000</small></span>
-          <span class="sub">€4,000 in total</span>
-          <span class="rail"><i style="--d:0"></i><em></em><i style="--d:1"></i></span>
-          <span class="when">On acceptance, then 30 days later</span>
-          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>
-        </button>
-      </div>
-      <div class="accept">
-        <p class="tick2">By choosing Pay, you agree to the&nbsp;<a href="#terms">terms and conditions</a>.</p>
-      </div>
-      <div class="paybar">
-        <button class="gbtn" id="payGo" type="button"><span><i id="payVerb">Pay</i> <b id="payAmt">€3,860</b> <i id="payVia">with Revolut</i></span><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-        <p class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span id="payNote"></span></p>
-      </div>
-      </fieldset>
-      <button class="peek" id="peek" type="button">Read the rest of the proposal first</button>
       <div class="keeps">
         <div class="glass rv"><b>What you keep</b><p>Three working automations with their READMEs, the demo recording and the 90-day one-pager.</p></div>
         <div class="glass rv"><b>All in</b><p>No VAT or extras on top. Your Claude plan is the only other cost.</p></div>
@@ -645,38 +631,6 @@ document.addEventListener('click', e => { const o = e.target.closest('[data-open
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeS(); });
 $('#sheetClose').onclick = closeS; $('#veil').onclick = closeS;
 
-/* two ways to pay: full by Revolut (account or card, same price), half and half by Stripe card */
-const NOTE = {
-  full: 'Opens my Revolut page with €3,860 filled in. When I confirm your transfer, I’ll email your private booking link.',
-  half: 'By card through Stripe: €2,000 today, and the second €2,000 taken from the same card 30 days later. All in: no VAT or extras on top.' };
-/* where each option pays: full by Revolut (revolut.me link), half and half by Stripe (Payment Link that saves the card;
-   the charge 30 days later is scheduled from the DarrenByrne stripe/ scripts). Empty until the links exist. */
-const PAY = { full: 'https://revolut.me/victordelrosal?amount=386000&currency=EUR&note=' + encodeURIComponent('AI Competency Programme: Darren Byrne FCA CPA MBA'), half: 'https://buy.stripe.com/bJeeVd5D11hrc8M2NVfw40d' };
-const VIA = { full: ['Pay', 'with Revolut'], half: ['Pay', 'today by card'] };
-let plan = 'full', shown = 3860, raf = 0;
-$('#payNote').textContent = NOTE.full;
-function rollTo(v) {
-  cancelAnimationFrame(raf); const from = shown, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
-  const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
-    shown = Math.round(from + (v - from) * e); $('#payAmt').textContent = '€' + shown.toLocaleString('en-IE'); if (k < 1) raf = requestAnimationFrame(step); };
-  raf = requestAnimationFrame(step);
-}
-document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
-  if (plan === b.dataset.plan) return; plan = b.dataset.plan;
-  document.querySelectorAll('[data-plan]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-  $('#payNote').textContent = NOTE[plan]; $('#payVerb').textContent = VIA[plan][0]; $('#payVia').textContent = VIA[plan][1]; rollTo(+b.dataset.amt);
-  const g = $('#payGo'); g.classList.remove('glint'); void g.offsetWidth; g.classList.add('glint');
-}));
-document.querySelector('.plans').addEventListener('keydown', e => {
-  const all = [...document.querySelectorAll('[data-plan]')], i = all.findIndex(x => x.dataset.plan === plan);
-  const j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % all.length : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + all.length - 1) % all.length : -1;
-  if (j < 0) return; e.preventDefault(); all[j].click(); all[j].focus();
-});
-$('#payGo').addEventListener('click', () => {
-  unlock(false);
-  if (PAY[plan]) { window.open(PAY[plan], '_blank', 'noopener'); return; }
-  toast(plan === 'full' ? "Noted. I'll send you my Revolut details with the agreement. Nothing is charged here." : "Noted. I'll send you the secure card link with the agreement. Nothing is charged here.");
-});
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3600); }
 
 /* intro video */
@@ -709,7 +663,6 @@ pl.addEventListener('mouseleave', shrink);
 const locked = $('#locked');
 function unlock(scrollTo) { locked.classList.add('open'); try { localStorage.setItem('db-open', '1'); } catch (e) {} if (scrollTo) locked.scrollIntoView({ behavior: 'smooth' }); }
 try { if (localStorage.getItem('db-open') === '1') locked.classList.add('open'); } catch (e) {}
-$('#peek').addEventListener('click', () => unlock(true));
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.querySelector(a.getAttribute('href'));
   if (t && locked.contains(t) && !locked.classList.contains('open')) { e.preventDefault(); $('#fee').scrollIntoView({ behavior: 'smooth' }); }
@@ -731,7 +684,8 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="/assets/js/linkedin-signin.js?v=4" defer></script>
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
 <script src="db-account.js?v=3" defer></script>
-<script src="setup.js?v=held5" defer></script>
+<script src="setup.js?v=held6" defer></script>
 <script src="welcome.js?v=held5" defer></script>
+<script src="pick.js?v=1" defer></script>
 </body>
 </html>
