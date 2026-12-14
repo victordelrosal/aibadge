@@ -45,9 +45,9 @@
       if (data.booking) {
         booked=true;
         const at=new Date(data.booking.start);
-        status.textContent='Your one-hour session is booked for '+day.format(at)+' at '+time.format(at)+' Dublin time. Your calendar invitation has the joining details.';
+        status.textContent='Your one-hour session is booked for '+day.format(at)+' at '+time.format(at)+' Dublin time. Join on Microsoft Teams below; the same link works every week.';
         const join=document.querySelector('#welcome-meet');
-        if (data.booking.meet?.startsWith('https://meet.google.com/')) {join.href=data.booking.meet;join.hidden=false;}
+        join.hidden=false; // Teams room is fixed in the HTML (Victor, 14 Dec 2026)
         return;
       }
       data.slots=data.slots.filter(slot=>!window.DB_HELD?.has(slot));

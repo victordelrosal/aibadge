@@ -78,6 +78,13 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 #acctSlot{display:flex;align-items:center}
 @media (max-width:1060px){.links{display:none}.prog{margin-left:auto}}
 @media (max-width:640px){.prog{display:none}#acctSlot{margin-left:auto}.brand span{display:none}}
+/* Victor, 14 Dec 2026: one permanent Teams link for all eight sessions, reachable from every screen */
+.tpill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;flex:none;text-decoration:none;color:#1a1400;font:600 13.5px var(--disp);background:linear-gradient(180deg,#f0d98f,#d9b75e);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tpill svg,.gbtn.tjoin svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.tpill:hover{filter:brightness(1.06)}
+@media (max-width:640px){.tpill{margin-left:auto;padding:0 12px}#acctSlot{margin-left:0}}
+.tjoin-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.tjoin-wrap small{color:rgba(255,255,255,.7);font-size:13.5px}
 
 /* hero: the night painting, one person on a bridge still forming */
 .hero{padding:0;min-height:min(860px,96vh);display:flex;align-items:center;overflow:hidden}
@@ -408,6 +415,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
     <a class="brand" href="#top"><img src="/assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>· Darren Byrne</span></a>
     <div class="links"><a href="#now">Where we are</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
     <a class="prog" href="#arc" title="0 of 8 weeks done; session one is next"><span><b>0</b>/8 WEEKS</span><i id="progSeg"></i></a>
+    <a class="tpill" href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" title="Our Microsoft Teams room: the same link for all eight sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Teams</a>
     <span id="acctSlot"></span>
   </div>
 </nav>
@@ -420,7 +428,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
       <h2 id="welcome-heading">Your first <em>session.</em></h2>
       <p id="welcome-state" role="status">Checking your payment…</p>
       <div id="welcome-times" aria-label="Available appointments in Dublin time"></div>
-      <a id="welcome-meet" class="gbtn" hidden target="_blank" rel="noopener">Join on Google Meet</a>
+      <a id="welcome-meet" class="gbtn tjoin" hidden href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Microsoft Teams</a>
     </div>
   </section>
   <section id="first-pick" aria-labelledby="pick-heading">
@@ -476,7 +484,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
           <p>of the programme done<br>0 of 8 weeks · 0 of 3 automations</p>
         </div>
         <div class="moves">
-          <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>Paid in full and session one booked. Next, we meet.</p></div></div>
+          <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>Paid in full and session one booked. Next, we meet on <a href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" style="color:inherit">Teams</a>.</p></div></div>
           <div class="move glass" style="--who:47,120,255"><span class="av"><img src="/assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><em>Your coach</em><p>Next: I build your practice finance pack (bank statements, ledger extract, supplier invoices, FX) with its planted exceptions.</p></div></div>
         </div>
       </div>
@@ -539,7 +547,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
     <div class="wrap">
       <p class="k rv">Next steps</p>
       <h2 class="rv">Three steps <em>to week one.</em></h2>
-      <ol class="steps rv"><li><i>1</i>Paid in full</li><li><i>2</i>First session booked</li><li><i>3</i>Meet for session one</li></ol>
+      <ol class="steps rv"><li><i>1</i>Paid in full</li><li><i>2</i>First session booked</li><li><i>3</i><a href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" style="color:inherit">Meet for session one on Teams</a></li></ol>
     </div>
   </section>
 
@@ -685,7 +693,7 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
 <script src="db-account.js?v=3" defer></script>
 <script src="setup.js?v=held6" defer></script>
-<script src="welcome.js?v=held5" defer></script>
-<script src="pick.js?v=2" defer></script>
+<script src="welcome.js?v=held6" defer></script>
+<script src="pick.js?v=3" defer></script>
 </body>
 </html>

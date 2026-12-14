@@ -6,8 +6,11 @@
   const BOOKED = 'Tuesday 15 December at 14:00 Dublin time';
   if (BOOKED) {
     document.querySelector('#pick-heading').innerHTML = 'Your first session is <em>booked.</em>';
-    state.textContent = BOOKED + '. One hour, online. Your calendar invitation has the joining link.';
-    box.remove(); return;
+    state.textContent = BOOKED + '. One hour, online, on Microsoft Teams.';
+    const TEAMS = 'https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v';
+    box.outerHTML = '<div class="tjoin-wrap"><a class="gbtn tjoin" href="' + TEAMS + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Microsoft Teams</a>' +
+      '<small>The same link for all eight sessions. It\u2019s also in your calendar invitation and at the top of this page.</small></div>';
+    return;
   }
   if (!document.querySelector('#paid-welcome')?.hidden) { document.querySelector('#first-pick').hidden = true; return; }
   const fmt = o => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', ...o });
