@@ -229,8 +229,18 @@
     renderPreSession(host);
     // The recording and notes sit behind book.vdr.me; only Darren's (or Victor's) signed-in account opens them.
     var done = false;
+    var note = document.createElement('p');
+    note.className = 'lede'; note.style.marginTop = '18px';
+    note.innerHTML = '<b>Your Session 1 recording is ready.</b> It is private to you: <button type="button" class="w1-rp-seek" id="w1ReplaySignIn">Sign in to watch the replay</button>';
     function load(user) {
-      if (done || !user || !window.dbAuth) return;
+      if (done || !window.dbAuth) return;
+      if (!user) {
+        if (!note.isConnected) host.appendChild(note);
+        var btn = document.getElementById('w1ReplaySignIn');
+        if (btn) btn.onclick = function () { window.dbAuth.openSignIn(); };
+        return;
+      }
+      if (note.isConnected) note.remove();
       window.dbAuth.idToken().then(function (t) {
         if (!t) return;
         return fetch('https://book.vdr.me/api/replay/darren-byrne-f9yqiu', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
@@ -242,7 +252,7 @@
       }).catch(function () {});
     }
     (function wait(n) {
-      if (window.dbAuth) window.dbAuth.onChange(load);
+      if (window.dbAuth) window.dbAuth.ready.then(function () { window.dbAuth.onChange(load); });
       else if (n < 50) setTimeout(function () { wait(n + 1); }, 200);
     })(0);
   }
