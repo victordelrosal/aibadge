@@ -2,7 +2,7 @@
    Talks to the aibadge-leo Worker with the learner's Firebase ID token. PUBLIC stays false until privacy.html lists
    Anthropic as a processor; until then only the admin accounts see the button. */
 (function () {
-  var PUBLIC = false;
+  var PUBLIC = true;
   var API = 'https://aibadge-leo.victordelrosal.workers.dev/ask';
   var ADMINS = ['victor@fiveinnolabs.com', 'victordelrosal@gmail.com'];
   var history = [], busy = false, root = null;
