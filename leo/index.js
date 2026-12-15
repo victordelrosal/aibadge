@@ -16,7 +16,7 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const cors = {
       "Access-Control-Allow-Origin": ORIGINS.includes(origin) ? origin : ORIGINS[0],
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Authorization",
       "Vary": "Origin",
     };
@@ -24,12 +24,24 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
     if (url.pathname === "/health") return json({ ok: true });
-    if (url.pathname !== "/ask" || request.method !== "POST") return json({ error: "not found" }, 404);
+    const edition = url.pathname === "/edition" && request.method === "GET";
+    if (!edition && (url.pathname !== "/ask" || request.method !== "POST")) return json({ error: "not found" }, 404);
     if (origin && !ORIGINS.includes(origin)) return json({ error: "origin" }, 403);
 
     const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const who = await verifyFirebaseToken(token, env);
     if (!who) return json({ error: "Please sign in to ask Leo." }, 401);
+    // Separate from chat. Never send profile data to the model or question log.
+    if (edition) {
+      const profile = await env.LEO.get("edition:private:v1", "json");
+      if (!profile || (who.uid !== profile.uid && !(await isLiveAdmin(who)))) {
+        return json({ error: "not found" }, 404);
+      }
+      const { name, credentials, portrait } = profile;
+      const response = json({ name, credentials, portrait });
+      response.headers.set("Cache-Control", "private, no-store");
+      return response;
+    }
     /* Rollout gate on the server: admin only until env.PUBLIC is "true" (privacy page must list Anthropic first). */
     if (env.PUBLIC !== "true" && !(await isLiveAdmin(who))) return json({ error: "Leo is coming soon." }, 403);
 
