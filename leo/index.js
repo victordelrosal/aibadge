@@ -30,6 +30,8 @@ export default {
     const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const who = await verifyFirebaseToken(token, env);
     if (!who) return json({ error: "Please sign in to ask Leo." }, 401);
+    /* Rollout gate on the server: admin only until env.PUBLIC is "true" (privacy page must list Anthropic first). */
+    if (env.PUBLIC !== "true" && !(await isLiveAdmin(who))) return json({ error: "Leo is coming soon." }, 403);
 
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: "bad request" }, 400); }
@@ -52,6 +54,15 @@ export default {
       return json({ error: `You have used today's ${DAILY[tier]} questions.${more}`, remaining: 0, tier }, 429);
     }
 
+    /* Reserve the question before the model call, refund it if the call fails (KV is not atomic; the
+       workspace's USD 25/month console cap is the hard backstop). */
+    await env.LEO.put(userKey, String(used + 1), { expirationTtl: 172800 });
+    await env.LEO.put(siteKey, String(site + 1), { expirationTtl: 172800 });
+    const refund = async () => {
+      await env.LEO.put(userKey, String(Math.max(0, +(await env.LEO.get(userKey) || 1) - 1)), { expirationTtl: 172800 });
+      await env.LEO.put(siteKey, String(Math.max(0, +(await env.LEO.get(siteKey) || 1) - 1)), { expirationTtl: 172800 });
+    };
+
     const lesson = await lessonText(lessonPath);
     const system = SYSTEM(lessonTitle, lessonPath, lesson);
     const messages = [];
@@ -69,13 +80,12 @@ export default {
     if (!r.ok) {
       const t = await r.text();
       console.log("anthropic error", r.status, t.slice(0, 300));
+      await refund();
       return json({ error: "Leo could not answer just now. Try again in a minute." }, 502);
     }
     const out = await r.json();
     const answer = (out.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
 
-    await env.LEO.put(userKey, String(used + 1), { expirationTtl: 172800 });
-    await env.LEO.put(siteKey, String(site + 1), { expirationTtl: 172800 });
     /* Friction log: no uid, no email, no name. Read with scripts/leo-friction.sh. */
     await env.LEO.put(`q:${day}:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`, JSON.stringify({
       lesson: lessonPath, tier, model: MODELS[tier], q: question.slice(0, 600),
@@ -130,20 +140,17 @@ async function lessonText(path) {
   return text;
 }
 
-/* Full access = admin, NCI email (verified), or the learner's own Firestore profile says enrolled.
-   The profile is read with the learner's own ID token, so the worker holds no Firebase credentials. */
+/* Full access = live admin, a verified NCI address, or a booking/payment on record in the payment Worker.
+   Never the learner's own Firestore profile: learners can write that document. */
 async function learnerTier(who, env) {
   const email = String(who.email || "").toLowerCase();
-  if (who.uid === ADMIN_UID) return "full";
-  if (who.emailVerified && (/@(student\.)?ncirl\.ie$/.test(email) || email === "victor@fiveinnolabs.com")) return "full";
+  if (await isLiveAdmin(who)) return "full";
+  if (!who.emailVerified) return "free";
+  if (/@(student\.)?ncirl\.ie$/.test(email)) return "full";
   try {
-    const projectId = env.FIREBASE_PROJECT_ID || "ai-badge-2026";
-    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${who.uid}`,
+    const r = await fetch("https://aibadge-report-mailer.victordelrosal.workers.dev/api/check-enrollment?email=" + encodeURIComponent(email),
       { headers: { Authorization: "Bearer " + who.idToken }, signal: AbortSignal.timeout(5000) });
-    if (r.ok) {
-      const f = (await r.json()).fields || {};
-      if (f.enrolled && f.enrolled.booleanValue === true) return "full";
-    }
+    if (r.ok && (await r.json()).enrolled === true) return "full";
   } catch (e) {}
   return "free";
 }
