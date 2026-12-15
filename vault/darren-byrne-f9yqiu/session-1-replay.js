@@ -227,17 +227,24 @@
     }
     if (data && data.status === 'published') { renderPublished(host, data); return; }
     renderPreSession(host);
-    // The recording and notes sit behind book.vdr.me; only Darren's paid booking key opens them.
-    var key = new URLSearchParams(location.hash.slice(1)).get('welcome');
-    try { key = key || localStorage.getItem('db-paid-booking'); } catch (e) {}
-    if (!key) return;
-    fetch('https://book.vdr.me/api/replay/darren-byrne-f9yqiu', { headers: { Authorization: 'Bearer ' + key }, cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var s1 = j && (j.sessions || []).filter(function (s) { return s.id === 'session-1'; })[0];
-        if (s1 && s1.status === 'published') renderPublished(host, s1);
-      })
-      .catch(function () {});
+    // The recording and notes sit behind book.vdr.me; only Darren's (or Victor's) signed-in account opens them.
+    var done = false;
+    function load(user) {
+      if (done || !user || !window.dbAuth) return;
+      window.dbAuth.idToken().then(function (t) {
+        if (!t) return;
+        return fetch('https://book.vdr.me/api/replay/darren-byrne-f9yqiu', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            var s1 = j && (j.sessions || []).filter(function (s) { return s.id === 'session-1'; })[0];
+            if (s1 && s1.status === 'published' && !done) { done = true; renderPublished(host, s1); }
+          });
+      }).catch(function () {});
+    }
+    (function wait(n) {
+      if (window.dbAuth) window.dbAuth.onChange(load);
+      else if (n < 50) setTimeout(function () { wait(n + 1); }, 200);
+    })(0);
   }
 
   window.renderSession1Replay = renderPublished;
