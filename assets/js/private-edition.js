@@ -85,14 +85,14 @@ function mountEditionDock(art) {
     const width = compact ? 44 : Math.min(172, gap);
     const center = replace ? brand.left + brand.width/2 :
       Math.max(left + width/2, Math.min(nav.width/2, right - width/2));
-    // Shrink horizontally before crossing the toolbar's lower edge.
+    // Fit the identity between controls while the artwork fills the entire bar.
     const q = ease(clamp(t / .78)), p = ease(t);
-    const dockY = nav.top + (nav.height - 44)/2;
+    const spread = ease(clamp(t/.58));
     const rise = ease(clamp((t-.58)/.42));
     const top = reduced.matches && !t ? 0 :
-      nav.bottom + inset*(1-q) + (dockY-nav.bottom)*rise - (reduced.matches ? 0 : rect.top);
+      nav.bottom + inset*(1-spread) - nav.height*rise - (reduced.matches ? 0 : rect.top);
     const w = rect.width + (width-rect.width)*q;
-    const h = rect.height + (44-rect.height)*p;
+    const h = rect.height + (nav.height-rect.height)*p;
     const dx = (center - rect.left - width/2)*q;
     const size = seal.offsetWidth;
     const sx = seal.offsetLeft + size/2;
@@ -102,13 +102,16 @@ function mountEditionDock(art) {
     const end = compact ? width/2 : width-24;
     const tx = (width-44-name.offsetWidth*scale)/2;
     const move = (x,y,k) => `translate(${x}px,${y}px) scale(${k})`;
-    plate.style.width = w+'px';
+    plate.style.width = (rect.width + (nav.width-rect.width)*spread)+'px';
+    plate.style.borderRadius = (20*(1-spread))+'px';
+    plate.style.setProperty('--frame-radius', (15*(1-spread))+'px');
+    bar.style.setProperty('--edition-reveal', (100*rise)+'%');
     plate.style.height = h+'px';
-    plate.style.transform = move(dx,top,1);
+    plate.style.transform = move((nav.left-rect.left)*spread,top,1);
     const shift = (end-sx)*q;
     const sealX = compact ? shift + (w/2-sx-shift)*ease(clamp((t-.3)*3)) : shift;
     seal.style.transform = 'translateY(-50%) '+move(dx+sealX,top+(h-rect.height)/2,1+(42/size-1)*q);
-    name.style.transform = move(dx+(tx-nx)*q,top+(22-ny)*p,1+(scale-1)*q);
+    name.style.transform = move(dx+(tx-nx)*q,top+(nav.height/2-ny)*p,1+(scale-1)*q);
     name.style.opacity = compact ? fade : 1;
     logo.style.opacity = replace ? 1-ease(clamp((t-.53)/.22)) : 1;
     for (const el of details) {
@@ -133,6 +136,7 @@ function mountEditionDock(art) {
     window.removeEventListener('resize', resize);
     reduced.removeEventListener('change', resize);
     track.classList.remove('edition-track');
+    bar.style.removeProperty('--edition-reveal');
     logo.style.removeProperty('opacity');
     cover.classList.remove('edition-static');
     for (const key of ['pointer-events','visibility','transform','opacity']) button.style.removeProperty(key);
