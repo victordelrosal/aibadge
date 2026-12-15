@@ -336,6 +336,26 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .player.auto .play,.player.auto::before{opacity:0;pointer-events:none}
 .player:not(.auto) .snd,.player.sound .snd{display:none}
 @media (prefers-reduced-motion:reduce){.player{transition:none}.player .snd{animation:none}}
+/* Practice between sessions (15 Dec 2026) */
+.pr-sec{padding:84px 0}
+.pr-progress{display:flex;align-items:center;gap:14px;margin:26px 0 22px;font:600 13px var(--mono);letter-spacing:.06em;color:var(--navy)}
+.pr-bar{flex:1;max-width:320px;height:8px;border-radius:999px;background:rgba(11,18,54,.1);overflow:hidden}.pr-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9b75e,#f0d98f);transition:width .4s}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;align-items:start}.pr-grid>*{min-width:0}
+.pr-card{background:#fffdf8;border:1px solid rgba(11,18,54,.1);border-radius:18px;padding:20px 20px 16px;box-shadow:0 14px 34px rgba(11,18,54,.08);transition:border-color .2s,box-shadow .2s}
+.pr-card.is-done{border-color:rgba(22,121,74,.45);box-shadow:0 14px 34px rgba(22,121,74,.1)}
+.pr-top{display:flex;align-items:flex-start;gap:12px}
+.pr-num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--mono);color:#1a1400;background:linear-gradient(180deg,#f0d98f,#d9b75e)}
+.pr-card.is-done .pr-num{background:#16794a;color:#fff}
+.pr-head{flex:1;min-width:0}.pr-head small{display:block;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--goldd)}
+.pr-head h3{margin:3px 0 0;font-size:19px;line-height:1.25;color:var(--navy)}
+.pr-tick{flex:none;min-height:36px;padding:7px 13px;border-radius:999px;border:1px solid rgba(11,18,54,.2);background:#fff;color:var(--navy);font:600 12px var(--mono);cursor:pointer}
+.pr-tick:hover{border-color:var(--goldd)}.pr-card.is-done .pr-tick{background:#16794a;border-color:#16794a;color:#fff}
+.pr-why{margin:12px 0 4px;color:#4a4a5c;font-size:15px;line-height:1.55}
+.pr-steps summary{cursor:pointer;margin-top:8px;font:600 13px var(--mono);color:var(--navy);padding:8px 0}
+.pr-steps ol{margin:6px 0 0;padding-left:20px;color:#33364a}.pr-steps li{margin:0 0 12px}.pr-steps li p{margin:0}
+.pr-done{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(22,121,74,.08);color:#1d4d35;font-size:14px}
+.pr-badge{display:inline-block;margin-top:12px;font:600 12.5px var(--mono);color:var(--goldd)}
+@media (max-width:860px){.pr-sec{padding:56px 0}.pr-grid{grid-template-columns:1fr}.pr-top{flex-wrap:wrap}.pr-tick{min-height:44px}}
 /* Session 1 replay card in the hero (15 Dec 2026, Victor: "make it evident") */
 .rp-hero{display:block;text-decoration:none;background:radial-gradient(120% 90% at 30% 20%,#1b2a7a,#070b2e 70%)}
 .rp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -428,7 +448,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../../assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>· Darren Byrne</span></a>
-    <div class="links"><a href="#review-s1">Replay</a><a href="#week-1">Session 1</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
+    <div class="links"><a href="#review-s1">Replay</a><a href="#practice">Practice</a><a href="#week-1">Session 1</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
     <a class="prog" href="#arc" title="0 of 8 weeks done; session one is next"><span><b>0</b>/8 WEEKS</span><i id="progSeg"></i></a>
     <a class="tpill" href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" title="Our Microsoft Teams room: the same link for all eight sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Teams</a>
     <span id="acctSlot"></span>
@@ -499,6 +519,10 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 
   <section id="review-s1" class="w1-replay-sec" aria-label="Review this session">
     <div class="wrap" id="w1ReplayMount"></div>
+  </section>
+
+  <section id="practice" class="paper pr-sec" aria-label="Practice between sessions">
+    <div class="wrap" id="practiceMount"></div>
   </section>
 
   <section id="week-1" class="w1-sec" aria-label="Session 1 guide">
@@ -704,5 +728,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="pick.js?v=5" defer></script>
 <script src="week1.js?v=2" defer></script>
 <script src="session-1-replay.js?v=6" defer></script>
+<script src="practice.js?v=2" defer></script>
 </body>
 </html>
