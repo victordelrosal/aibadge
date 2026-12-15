@@ -99,3 +99,32 @@ html #view-dashboard.is-private .lms-topbar :is(.news-bell svg,.tips-btn>span){c
   .edition-person{gap:6px}
   .edition-photo{width:34px;height:34px}
 }
+
+/* A vault has no welcome card to scroll past. Its controls occupy the top row. */
+.nav.edition-vault{background:#081127;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;height:52px;isolation:isolate;border-radius:7px}
+.nav.edition-vault.edition-compact{height:100px}
+html:has(.edition-vault.edition-compact){scroll-padding-top:112px}
+.edition-vault.admin-arial *{font-family:Arial,sans-serif!important}
+.edition-vault .edition-seal{max-width:171px}
+.edition-vault .edition-cover{position:absolute;inset:0;margin:0;z-index:0;pointer-events:none;overflow:clip}
+.edition-vault .edition-title{margin:0}
+.edition-vault .edition-label,.edition-vault .edition-title>span:first-child{display:none}
+.edition-vault .edition-person{margin:0}
+.edition-vault .edition-controls{height:52px;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:Inter,Arial,sans-serif}
+.edition-vault .brand{gap:8px;color:#fff7e4}
+.edition-vault .brand img{width:28px;height:28px}
+.edition-vault .brand b{font:700 1.1rem Inter,Arial,sans-serif}
+.edition-tools{display:flex;align-items:center;gap:12px}
+.edition-vault summary{list-style:none;display:grid;place-items:center;cursor:pointer;width:40px;height:40px;line-height:1;border:1px solid #ebcd8a80;background:linear-gradient(#263958,#0c192e);border-radius:50%;color:#ffe4a3}
+.edition-vault summary::-webkit-details-marker{display:none}
+.edition-vault .edition-menu{position:absolute;right:12px;top:calc(100% + 6px);padding:8px;background:#0c192e;border:1px solid #ebcd8a80;box-shadow:0 8px 26px #0005;border-radius:16px;max-height:70vh;overflow:auto;min-width:215px}
+.edition-compact .edition-menu{top:106px;max-height:calc(100dvh - 180px)}
+.edition-menu .links{display:contents}
+.edition-vault .edition-menu a{display:flex;align-items:center;margin:0;min-height:44px;padding:0 12px;color:#fff7e4;border-radius:9px}
+.edition-menu a:is(:hover,:focus-visible){background:#243c60}
+.edition-vault .edition-menu .prog{display:flex}
+@media(max-width:720px){
+  .edition-vault .edition-controls{padding:0 12px}
+  .edition-vault .brand b{display:none}
+  .edition-tools{gap:8px}
+}
