@@ -25,6 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=0123456789%2C&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.8/dist/cdn.min.js"></script>
+<script defer src="assets/js/private-edition.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 <style>[x-cloak]{display:none !important}/* Start-free sheet (26 Oct 2026, Victor: Google, LinkedIn and email "as equal", "quickest sign up experience ... joyful") */
 .sx-veil{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,30,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -1767,6 +1768,7 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
 .va-list{position:fixed;top:58px;left:12px;right:12px;width:auto}.va-foot{display:none}}
 @media (prefers-reduced-motion:reduce){.va-list,#aib-viewas-bar,.va-row.va-picked::after{animation:none}}
 </style>
+<link rel="stylesheet" href="assets/css/private-edition.css">
 </head>
 <body x-data>
 
@@ -2456,8 +2458,8 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
 
 <!-- ===================== DASHBOARD VIEW ===================== -->
 <div id="view-dashboard" x-show="$store.ui.view === 'dashboard'" x-transition:enter.opacity.duration.200ms style="display:none"
-     x-data="{ darkMode: localStorage.getItem('dashboard-theme') === 'dark' }"
-     :class="darkMode ? 'lms-dark' : ''">
+     x-data="dashboardEdition()" x-effect="identify($store.auth.user?.uid)"
+     :class="{ 'lms-dark': darkMode, 'is-private': personal }">
 
   <!-- Scrolling code background -->
   <div class="lms-bg-pattern"></div>
@@ -2568,13 +2570,39 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
   </header>
   <!-- Dashboard content -->
   <div style="max-width:672px;margin:0 auto;padding:32px 20px;position:relative;z-index:2;">
+    <div class="edition-cover" x-show="editionAvailable" style="display:none">
+      <template x-if="personal">
+        <div class="edition-art">
+          <svg class="edition-lines" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="engraving"><stop stop-color="#b58b42"/><stop offset=".45" stop-color="#ffecb6" stop-opacity=".12"/><stop offset=".85" stop-color="#ffd88b"/><stop offset="1" stop-color="#fff5c3"/></linearGradient></defs>
+            <g stroke="url(#engraving)" fill="none" stroke-width=".6">
+              <path x-init="engrave($el, false)"/>
+            </g>
+          </svg>
+          <div class="edition-seal" aria-hidden="true">
+            <svg viewBox="-90 -90 180 180" fill="none" stroke="currentColor">
+              <g stroke-width=".55" opacity=".8" x-init="engrave($el, true)"></g>
+              <circle r="62"/><circle r="57" stroke-dasharray="1 3" stroke-width="2"/>
+              <path d="M0 -49L3 -42 10 -39 3 -36 0 -29 -3 -36 -10 -39 -3 -42Z M-24 34H-5L0 30 5 34H24M-5 34L0 38 5 34"/>
+            </svg>
+            <span x-text="givenName.charAt(0) + ($store.auth.user?.email?.split('.')[1]?.charAt(0).toUpperCase() || '')"></span>
+          </div>
+          <div class="edition-label">Private Edition</div>
+          <h1 class="edition-title"><span x-text="$store.auth.firstTime ? 'Welcome,' : 'Welcome back,'"></span> <em x-text="givenName"></em></h1>
+        </div>
+      </template>
+      <button type="button" class="edition-switch" @click="classic = !classic">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M10 3V17"/></svg>
+        <span x-text="classic ? 'Back to Private Edition' : 'Preview Classic'"></span>
+      </button>
+    </div>
     <!-- the learner's AI Badge level and XP beside the welcome (2 Oct 2026, Victor: "show XP and badge where appropriate") -->
     <div style="display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;row-gap:6px;margin-bottom:8px;">
-      <h1 class="lms-heading" style="margin-bottom:0" x-text="$store.auth.loading ? 'Your Learning' : ('Welcome' + ($store.auth.firstTime ? '' : ' back') + ($store.auth.firstName ? ', ' + $store.auth.firstName : ''))"></h1>
+      <h1 x-show="!personal" class="lms-heading" style="margin-bottom:0" x-text="$store.auth.loading ? 'Your Learning' : ('Welcome' + ($store.auth.firstTime ? '' : ' back') + ($store.auth.firstName ? ', ' + $store.auth.firstName : ''))"></h1>
       <fil-level mine x-show="$store.auth.user && !$store.auth.loading && !$store.auth.viewingAs" style="zoom:1.18"></fil-level>
       <fil-level x-show="$store.auth.viewingAs" :level="$store.cert.found ? ($store.cert.data.level || 1) : 0" style="zoom:1.18"></fil-level>
     </div>
-    <p class="lms-subheading" x-text="$store.auth.loading ? 'Loading...' : ($store.auth.isEnrolled ? 'Continue where you left off.' : '')"></p>
+    <p x-show="!personal" class="lms-subheading" x-text="$store.auth.loading ? 'Loading...' : ($store.auth.isEnrolled ? 'Continue where you left off.' : '')"></p>
     <!-- Quality Score (2 Dec 2026, Victor: "add a score to each aibadge account based on the quality of submissions";
          rank label only in the top half: "stop there at halfway"). Marking scheme: docs/SCORE-RUBRIC.md -->
     <section class="qs" x-show="$store.qscore.doc && !$store.auth.loading" style="display:none;" x-data="{ open: false }">
