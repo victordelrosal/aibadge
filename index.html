@@ -2635,7 +2635,7 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
     <div id="fair-slot"></div>
 
     <!-- Share your story, top of the dashboard (2 Dec 2026, Victor: "a clear invite beckoning user to leave a testimonial must be very visible") -->
-    <section class="tm-hero" x-show="$store.auth.isLoggedIn && !$store.auth.loading" style="display:none;" :class="$store.testi.doc && 'tm-hero-done'">
+    <section class="tm-hero" x-show="$store.auth.isLoggedIn && !$store.auth.loading && !editionAvailable" style="display:none;" :class="$store.testi.doc && 'tm-hero-done'">
       <div class="tm-hero-glow" aria-hidden="true"></div>
       <div class="tm-hero-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <div class="tm-hero-body">
