@@ -115,6 +115,8 @@
   function render(host) {
     var st = load();
     var n = CARDS.filter(function (c) { return st[c.id]; }).length;
+    var hw = document.getElementById('hwCount');
+    if (hw) hw.textContent = n ? n + ' of ' + CARDS.length + ' done' : CARDS.length + ' tasks';
     host.innerHTML =
       '<p class="k">Practice between sessions</p>' +
       '<h2>Try these <em>on your own.</em></h2>' +

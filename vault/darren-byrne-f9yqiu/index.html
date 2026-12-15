@@ -336,6 +336,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .player.auto .play,.player.auto::before{opacity:0;pointer-events:none}
 .player:not(.auto) .snd,.player.sound .snd{display:none}
 @media (prefers-reduced-motion:reduce){.player{transition:none}.player .snd{animation:none}}
+/* hero actions tidy + homework pill (15 Dec 2026) */
+.hero .cta{flex-wrap:wrap;gap:12px}
+.hw-pill{display:inline-flex;align-items:center;gap:8px;border-color:rgba(227,200,120,.6)!important}
+.hw-pill small{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-right:8px;border-right:1px solid rgba(227,200,120,.4)}
+.hw-pill #hwCount{font:500 12px var(--mono);color:var(--ink2)}
+.hw-pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Practice between sessions (15 Dec 2026) */
 .pr-sec{padding:84px 0}
 .pr-progress{display:flex;align-items:center;gap:14px;margin:26px 0 22px;font:600 13px var(--mono);letter-spacing:.06em;color:var(--navy)}
@@ -487,10 +493,10 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
         <p class="w1-leave-with"><b>You’ll leave with</b> a project folder on your laptop, a working web page and a finance presentation you can reopen, change and explain.</p>
         <div class="cta">
           <a class="gbtn" id="w1ReplayBtn" href="#review-s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>Watch the Session 1 replay</a>
-          <a class="obtn" id="w1StartBtn" href="#week-1">Session 1 steps</a>
-          <a class="obtn tjoin" href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Microsoft Teams</a>
+          <a class="obtn hw-pill" href="#practice"><small>Next steps</small>Homework <span id="hwCount">7 tasks</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
         <nav class="w1-shortcuts" aria-label="Session 1 shortcuts">
+          <a class="w1-sc" id="w1StartBtn" href="#week-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Session 1 steps</a>
           <a class="w1-sc" id="w1ScL1" href="../../tutorials/hello-world/hello-world.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M5 10v5c0 2 3.1 3.6 7 3.6s7-1.6 7-3.6v-5"/></svg>AI Badge Level 1</a>
           <a class="w1-sc" id="w1ScSetup" href="#s1-step-2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7.5 10l3 2.5-3 2.5M12.5 15h4"/></svg>Set up Claude Code</a>
           <a class="w1-sc" id="w1ScZip" href="kit/Harbour-Lane-November-2026.zip" download="Harbour-Lane-November-2026.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download practice ZIP</a>
@@ -728,6 +734,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="pick.js?v=5" defer></script>
 <script src="week1.js?v=2" defer></script>
 <script src="session-1-replay.js?v=6" defer></script>
-<script src="practice.js?v=2" defer></script>
+<script src="practice.js?v=3" defer></script>
 </body>
 </html>
