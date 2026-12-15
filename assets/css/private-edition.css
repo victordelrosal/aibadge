@@ -51,6 +51,24 @@ html #view-dashboard.is-private .lms-topbar :is(.news-bell svg,.tips-btn>span){c
   .edition-switch{min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference){
+  /* The engraving pauses where it is when the card leaves the bar. */
+  .edition-plate .edition-lines{animation:edition-flow 14s ease-in-out infinite paused}
+  .edition-plate.edition-docked .edition-lines{animation-play-state:running}
+  @keyframes edition-flow{
+    0%,100%{transform:translate(0,0) scale(1)}
+    30%{transform:translate(-6%,-5%) scale(1.16,1.14);opacity:.64}
+    65%{transform:translate(7%,6%) scale(1.18,1.16);opacity:.52}
+  }
+  html #view-dashboard.is-private .lms-topbar::before{
+    background:radial-gradient(ellipse 29% 240% at 50% 100%,#31568c88,transparent),linear-gradient(110deg,#081127,#13284a 58%,#080f21);
+    background-size:200% 100%,100% 100%;
+    animation:edition-tide 9s ease-in-out infinite alternate;
+  }
+  @keyframes edition-tide{from{background-position:0 0,0 0}to{background-position:100% 0,0 0}}
+  .edition-plate.edition-docked:after{
+    background:linear-gradient(110deg,transparent 25%,#639ae623 42%,#ffe8ad21 50%,transparent 70%);
+    animation:edition-light 8s linear infinite;
+  }
   .edition-plate:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#ffe8ad22 50%,transparent 62%);animation:edition-light 1.65s ease-out both}
   @keyframes edition-light{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 }
@@ -65,10 +83,6 @@ html #view-dashboard.is-private .lms-topbar :is(.news-bell svg,.tips-btn>span){c
 .edition-track :is(.edition-label,.edition-title>span:first-child,.edition-switch){transform-origin:left top}
 .edition-track .edition-cover.edition-static{position:relative;z-index:1}
 
-.edition-reflection{
-  position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:linear-gradient(112deg,transparent 35%,#ffe4a32b 44%,#fff5cd9c 49%,#fff9e829 53%,transparent 62%);
-}
 .edition-track .edition-seal{overflow:clip;clip-path:circle(46%);will-change:transform}
 .edition-track .edition-person{will-change:transform}
 

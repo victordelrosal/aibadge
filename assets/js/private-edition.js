@@ -84,10 +84,6 @@ function mountEditionDock(art) {
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => x*x*(3-2*x);
   let frame = 0, last = -1, lastTime = 0;
-  let glint;
-  const shine = document.createElement('i');
-  shine.className = 'edition-reflection';
-  seal.appendChild(shine);
   track.classList.add('edition-track');
 
   function render(now = performance.now()) {
@@ -106,7 +102,7 @@ function mountEditionDock(art) {
     const t = instant || Math.abs(target-last) < .002 ? target :
       target + (last-target)*Math.exp(-dt/24);
     if (target !== t) schedule();
-    const arrived = t === 1 && !instant;
+    plate.classList.toggle('edition-docked', t === 1 && !reduced.matches);
     last = t;
     const brand = logo.getBoundingClientRect(), left = brand.right + 8;
     const right = tools.getBoundingClientRect().left - 8;
@@ -152,14 +148,6 @@ function mountEditionDock(art) {
     }
     button.style.pointerEvents = fade < .5 ? 'none' : '';
     button.style.visibility = fade === 0 ? 'hidden' : '';
-    if (t < .88 || reduced.matches) glint?.cancel();
-    if (arrived && shine.animate) {
-      glint = shine.animate([
-        {transform:'translateX(-70%)',opacity:0},
-        {opacity:.85,offset:.46},
-        {transform:'translateX(70%)',opacity:0}
-      ], {duration:420,easing:'cubic-bezier(.22,.6,.35,1)'});
-    }
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(render); }
   function resize() { last = -1; schedule(); }
@@ -171,7 +159,6 @@ function mountEditionDock(art) {
   render();
   return () => {
     observer.disconnect();
-    glint?.cancel();
     cancelAnimationFrame(frame);
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', resize);
