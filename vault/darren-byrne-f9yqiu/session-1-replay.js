@@ -147,7 +147,7 @@
         '<p class="lede">Select any chapter or nested step to play just that clip without scrubbing, or play the full recording.</p>' +
         '<div class="w1-rp-layout">' +
           '<div class="w1-rp-player-box">' +
-            '<video id="w1ReplayVideo" controls preload="metadata" crossorigin="anonymous" controlslist="nodownload" src="' + esc(data.videoSrc) + '">' +
+            '<video id="w1ReplayVideo" controls preload="metadata" crossorigin="anonymous" controlslist="nodownload"' + (data.posterSrc ? ' poster="' + esc(data.posterSrc) + '"' : '') + ' src="' + esc(data.videoSrc) + '">' +
               (data.captionsSrc ? '<track kind="captions" srclang="en" label="English" src="' + esc(data.captionsSrc) + '" default>' : '') +
             '</video>' +
             '<div class="w1-rp-controls">' +
@@ -166,6 +166,10 @@
         '<p class="lede">Written recap, exact prompts used, fixes, and self-paced challenges from Session 1 (no video recording attached).</p>' +
         '<div class="w1-rp-chapters" style="margin-top:24px">' + chaptersHtml + transcriptHtml + '</div>';
     }
+
+    var heroImg = document.getElementById('rpHeroPoster'), heroLen = document.getElementById('rpHeroLen');
+    if (heroImg && data.posterSrc) { heroImg.src = data.posterSrc; heroImg.hidden = false; }
+    if (heroLen) heroLen.textContent = '52 min · ' + (data.chapters || []).length + ' chapters · watch now';
 
     var vid = document.getElementById('w1ReplayVideo');
     var clipState = document.getElementById('w1ReplayClipState');
@@ -256,6 +260,16 @@
       else if (n < 50) setTimeout(function () { wait(n + 1); }, 200);
     })(0);
   }
+
+  function watch(e) {
+    e.preventDefault();
+    var v = document.getElementById('w1ReplayVideo');
+    if (!v && window.dbAuth && !window.dbAuth.user) { window.dbAuth.openSignIn(); return; }
+    var sec = document.getElementById('review-s1');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (v) { v.play().catch(function () {}); var st = document.getElementById('w1ReplayClipState'); if (st) st.textContent = 'Playing full session'; }
+  }
+  ['rpHero', 'w1ReplayBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('click', watch); });
 
   window.renderSession1Replay = renderPublished;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

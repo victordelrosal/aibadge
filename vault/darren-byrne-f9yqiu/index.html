@@ -336,6 +336,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .player.auto .play,.player.auto::before{opacity:0;pointer-events:none}
 .player:not(.auto) .snd,.player.sound .snd{display:none}
 @media (prefers-reduced-motion:reduce){.player{transition:none}.player .snd{animation:none}}
+/* Session 1 replay card in the hero (15 Dec 2026, Victor: "make it evident") */
+.rp-hero{display:block;text-decoration:none;background:radial-gradient(120% 90% at 30% 20%,#1b2a7a,#070b2e 70%)}
+.rp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rp-hero .rp-new{position:absolute;left:14px;top:12px;z-index:3;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#1a1400;background:linear-gradient(180deg,#f0d98f,#d9b75e);padding:6px 11px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.rp-hero:hover .play{transform:scale(1.07)}
+.rp-hero:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .intro .portrait{position:static;display:flex;align-items:center;gap:14px;text-align:left;margin-top:18px}
 .intro .portrait img{width:64px!important;height:64px!important;margin:0!important;flex:none;box-shadow:0 0 0 2px rgba(227,200,120,.85),0 10px 30px rgba(0,0,0,.45)!important}
 .intro .portrait figcaption{margin:0!important;padding:8px 14px 8px 0}
@@ -422,7 +428,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../../assets/img/ai-badge.png" alt=""><b>AI Badge</b><span>· Darren Byrne</span></a>
-    <div class="links"><a href="#week-1">Session 1</a><a href="#review-s1">Review</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
+    <div class="links"><a href="#review-s1">Replay</a><a href="#week-1">Session 1</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
     <a class="prog" href="#arc" title="0 of 8 weeks done; session one is next"><span><b>0</b>/8 WEEKS</span><i id="progSeg"></i></a>
     <a class="tpill" href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" title="Our Microsoft Teams room: the same link for all eight sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Teams</a>
     <span id="acctSlot"></span>
@@ -460,7 +466,8 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
         <p class="w1-intro-copy">Darren, today you’ll build a simple web page, investigate a November profit and loss statement and turn your findings into an interactive briefing for a CFO. You’ll decide which numbers to trust, what needs checking and what the business should do next.</p>
         <p class="w1-leave-with"><b>You’ll leave with</b> a project folder on your laptop, a working web page and a finance presentation you can reopen, change and explain.</p>
         <div class="cta">
-          <a class="gbtn" id="w1StartBtn" href="#week-1">Start session <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="gbtn" id="w1ReplayBtn" href="#review-s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>Watch the Session 1 replay</a>
+          <a class="obtn" id="w1StartBtn" href="#week-1">Session 1 steps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="obtn tjoin" href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Microsoft Teams</a>
         </div>
         <nav class="w1-shortcuts" aria-label="Session 1 shortcuts">
@@ -470,6 +477,12 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
         </nav>
       </div>
       <div class="intro">
+        <a class="player rp-hero" id="rpHero" href="#review-s1" aria-label="Watch the Session 1 replay">
+          <img id="rpHeroPoster" alt="" hidden>
+          <span class="rp-new">New · Session 1 recording</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          <span class="len" id="rpHeroLen">52 min · 6 chapters · sign in to watch</span>
+        </a>
         <figure class="portrait"><img src="img/darren.jpg" alt="Darren Byrne"><figcaption><small>Prepared for</small><b>Darren Byrne</b><span>by Victor del Rosal, fiveinnolabs</span></figcaption></figure>
       </div>
     </div>
@@ -484,13 +497,14 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
     <div><small>Fee</small><b class="g">Paid €3,860</b></div>
   </div></div>
 
+  <section id="review-s1" class="w1-replay-sec" aria-label="Review this session">
+    <div class="wrap" id="w1ReplayMount"></div>
+  </section>
+
   <section id="week-1" class="w1-sec" aria-label="Session 1 guide">
     <div class="wrap" id="w1Mount"></div>
   </section>
 
-  <section id="review-s1" class="w1-replay-sec" aria-label="Review this session">
-    <div class="wrap" id="w1ReplayMount"></div>
-  </section>
 
   <section id="now" class="now">
     <div class="wrap">
@@ -689,6 +703,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="welcome.js?v=held6" defer></script>
 <script src="pick.js?v=4" defer></script>
 <script src="week1.js?v=2" defer></script>
-<script src="session-1-replay.js?v=4" defer></script>
+<script src="session-1-replay.js?v=5" defer></script>
 </body>
 </html>
