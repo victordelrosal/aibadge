@@ -40,3 +40,101 @@ function engrave(node, seal) {
     node.appendChild(oval);
   }
 }
+
+// Live only while Alpine has mounted the personal artwork.
+function editionDock() {
+  let dispose;
+  return {
+    init() {
+      const art = this.$el;
+      this.$nextTick(() => {
+        if (art.isConnected) dispose = mountEditionDock(art);
+      });
+    },
+    destroy() { dispose?.(); }
+  };
+}
+
+function mountEditionDock(art) {
+  const cover = art.parentElement, track = cover.parentElement;
+  const bar = track.parentElement.querySelector('.lms-topbar');
+  const logo = bar.querySelector('.lms-topbar-logo'), tools = logo.nextElementSibling;
+  const plate = art.querySelector('.edition-plate'), seal = art.querySelector('.edition-seal');
+  const name = art.querySelector('em'), button = cover.querySelector('button');
+  const details = [art.querySelector('.edition-label'), art.querySelector('h1 span'), button];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => x*x*(3-2*x);
+  let frame = 0, last = -1;
+  track.classList.add('edition-track');
+
+  function render() {
+    frame = 0;
+    const rect = cover.getBoundingClientRect();
+    if (!rect.width) return;
+    const nav = bar.getBoundingClientRect();
+    const scroll = nav.bottom - track.getBoundingClientRect().top;
+    const inset = parseFloat(getComputedStyle(track).paddingTop);
+    const t = reduced.matches ? Number(scroll >= inset + rect.height) : clamp(scroll / rect.height);
+    if (t === last) return;
+    last = t;
+    cover.classList.toggle('edition-static', reduced.matches && !t);
+    const brand = logo.getBoundingClientRect(), left = brand.right + 8;
+    const right = tools.getBoundingClientRect().left - 8;
+    const gap = right - left, replace = gap < 46, compact = gap < 124;
+    const width = compact ? 44 : Math.min(172, gap);
+    const center = replace ? brand.left + brand.width/2 :
+      Math.max(left + width/2, Math.min(nav.width/2, right - width/2));
+    // Shrink horizontally before crossing the toolbar's lower edge.
+    const q = ease(clamp(t / .78)), p = ease(t);
+    const dockY = nav.top + (nav.height - 44)/2;
+    const rise = ease(clamp((t-.58)/.42));
+    const top = reduced.matches && !t ? 0 :
+      nav.bottom + inset*(1-q) + (dockY-nav.bottom)*rise - (reduced.matches ? 0 : rect.top);
+    const w = rect.width + (width-rect.width)*q;
+    const h = rect.height + (44-rect.height)*p;
+    const dx = (center - rect.left - width/2)*q;
+    const size = seal.offsetWidth;
+    const sx = seal.offsetLeft + size/2;
+    const nx = name.offsetLeft, ny = name.offsetTop + name.offsetHeight/2;
+    const scale = compact ? .4 : Math.min(21/parseFloat(getComputedStyle(name).fontSize), (width-58)/name.offsetWidth);
+    const fade = 1-ease(clamp(t*2.7));
+    const end = compact ? width/2 : width-24;
+    const tx = (width-44-name.offsetWidth*scale)/2;
+    const move = (x,y,k) => `translate(${x}px,${y}px) scale(${k})`;
+    plate.style.width = w+'px';
+    plate.style.height = h+'px';
+    plate.style.transform = move(dx,top,1);
+    const shift = (end-sx)*q;
+    const sealX = compact ? shift + (w/2-sx-shift)*ease(clamp((t-.3)*3)) : shift;
+    seal.style.transform = 'translateY(-50%) '+move(dx+sealX,top+(h-rect.height)/2,1+(42/size-1)*q);
+    name.style.transform = move(dx+(tx-nx)*q,top+(22-ny)*p,1+(scale-1)*q);
+    name.style.opacity = compact ? fade : 1;
+    logo.style.opacity = replace ? 1-ease(clamp((t-.53)/.22)) : 1;
+    for (const el of details) {
+      el.style.opacity = fade;
+      el.style.transform = move(dx,top,1-q);
+    }
+    button.style.pointerEvents = fade < .5 ? 'none' : '';
+    button.style.visibility = fade === 0 ? 'hidden' : '';
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(render); }
+  function resize() { last = -1; schedule(); }
+  const observer = new ResizeObserver(resize);
+  for (const el of [cover, bar, logo, tools, name]) observer.observe(el);
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', resize);
+  reduced.addEventListener('change', resize);
+  render();
+  return () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', resize);
+    reduced.removeEventListener('change', resize);
+    track.classList.remove('edition-track');
+    logo.style.removeProperty('opacity');
+    cover.classList.remove('edition-static');
+    for (const key of ['pointer-events','visibility','transform','opacity']) button.style.removeProperty(key);
+  };
+}
