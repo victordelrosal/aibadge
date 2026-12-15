@@ -65,20 +65,31 @@ function mountEditionDock(art) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => x*x*(3-2*x);
-  let frame = 0, last = -1;
+  let frame = 0, last = -1, lastTime = 0;
+  let glint;
+  const shine = document.createElement('i');
+  shine.className = 'edition-reflection';
+  seal.appendChild(shine);
   track.classList.add('edition-track');
 
-  function render() {
+  function render(now = performance.now()) {
     frame = 0;
     const rect = cover.getBoundingClientRect();
     if (!rect.width) return;
     const nav = bar.getBoundingClientRect();
     const scroll = nav.bottom - track.getBoundingClientRect().top;
     const inset = parseFloat(getComputedStyle(track).paddingTop);
-    const t = reduced.matches ? Number(scroll >= inset + rect.height) : clamp(scroll / rect.height);
-    if (t === last) return;
+    const target = reduced.matches ? Number(scroll >= inset + rect.height) : clamp(scroll / rect.height);
+    if (target === last) return;
+    // Soften coarse wheel steps without taking control of native scrolling.
+    const dt = Math.min(20, Math.max(1, now-lastTime));
+    lastTime = now;
+    const instant = reduced.matches || last < 0;
+    const t = instant || Math.abs(target-last) < .002 ? target :
+      target + (last-target)*Math.exp(-dt/24);
+    if (target !== t) schedule();
+    const arrived = t === 1 && !instant;
     last = t;
-    cover.classList.toggle('edition-static', reduced.matches && !t);
     const brand = logo.getBoundingClientRect(), left = brand.right + 8;
     const right = tools.getBoundingClientRect().left - 8;
     const gap = right - left, replace = gap < 46, compact = gap < 124;
@@ -86,11 +97,13 @@ function mountEditionDock(art) {
     const center = replace ? brand.left + brand.width/2 :
       Math.max(left + width/2, Math.min(nav.width/2, right - width/2));
     // Fit the identity between controls while the artwork fills the entire bar.
-    const q = ease(clamp(t / .78)), p = ease(t);
-    const spread = ease(clamp(t/.58));
-    const rise = ease(clamp((t-.58)/.42));
+    const q = ease(clamp(t / .94)), p = ease(t);
+    // The top edge crosses the bar just as the frame reaches both sides.
+    const spread = ease(clamp(t/.49));
+    const travel = (nav.height+inset)*p;
+    const rise = clamp((travel-inset)/nav.height);
     const top = reduced.matches && !t ? 0 :
-      nav.bottom + inset*(1-spread) - nav.height*rise - (reduced.matches ? 0 : rect.top);
+      nav.bottom + inset - travel - (reduced.matches ? 0 : rect.top);
     const w = rect.width + (width-rect.width)*q;
     const h = rect.height + (nav.height-rect.height)*p;
     const dx = (center - rect.left - width/2)*q;
@@ -102,10 +115,11 @@ function mountEditionDock(art) {
     const end = compact ? width/2 : width-24;
     const tx = (width-44-name.offsetWidth*scale)/2;
     const move = (x,y,k) => `translate(${x}px,${y}px) scale(${k})`;
+    cover.classList.toggle('edition-static', reduced.matches && !t);
     plate.style.width = (rect.width + (nav.width-rect.width)*spread)+'px';
-    plate.style.borderRadius = (20*(1-spread))+'px';
-    plate.style.setProperty('--frame-radius', (15*(1-spread))+'px');
-    bar.style.setProperty('--edition-reveal', (100*rise)+'%');
+    plate.style.borderRadius = (20-13*p)+'px';
+    plate.style.setProperty('--frame-radius', (15-12*p)+'px');
+    bar.style.setProperty('--edition-reveal', (-100*rise)+'%');
     plate.style.height = h+'px';
     plate.style.transform = move((nav.left-rect.left)*spread,top,1);
     const shift = (end-sx)*q;
@@ -120,6 +134,14 @@ function mountEditionDock(art) {
     }
     button.style.pointerEvents = fade < .5 ? 'none' : '';
     button.style.visibility = fade === 0 ? 'hidden' : '';
+    if (t < .88 || reduced.matches) glint?.cancel();
+    if (arrived && shine.animate) {
+      glint = shine.animate([
+        {transform:'translateX(-70%)',opacity:0},
+        {opacity:.85,offset:.46},
+        {transform:'translateX(70%)',opacity:0}
+      ], {duration:420,easing:'cubic-bezier(.22,.6,.35,1)'});
+    }
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(render); }
   function resize() { last = -1; schedule(); }
@@ -131,6 +153,7 @@ function mountEditionDock(art) {
   render();
   return () => {
     observer.disconnect();
+    glint?.cancel();
     cancelAnimationFrame(frame);
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', resize);

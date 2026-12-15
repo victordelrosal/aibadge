@@ -2,12 +2,13 @@ html #view-dashboard.is-private .lms-topbar {
   background:transparent;
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
+  border-radius:7px;
   box-shadow:0 3px 16px #09173526;
 }
 html #view-dashboard.is-private .lms-topbar::before{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
   background:linear-gradient(110deg,#081127,#13284a 58%,#080f21);
-  clip-path:inset(0 0 var(--edition-reveal,0%) 0);
+  transform:translateY(var(--edition-reveal,0%));
   border-bottom:1px solid #bc9a58;
 }
 html #view-dashboard.is-private .lms-topbar :is(.lms-topbar-logo,.lms-topbar-name,.lms-topbar-link,.lms-signout-btn){color:#fff7e4}
@@ -62,3 +63,10 @@ html #view-dashboard.is-private .lms-topbar :is(.news-bell svg,.tips-btn>span){c
 .edition-track .edition-title span{display:block}
 .edition-track :is(.edition-label,.edition-title span,.edition-switch){transform-origin:left top}
 .edition-track .edition-cover.edition-static{position:relative;z-index:1}
+
+.edition-reflection{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(112deg,transparent 35%,#ffe4a32b 44%,#fff5cd9c 49%,#fff9e829 53%,transparent 62%);
+}
+.edition-track .edition-seal{clip-path:circle(46%);will-change:transform}
+.edition-track .edition-title em{will-change:transform}
