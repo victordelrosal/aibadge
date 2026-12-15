@@ -2,9 +2,15 @@
 (() => {
   const box = document.querySelector('#pick-times'), state = document.querySelector('#pick-state');
   if (!box) return;
-  // Darren chose Tue 15 Dec 14:00 by email (14 Dec 2026, 10:56).
-  const BOOKED = 'Tuesday 15 December at 14:00 Dublin time';
+  // Darren chose Tue 15 Dec 14:00 by email (14 Dec 2026, 10:56). If BOOKED is cleared for rescheduling, #first-pick un-hides.
+  const BOOKED = window.DB_SESSION_1_BOOKED !== undefined ? window.DB_SESSION_1_BOOKED : 'Tuesday 15 December 2026, 14:00–15:00 Europe/Dublin';
+  const pickSec = document.querySelector('#first-pick');
+  const schedEl = document.querySelector('#w1SchedText');
   if (BOOKED) {
+    if (schedEl && !(window.DB_SESSION_1_REPLAY && window.DB_SESSION_1_REPLAY.status === 'published')) {
+      schedEl.textContent = 'Scheduled · ' + BOOKED;
+    }
+    if (pickSec) pickSec.hidden = true;
     document.querySelector('#pick-heading').innerHTML = 'Your first session is <em>booked.</em>';
     state.textContent = BOOKED + '. One hour, online, on Microsoft Teams.';
     const TEAMS = 'https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v';
@@ -12,6 +18,7 @@
       '<small>The same link for all eight sessions. It\u2019s also in your calendar invitation and at the top of this page.</small></div>';
     return;
   }
+  if (pickSec) pickSec.hidden = false;
   if (!document.querySelector('#paid-welcome')?.hidden) { document.querySelector('#first-pick').hidden = true; return; }
   const fmt = o => new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', ...o });
   const day = fmt({ weekday: 'short', day: 'numeric', month: 'short' }), time = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });

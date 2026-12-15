@@ -1,0 +1,14 @@
+line,budget_eur,actual_eur,prior_month_eur
+Product sales,420000,452300,410500
+Services revenue,38000,36900,37400
+Cost of goods sold,252000,276100,246900
+Salaries and wages,61000,61400,60800
+Rent,9500,9500,9500
+Marketing,6000,900,5600
+Travel and subsistence,2500,7900,2300
+Professional fees,3000,14750,2900
+IT and software,4200,4350,4180
+Utilities,2800,3950,2600
+Bank charges,400,410,395
+Bad debt expense,1000,-3200,950
+Depreciation,5000,5000,5000
