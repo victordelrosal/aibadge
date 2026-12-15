@@ -1758,6 +1758,10 @@ body.aib-va .fil-top-level,body.aib-va .fil-me,body.aib-va .fil-keep,body.aib-va
 .va:not(.lms-dark .va):not(.va-open){background:rgba(169,118,31,.07);box-shadow:inset 0 0 0 1px rgba(169,118,31,.45)}
 .va:not(.lms-dark .va):not(.va-open) .va-eye{color:#a9761f;filter:none}
 .va:not(.lms-dark .va):not(.va-open) .va-in{color:#0b1220}.va:not(.lms-dark .va):not(.va-open) .va-in::placeholder{color:#5a5040}
+/* Level navbars stay navy in both themes. */
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va:not(.va-open){background:rgba(10,16,36,.72);box-shadow:inset 0 0 0 1px rgba(227,200,120,.65)}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-eye{color:#E3C878}
+html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placeholder{color:#eef2fb;opacity:1}
 @media (max-width:640px){.va{width:38px;padding:0;justify-content:center}.va-eye{position:static}.va-in{position:absolute;inset:0;opacity:0;cursor:pointer}
 .va.va-open{position:fixed;top:10px;left:12px;right:12px;width:auto;z-index:1001;background:#0a1024;padding:0 14px 0 40px;justify-content:flex-start}.va.va-open .va-eye{position:absolute;left:14px}.va.va-open .va-in{position:static;opacity:1}
 .va-list{position:fixed;top:58px;left:12px;right:12px;width:auto}.va-foot{display:none}}
