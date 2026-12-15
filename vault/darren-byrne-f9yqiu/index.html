@@ -470,12 +470,6 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
         </nav>
       </div>
       <div class="intro">
-        <div class="player" id="player">
-          <video id="introVid" src="media/intro.mp4" poster="media/intro-poster.jpg" preload="auto" autoplay muted loop playsinline controlslist="nodownload" aria-label="A short hello from me, walking you through this page"></video>
-          <button class="play" id="playBtn" type="button" aria-label="Play the intro"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-          <button class="snd" id="sndBtn" type="button" aria-label="Turn the sound on and start from the beginning"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Tap for sound</button>
-          <span class="len">1:28 · a hello from me</span>
-        </div>
         <figure class="portrait"><img src="img/darren.jpg" alt="Darren Byrne"><figcaption><small>Prepared for</small><b>Darren Byrne</b><span>by Victor del Rosal, fiveinnolabs</span></figcaption></figure>
       </div>
     </div>
@@ -666,32 +660,6 @@ $('#sheetClose').onclick = closeS; $('#veil').onclick = closeS;
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3600); }
 
-/* intro video */
-const vid = $('#introVid'), pl = $('#player');
-function withSound() { vid.muted = false; vid.loop = false; vid.currentTime = 0; vid.controls = true; pl.classList.add('on', 'sound'); vid.play(); }
-$('#playBtn').addEventListener('click', withSound);
-$('#sndBtn').addEventListener('click', withSound);
-/* muted autoplay: if the browser allows it, the sound pill shows; if not, the big play button stays */
-vid.muted = true;
-const ap = vid.play();
-if (ap && ap.then) ap.then(() => pl.classList.add('auto')).catch(() => {});
-vid.addEventListener('play', () => { if (!vid.muted) pl.classList.add('on'); });
-/* hover: the player grows to the hero's full width (desktop pointers only) */
-const heroWrap = document.querySelector('.hero .wrap');
-function grow() {
-  if (!matchMedia('(hover:hover) and (min-width:861px)').matches) return;
-  pl.style.transform = '';
-  const p = pl.getBoundingClientRect(), w = heroWrap.getBoundingClientRect();
-  const s = Math.min(w.width / p.width, (innerHeight * .9) / p.height);
-  if (s <= 1.02) return;
-  const nh = p.height * s, top = Math.max(16 - p.top, Math.min((p.height - nh) / 2, innerHeight - 16 - p.top - nh));
-  pl.style.setProperty('--inv', 1 / s);
-  pl.style.transform = `translate(${w.left - p.left}px,${top}px) scale(${s})`;
-  pl.classList.add('big');
-}
-function shrink() { pl.style.transform = ''; pl.style.removeProperty('--inv'); pl.classList.remove('big'); }
-pl.addEventListener('mouseenter', grow);
-pl.addEventListener('mouseleave', shrink);
 /* paywall: the second half opens with "read the rest", or once a way to pay is chosen */
 const locked = $('#locked');
 function unlock(scrollTo) { locked.classList.add('open'); try { localStorage.setItem('db-open', '1'); } catch (e) {} if (scrollTo) locked.scrollIntoView({ behavior: 'smooth' }); }
@@ -721,6 +689,6 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="welcome.js?v=held6" defer></script>
 <script src="pick.js?v=4" defer></script>
 <script src="week1.js?v=2" defer></script>
-<script src="session-1-replay.js?v=1" defer></script>
+<script src="session-1-replay.js?v=2" defer></script>
 </body>
 </html>
