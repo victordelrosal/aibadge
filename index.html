@@ -7086,7 +7086,7 @@ try{
     { id: 'your-ai-workspace', moduleId: 'your-ai-workspace', title: 'Your AI Workspace', icon: '🗂️', iconBg: 'rgba(94,200,229,0.12)', level: 'beginner', track: 2, submit: true, durationMinutes: 7, type: 'video', lessonPath: 'tutorials/your-ai-workspace/your-ai-workspace.html' },
     { id: 'your-ai-team', moduleId: 'your-ai-team', title: 'Your AI Team', icon: '👥', iconBg: 'rgba(94,200,229,0.12)', level: 'beginner', track: 2, submit: true, durationMinutes: 19, type: 'video', lessonPath: 'tutorials/your-ai-team/your-ai-team.html' },
     { id: 'your-first-skill', moduleId: 'your-first-skill', title: 'Your First Skill', icon: '🧰', iconBg: 'rgba(255,159,10,0.12)', level: 'beginner', track: 2, submit: true, durationMinutes: 17, type: 'video', lessonPath: 'tutorials/your-first-skill/your-first-skill.html' },
-    { id: 'the-harness', moduleId: 'the-harness', title: 'The Harness', icon: '🐎', iconBg: 'rgba(255,159,10,0.12)', level: 'intermediate', track: 2, durationMinutes: 20, type: 'video', lessonPath: 'tutorials/the-harness/the-harness.html' },
+    { id: 'the-harness', moduleId: 'the-harness', title: 'The Harness', icon: '🐎', iconBg: 'rgba(255,159,10,0.12)', level: 'intermediate', track: 2, submit: true, durationMinutes: 20, type: 'video', lessonPath: 'tutorials/the-harness/the-harness.html' },
     // ----- Level 3: Full Stack with Your Agent (pending until each lesson is recorded) -----
     { id: 'l3-keys', moduleId: 'l3-keys', title: 'Keys to the Agent', icon: '🔑', iconBg: 'rgba(3,10,110,0.10)', track: 3, part: 'Empower your agent', pending: true },
     { id: 'l3-ship', moduleId: 'l3-ship', title: 'Ship It Hands-Free', icon: '🚀', iconBg: 'rgba(3,10,110,0.10)', track: 3, part: 'Empower your agent', pending: true },
@@ -7981,7 +7981,7 @@ try{
       if (typeof saveTutorialCompletion === 'function') { try { await saveTutorialCompletion(user.uid, exerciseId, false); } catch (e) {} }
     } catch (e) { alert('Could not delete: ' + (e.message || 'unknown error')); }
   }
-  [['af', 'ai-foundations'], ['euaa', 'eu-ai-act'], ['tp', 'thinking-partner'], ['yat', 'your-ai-team'], ['ywk', 'your-ai-workspace'], ['yfs', 'your-first-skill']].forEach(function(p) {
+  [['af', 'ai-foundations'], ['euaa', 'eu-ai-act'], ['tp', 'thinking-partner'], ['yat', 'your-ai-team'], ['ywk', 'your-ai-workspace'], ['yfs', 'your-first-skill'], ['hrn', 'the-harness']].forEach(function(p) {
     window['__' + p[0] + 'EditSubmission'] = function() {
       __renderEditing(p[1]);
       var box = __findSubmitBox(p[1]);
@@ -8451,7 +8451,7 @@ document.addEventListener('alpine:init', function () {
         if (k < 1) requestAnimationFrame(step);
       })(t0);
     },
-    title(id) { var m = { 'ai-foundations': 'AI Foundations 101', 'ai-interviews-you': 'AI Interviews You', 'five-innovators': 'The Five Innovators', 'thinking-partner': 'Thinking Partner', 'eu-ai-act': 'The EU AI Act', 'ai-on-terminal': 'AI on the Terminal', 'your-ai-workspace': 'Your AI Workspace', 'your-ai-team': 'Your AI Team', 'your-first-skill': 'Your First Skill' }; return m[id] || id; },
+    title(id) { var m = { 'ai-foundations': 'AI Foundations 101', 'ai-interviews-you': 'AI Interviews You', 'five-innovators': 'The Five Innovators', 'thinking-partner': 'Thinking Partner', 'eu-ai-act': 'The EU AI Act', 'ai-on-terminal': 'AI on the Terminal', 'your-ai-workspace': 'Your AI Workspace', 'your-ai-team': 'Your AI Team', 'your-first-skill': 'Your First Skill', 'the-harness': 'The Harness' }; return m[id] || id; },
     updated() { var u = this.doc && this.doc.updatedAt; var d = u && u.toDate ? u.toDate() : null; return d ? d.toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }) : 'recently'; }
   });
   Alpine.store('testi', {

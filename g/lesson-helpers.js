@@ -253,7 +253,7 @@
       if (typeof saveTutorialCompletion === 'function') { try { await saveTutorialCompletion(user.uid, exerciseId, false); } catch (e) {} }
     } catch (e) { alert('Could not delete: ' + (e.message || 'unknown error')); }
   }
-  [['af', 'ai-foundations'], ['euaa', 'eu-ai-act'], ['tp', 'thinking-partner'], ['yat', 'your-ai-team'], ['ywk', 'your-ai-workspace'], ['yfs', 'your-first-skill']].forEach(function(p) {
+  [['af', 'ai-foundations'], ['euaa', 'eu-ai-act'], ['tp', 'thinking-partner'], ['yat', 'your-ai-team'], ['ywk', 'your-ai-workspace'], ['yfs', 'your-first-skill'], ['hrn', 'the-harness']].forEach(function(p) {
     window['__' + p[0] + 'EditSubmission'] = function() {
       __renderEditing(p[1]);
       var box = __findSubmitBox(p[1]);

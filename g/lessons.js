@@ -15,7 +15,7 @@ var QUEST_LESSONS = [
   ['your-ai-workspace',2,'Your AI Workspace','🗂️','tutorials/your-ai-workspace/your-ai-workspace.html',1],
   ['your-ai-team',2,'Your AI Team','👥','tutorials/your-ai-team/your-ai-team.html',1],
   ['your-first-skill',2,'Your First Skill','🧰','tutorials/your-first-skill/your-first-skill.html',1],
-  ['the-harness',2,'The Harness','🐎','tutorials/the-harness/the-harness.html'],
+  ['the-harness',2,'The Harness','🐎','tutorials/the-harness/the-harness.html',1],
   ['l3-keys',3,'Keys to the Agent','🔑'], ['l3-ship',3,'Ship It Hands-Free','🚀'], ['l3-backend',3,'Your First Backend','🗄️'],
   ['l3-rules',3,'Lock the Doors','🛡️'], ['l3-signin',3,'Sign In with Google','👤'], ['l3-secrets',3,'Secrets Stay Server-Side','🤫'],
   ['l3-build-waitlist',3,'Build: The Waitlist App','🧱'], ['l3-build-chat',3,'Build: Chat with Your Data','💬']
