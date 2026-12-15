@@ -7,9 +7,7 @@
   const pickSec = document.querySelector('#first-pick');
   const schedEl = document.querySelector('#w1SchedText');
   if (BOOKED) {
-    if (schedEl && !(window.DB_SESSION_1_REPLAY && window.DB_SESSION_1_REPLAY.status === 'published')) {
-      schedEl.textContent = 'Scheduled · ' + BOOKED;
-    }
+    // Session 1 was held on 15 Dec 2026; the hero badge now carries the replay link (index.html), so it is no longer rewritten here.
     if (pickSec) pickSec.hidden = true;
     document.querySelector('#pick-heading').innerHTML = 'Your first session is <em>booked.</em>';
     state.textContent = BOOKED + '. One hour, online, on Microsoft Teams.';
