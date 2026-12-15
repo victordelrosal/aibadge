@@ -188,6 +188,31 @@
     if (back) me.focus();
   }
 
+  // Check only the sign-in methods, without fetching badges or opening the card.
+  var notice = document.querySelector('.pbar'), noticeRequest = 0;
+  function showNotice(message) {
+    if (!notice) return;
+    notice.querySelector('button').textContent = message;
+    notice.hidden = !message;
+  }
+  async function checkConnections() {
+    var request = ++noticeRequest;
+    if (!user) return showNotice('Sign in to your account');
+    if (!ways.call) return;
+    try {
+      var data = await ways.call('/identities');
+      if (request !== noticeRequest || !data.methods) return;
+      var google = !!data.methods.google || data.current === 'google';
+      var linkedin = !!data.methods.linkedin || data.current === 'linkedin';
+      if (google && linkedin) return showNotice('');
+      showNotice(google ? 'Connect LinkedIn' :
+        linkedin ? 'Connect Google' : 'Connect Google or LinkedIn to your account.');
+    } catch (e) {
+      // Unknown connection status is not evidence that a provider is missing.
+      if (request === noticeRequest) showNotice('');
+    }
+  }
+
   function mount() {
     slot = document.getElementById('acctSlot'); if (!slot) return false;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -205,7 +230,13 @@
     ways.connectGoogle = function () {
       return user.linkWithPopup(new firebase.auth.GoogleAuthProvider()).then(function () { return user.reload(); });
     };
+    if (notice) notice.querySelector('button').addEventListener('click', function (event) {
+      event.stopPropagation();
+      openCard();
+    });
     ways.addEventListener('fil-ways', function (e) {
+      // A link can change while the account level stays the same.
+      if (user && !ways.failed) checkConnections();
       var l = e.detail && e.detail.level; if (l === level) return; level = l || null;
       var lv = card.querySelector('.db-nm fil-level'); if (lv) lv.setAttribute('level', level || 0);
     });
@@ -261,6 +292,8 @@
     var first = true;
     firebase.auth().onAuthStateChanged(function (u) {
       user = u; via = '';
+      showNotice('');
+      checkConnections();
       if (window.filXp) { if (u) filXp.hello(u.uid); else filXp.reset(); }
       if (u) {
         u.getIdTokenResult().then(function (r) {

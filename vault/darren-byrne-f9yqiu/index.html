@@ -52,6 +52,7 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 
 /* the private bar */
 .pbar{position:relative;z-index:51;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 16px;background:linear-gradient(90deg,#1a1430,#2a2140,#1a1430);border-bottom:1px solid rgba(227,200,120,.25);font:400 13.5px var(--body);color:var(--ink2)}
+.pbar button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
 .pbar b{font:500 10.5px var(--mono);letter-spacing:.18em;color:#1a1400;background:var(--gold);padding:3px 8px;border-radius:5px}
 
 /* top bar: AI Badge nav + the SAIBL progress strip */
@@ -453,7 +454,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
 </head>
 <body>
 <div class="ground" aria-hidden="true"><i class="wash"></i><i class="pat"></i></div>
-<div class="pbar"><b>Private</b><span>Darren’s private link. You can connect LinkedIn or Google whenever you like.</span></div>
+<div class="pbar" hidden><b>Private</b><button type="button" aria-haspopup="dialog"></button></div>
 <nav class="nav edition-vault" aria-label="Sections">
   <div class="edition-cover"><div class="edition-art"></div></div>
   <div class="edition-controls">
@@ -739,7 +740,7 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="fil-firebase.js" defer></script>
 <script src="../../assets/js/linkedin-signin.js?v=4" defer></script>
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
-<script src="db-account.js?v=3" defer></script>
+<script src="db-account.js?v=4" defer></script>
 <script src="setup.js?v=held6" defer></script>
 <script src="welcome.js?v=held6" defer></script>
 <script src="pick.js?v=5" defer></script>
