@@ -58,7 +58,8 @@
             '<div class="w1-os-panel" data-os-panel="win">' +
               '<h4>Windows · PowerShell</h4>' +
               '<p style="margin:0 0 8px">Press the <b>Start</b> key, type <b>PowerShell</b>, and open <b>Windows PowerShell</b>. Run:</p>' +
-              codeBlock('Windows · PowerShell', 'irm https://claude.ai/install.ps1 | iex', true) +
+              codeBlock('Windows · PowerShell', 'winget install Anthropic.ClaudeCode', true) +
+              '<p style="margin:8px 0 0">If asked to accept the source agreements, type <b>Y</b> and press Enter.</p>' +
             '</div>' +
           '</div>' +
           '<p>Once the installer finishes, <b>close and reopen</b> your Terminal or PowerShell window, then check the version:</p>' +
@@ -71,7 +72,7 @@
           '<details class="w1-stuck"><summary>If you get stuck</summary><div class="w1-stuck-body">' +
             '<ul>' +
               '<li><b>Command not found / not recognised:</b> close the Terminal or PowerShell window completely and open a brand-new window so your system reloads its <code>PATH</code>.</li>' +
-              '<li><b>On Windows:</b> make sure you opened <b>PowerShell</b> rather than Command Prompt (<code>cmd</code>), because <code>irm</code> is a PowerShell command.</li>' +
+              '<li><b>On Windows, still not recognised after reopening:</b> launch it directly with <code>&amp; "$env:USERPROFILE\\.local\\bin\\claude.exe"</code>. If that works, the install is fine and only Windows <code>PATH</code> needs a restart or sign-out.</li>' +
               '<li>Official guide: <a href="' + TROUBLESHOOT_URL + '" target="_blank" rel="noopener">Claude Code troubleshooting documentation ↗</a>.</li>' +
             '</ul>' +
           '</div></details>';
