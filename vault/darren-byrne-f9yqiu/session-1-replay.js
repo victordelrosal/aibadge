@@ -96,7 +96,7 @@
     // Update top hero schedule badge to reflect actual session date & available review material
     var schedText = document.getElementById('w1SchedText');
     if (schedText && data.actualDate) {
-      schedText.innerHTML = 'Session 1 held · <b>' + esc(data.actualDate) + '</b> · <a href="#review-s1" style="color:var(--gold)">Review materials ready ↓</a>';
+      schedText.innerHTML = 'Session 1 held · <b>' + esc(data.actualDate) + '</b> · <a href="#review-s1" style="color:var(--gold)">Replay ready ↓</a>';
     }
 
     var hasVideo = Boolean(data.recordingAgreed && data.videoSrc);
