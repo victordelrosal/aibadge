@@ -3,6 +3,12 @@ function dashboardEdition() {
   return {
     darkMode: localStorage.getItem('dashboard-theme') === 'dark',
     editionUid: null,
+    identity: null,
+    get editionInitials() {
+      const account = this.$store.auth;
+      return (this.identity?.name || account.user?.email?.split('@')[0] || '')
+        .split(/[. ]+/).slice(0,2).map(part => part.charAt(0)).join('').toUpperCase();
+    },
     classic: false,
     get editionAvailable() {
       return !!this.editionUid && this.editionUid === this.$store.auth.user?.uid;
@@ -15,12 +21,24 @@ function dashboardEdition() {
     },
     async identify(uid) {
       this.editionUid = null;
+      this.identity = null;
       this.classic = false;
       if (!uid || !window.crypto?.subtle) return;
       const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(uid));
       const key = Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, '0')).join('');
       if (key === '42ae729690fdf7b5218df951db3254eb25c935e0e4ec769db8e0612a35046a77'
-          && uid === this.$store.auth.user?.uid) this.editionUid = uid;
+          && uid === this.$store.auth.user?.uid) {
+        this.editionUid = uid;
+        try {
+          const token = await firebase.auth().currentUser.getIdToken();
+          const response = await fetch('https://aibadge-leo.victordelrosal.workers.dev/edition', {
+            headers: { Authorization: 'Bearer ' + token }, cache: 'no-store'
+          });
+          if (!response.ok) return;
+          const profile = await response.json();
+          if (this.editionUid === uid && this.editionAvailable) this.identity = profile;
+        } catch { /* Keep the original greeting if the private profile is unavailable. */ }
+      }
     }
   };
 }
@@ -60,7 +78,7 @@ function mountEditionDock(art) {
   const bar = track.parentElement.querySelector('.lms-topbar');
   const logo = bar.querySelector('.lms-topbar-logo'), tools = logo.nextElementSibling;
   const plate = art.querySelector('.edition-plate'), seal = art.querySelector('.edition-seal');
-  const name = art.querySelector('em'), button = cover.querySelector('button');
+  const name = art.querySelector('.edition-person'), button = cover.querySelector('button');
   const details = [art.querySelector('.edition-label'), art.querySelector('h1 span'), button];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.max(0, Math.min(1, x));
@@ -92,10 +110,13 @@ function mountEditionDock(art) {
     last = t;
     const brand = logo.getBoundingClientRect(), left = brand.right + 8;
     const right = tools.getBoundingClientRect().left - 8;
-    const gap = right - left, replace = gap < 46, compact = gap < 124;
-    const width = compact ? 44 : Math.min(172, gap);
-    const center = replace ? brand.left + brand.width/2 :
+    const gap = right - left;
+    const compact = gap < 320;
+    const width = Math.min(390, compact ? nav.width-12 : gap);
+    const center = compact ? nav.width/2 :
       Math.max(left + width/2, Math.min(nav.width/2, right - width/2));
+    const dockHeight = compact ? nav.height+48 : nav.height;
+    const middle = compact ? nav.height+22 : nav.height/2;
     // Fit the identity between controls while the artwork fills the entire bar.
     const q = ease(clamp(t / .94)), p = ease(t);
     // The top edge crosses the bar just as the frame reaches both sides.
@@ -104,15 +125,15 @@ function mountEditionDock(art) {
     const rise = clamp((travel-inset)/nav.height);
     const top = reduced.matches && !t ? 0 :
       nav.bottom + inset - travel - (reduced.matches ? 0 : rect.top);
-    const w = rect.width + (width-rect.width)*q;
-    const h = rect.height + (nav.height-rect.height)*p;
+    const h = rect.height + (dockHeight-rect.height)*p;
     const dx = (center - rect.left - width/2)*q;
     const size = seal.offsetWidth;
     const sx = seal.offsetLeft + size/2;
     const nx = name.offsetLeft, ny = name.offsetTop + name.offsetHeight/2;
-    const scale = compact ? .4 : Math.min(21/parseFloat(getComputedStyle(name).fontSize), (width-58)/name.offsetWidth);
+    const scale = Math.min(21/parseFloat(getComputedStyle(name.querySelector('em')).fontSize),
+      (width-56)/name.offsetWidth, 38/name.offsetHeight);
     const fade = 1-ease(clamp(t*2.7));
-    const end = compact ? width/2 : width-24;
+    const end = width-24;
     const tx = (width-44-name.offsetWidth*scale)/2;
     const move = (x,y,k) => `translate(${x}px,${y}px) scale(${k})`;
     cover.classList.toggle('edition-static', reduced.matches && !t);
@@ -122,12 +143,9 @@ function mountEditionDock(art) {
     bar.style.setProperty('--edition-reveal', (-100*rise)+'%');
     plate.style.height = h+'px';
     plate.style.transform = move((nav.left-rect.left)*spread,top,1);
-    const shift = (end-sx)*q;
-    const sealX = compact ? shift + (w/2-sx-shift)*ease(clamp((t-.3)*3)) : shift;
-    seal.style.transform = 'translateY(-50%) '+move(dx+sealX,top+(h-rect.height)/2,1+(42/size-1)*q);
-    name.style.transform = move(dx+(tx-nx)*q,top+(nav.height/2-ny)*p,1+(scale-1)*q);
-    name.style.opacity = compact ? fade : 1;
-    logo.style.opacity = replace ? 1-ease(clamp((t-.53)/.22)) : 1;
+    const sealY = seal.offsetTop;
+    seal.style.transform = 'translateY(-50%) '+move(dx+(end-sx)*q,top+(middle-sealY)*p,1+(40/size-1)*q);
+    name.style.transform = move(dx+(tx-nx)*q,top+(middle-ny)*p,1+(scale-1)*q);
     for (const el of details) {
       el.style.opacity = fade;
       el.style.transform = move(dx,top,1-q);
@@ -160,7 +178,6 @@ function mountEditionDock(art) {
     reduced.removeEventListener('change', resize);
     track.classList.remove('edition-track');
     bar.style.removeProperty('--edition-reveal');
-    logo.style.removeProperty('opacity');
     cover.classList.remove('edition-static');
     for (const key of ['pointer-events','visibility','transform','opacity']) button.style.removeProperty(key);
   };
