@@ -1,0 +1,10 @@
+name = "aibadge-leo"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "ai-badge-2026"
+
+[[kv_namespaces]]
+binding = "LEO"
+id = "e22fa8f2564e411aadfc5c8273583778"
