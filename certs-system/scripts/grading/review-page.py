@@ -8,7 +8,7 @@ B = sys.argv[1].rstrip('/'); OUT = sys.argv[2]
 data = {o['name']: o for o in json.load(open(B + '/review-data.json'))}
 rev = json.load(open(B + '/review.json'))
 BATCH = os.path.basename(B)
-TITLES = {"ai-foundations":"AI Foundations 101","ai-interviews-you":"AI Interviews You","five-innovators":"The Five Innovators","thinking-partner":"Thinking Partner","eu-ai-act":"The EU AI Act","ai-on-terminal":"AI on Terminal (L2)","your-ai-team":"Your AI Team (L2)","your-first-skill":"Your First Skill (L2)","your-ai-workspace":"Your AI Workspace (L2)"}
+TITLES = {"ai-foundations":"AI Foundations 101","ai-interviews-you":"AI Interviews You","five-innovators":"The Five Innovators","thinking-partner":"Thinking Partner","eu-ai-act":"The EU AI Act","ai-on-terminal":"AI on Terminal (L2)","your-ai-team":"Your AI Team (L2)","your-first-skill":"Your First Skill (L2)","the-harness":"The Harness (L2)","your-ai-workspace":"Your AI Workspace (L2)"}
 E = html.escape
 def d(s): return (s or '')[:16].replace('T', ' ') + (' UTC' if s else '')
 REC = {"approve": ("Approve", "ok"), "hold": ("Hold: admin step", "warn"), "resubmit": ("Resubmit", "bad")}
