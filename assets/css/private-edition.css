@@ -128,3 +128,39 @@ html:has(.edition-vault.edition-compact){scroll-padding-top:112px}
   .edition-vault .brand b{display:none}
   .edition-tools{gap:8px}
 }
+
+/* Keep the vault identity beside the controls on phones. The dashboard
+   still uses the animated dock. */
+@media(max-width:720px){
+  .nav.edition-vault,.nav.edition-vault.edition-compact,.edition-vault .edition-controls{height:60px}
+  html:has(.edition-vault.edition-compact),html:has(.edition-vault){scroll-padding-top:72px}
+  .edition-vault .edition-menu{top:66px;max-height:calc(100dvh - 82px)}
+  .edition-vault .edition-plate{height:100%!important}
+  .edition-vault .edition-seal{visibility:hidden}
+  .edition-vault .edition-person{
+    position:absolute;left:52px;top:50%;transform:translateY(-50%)!important;
+    display:grid;grid-template-columns:auto 1fr;gap:2px 9px;min-height:0;
+  }
+  .edition-vault .edition-photo{grid-row:1/3;width:32px;height:32px}
+  .edition-vault .edition-person em{font-size:17px;line-height:1.15;letter-spacing:-.02em}
+  .edition-vault .edition-person small{font-size:10px;letter-spacing:.025em}
+  .edition-vault .edition-person:has(small[hidden]) .edition-photo{grid-row:auto}
+  .nav.edition-vault .tpill{height:40px;padding:0 12px}
+}
+@media(max-width:480px){
+  .edition-vault .edition-tools{gap:6px}
+  .nav.edition-vault .tpill{font-size:0;gap:0;justify-content:center;padding:0;width:40px}
+  .nav.edition-vault .tpill svg{display:block;width:19px;height:19px}
+}
+@media(min-width:400px) and (max-width:480px){
+  .nav.edition-vault .tpill{width:76px}
+  .nav.edition-vault .tpill:after{content:"Teams";font:700 13px Arial,sans-serif;margin-left:5px}
+}
+@media(max-width:374px){
+  .edition-vault .edition-photo{display:none}
+  .edition-vault .edition-person{left:46px;grid-template-columns:auto}
+  .edition-vault .edition-person em{font-size:15px}
+}
+@media(min-width:400px) and (max-width:415px){
+  .edition-vault:not(.admin-arial) .edition-person em{font-size:16px}
+}
