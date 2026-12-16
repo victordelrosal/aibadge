@@ -190,6 +190,9 @@ function mountEditionDock(art, fixedBar = null) {
     const tx = (width-44-name.offsetWidth*scale)/2;
     const move = (x,y,k) => `translate(${x}px,${y}px) scale(${k})`;
     cover.classList.toggle('edition-static', reduced.matches && !t);
+    if (art.classList.contains('earned-art')) {
+      plate.style.setProperty('--open-card', 1 - ease(clamp(t * 2)));
+    }
     plate.style.width = (rect.width + (nav.width-rect.width)*spread)+'px';
     plate.style.borderRadius = (20-13*p)+'px';
     plate.style.setProperty('--frame-radius', (15-12*p)+'px');

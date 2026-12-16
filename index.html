@@ -25,7 +25,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=0123456789%2C&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.8/dist/cdn.min.js"></script>
-<script defer src="assets/js/private-edition.js?v=8"></script>
+<script defer src="assets/js/private-edition.js?v=9"></script>
+<script defer src="assets/js/earned-badges.js?v=1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 <style>[x-cloak]{display:none !important}/* Start-free sheet (26 Oct 2026, Victor: Google, LinkedIn and email "as equal", "quickest sign up experience ... joyful") */
 .sx-veil{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,30,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -1771,6 +1772,7 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
 @media (prefers-reduced-motion:reduce){.va-list,#aib-viewas-bar,.va-row.va-picked::after{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/css/private-edition.css?v=8">
+<link rel="stylesheet" href="assets/css/earned-badges.css?v=1">
 </head>
 <body x-data :class="{ 'admin-arial': $store.auth.isAdmin || !!$store.auth.viewingAs }">
 
@@ -2460,8 +2462,10 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
 
 <!-- ===================== DASHBOARD VIEW ===================== -->
 <div id="view-dashboard" x-show="$store.ui.view === 'dashboard'" x-transition:enter.opacity.duration.200ms style="display:none"
-     x-data="dashboardEdition()" x-effect="identify($store.auth.user?.uid)"
-     :class="{ 'lms-dark': darkMode, 'is-private': personal }">
+     x-data="badgeDashboard()" x-effect="identify($store.auth.user?.uid)"
+     :data-badge="shownLevel || null" @keydown.escape.window="if (trying) finishPreview()"
+     x-init="$watch('$store.ui.view', v => { if (v !== 'dashboard') trying = 0 })"
+     :class="{ 'lms-dark': darkMode, 'is-private': personal || !!shownLevel }">
 
   <!-- Scrolling code background -->
   <div class="lms-bg-pattern"></div>
@@ -2572,23 +2576,40 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
   </header>
   <!-- Dashboard content -->
   <div style="max-width:672px;margin:0 auto;padding:32px 20px;position:relative;z-index:2;">
-    <div class="edition-cover" x-show="editionAvailable" style="display:none">
+    <div class="edition-cover" x-show="editionAvailable || shownLevel" style="display:none">
+      <template x-if="shownLevel">
+        <div class="edition-art" x-data="earnedDock()" x-effect="paintBadge($el, shownLevel, badgeName, trying, $store.auth.firstTime)"></div>
+      </template>
       <template x-if="personal">
         <div class="edition-art" x-data="editionDock()"
              x-effect="paintEdition($el, identity || {name: givenName}, editionInitials, $store.auth.firstTime)"></div>
       </template>
-      <button type="button" class="edition-switch" @click="classic = !classic">
+      <button type="button" class="edition-switch" x-show="editionAvailable && !trying" @click="classic = !classic">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="M10 3V17"/></svg>
         <span x-text="classic ? 'Back to Private Edition' : 'Preview Classic'"></span>
       </button>
     </div>
+    <div class="badge-try" x-show="canTry" x-cloak>
+      <button class="badge-start" x-ref="badgeStart" type="button" x-show="!trying" @click="tryLevel(suggestion)">
+        <span x-text="'How would L' + suggestion + ' look on you?'"></span> <span aria-hidden="true">→</span>
+      </button>
+      <div x-show="trying" x-cloak>
+        <div class="badge-options" role="group" aria-label="Preview a badge">
+          <template x-for="(finish, i) in ['Silver','Pale gold','Ingot','Crystal']" :key="i">
+            <button type="button" :aria-pressed="trying === i+1" @click="tryLevel(i+1)" x-text="'L'+(i+1)+' · '+finish"></button>
+          </template>
+          <button type="button" class="badge-end" @click="finishPreview()">Exit preview</button>
+        </div>
+        <small role="status" x-text="trying ? 'Preview only. ' + (earned ? 'You’ve earned Level '+earned+'.' : 'Your progress stays the same.') : ''"></small>
+      </div>
+    </div>
     <!-- the learner's AI Badge level and XP beside the welcome (2 Oct 2026, Victor: "show XP and badge where appropriate") -->
     <div style="display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;row-gap:6px;margin-bottom:8px;">
-      <h1 x-show="!personal" class="lms-heading" style="margin-bottom:0" x-text="$store.auth.loading ? 'Your Learning' : ('Welcome' + ($store.auth.firstTime ? '' : ' back') + ($store.auth.firstName ? ', ' + $store.auth.firstName : ''))"></h1>
+      <h1 x-show="!personal && !shownLevel" class="lms-heading" style="margin-bottom:0" x-text="$store.auth.loading ? 'Your Learning' : ('Welcome' + ($store.auth.firstTime ? '' : ' back') + ($store.auth.firstName ? ', ' + $store.auth.firstName : ''))"></h1>
       <fil-level mine x-show="$store.auth.user && !$store.auth.loading && !$store.auth.viewingAs" style="zoom:1.18"></fil-level>
       <fil-level x-show="$store.auth.viewingAs" :level="$store.cert.found ? ($store.cert.data.level || 1) : 0" style="zoom:1.18"></fil-level>
     </div>
-    <p x-show="!personal" class="lms-subheading" x-text="$store.auth.loading ? 'Loading...' : ($store.auth.isEnrolled ? 'Continue where you left off.' : '')"></p>
+    <p x-show="!personal && !shownLevel" class="lms-subheading" x-text="$store.auth.loading ? 'Loading...' : ($store.auth.isEnrolled ? 'Continue where you left off.' : '')"></p>
     <!-- Quality Score (2 Dec 2026, Victor: "add a score to each aibadge account based on the quality of submissions";
          rank label only in the top half: "stop there at halfway"). Marking scheme: docs/SCORE-RUBRIC.md -->
     <section class="qs" x-show="$store.qscore.doc && !$store.auth.loading" style="display:none;" x-data="{ open: false }">
@@ -5795,7 +5816,7 @@ try{
     // the safety net for the email: if a mail filter eats it, the badge is still
     // waiting here the next time they sign in.
     Alpine.store('cert', {
-      loading: false, found: false, data: null, dismissed: false,
+      loading: false, found: false, data: null, dismissed: false, owner: null, pendingUid: null,
       init() {
         try { this.dismissed = localStorage.getItem('cert-pill-dismissed') === '1'; } catch(e) {}
       },
@@ -5804,23 +5825,30 @@ try{
         try { localStorage.setItem('cert-pill-dismissed', '1'); } catch(e) {}
       },
       async load() {
-        if (this.loading) return;
+        const uid = Alpine.store('auth').user?.uid;
+        if (!uid || this.pendingUid === uid) return;
+        this.pendingUid = uid;
+        if (this.owner !== uid) { this.found = false; this.data = null; }
         this.loading = true;
         try {
           var u = (window.firebase && firebase.auth().currentUser) || null;
-          if (!u) { this.loading = false; return; }
+          if (!u) return;
           var token = await u.getIdToken();
           var va = Alpine.store('auth').viewingAs;
           var res = await fetch('https://certs.fiveinnolabs.com/api/my' + (va ? '?email=' + encodeURIComponent(Alpine.store('auth').user.email || '-') : ''), { headers: { Authorization: 'Bearer ' + token } });
           if (res.ok) {
             var j = await res.json();
+            if (Alpine.store('auth').user?.uid !== uid) return;
+            this.owner = uid;
             this.found = !!j.found;
             this.data = j.found ? j : null;
             // Level-up celebration in the navbar for the next 3 visits (31 Oct 2026)
             if (this.found && window.lvMaybeCelebrate && !va) window.lvMaybeCelebrate(this.data);
           }
         } catch (e) { /* the dashboard works fine without it */ }
-        this.loading = false;
+        finally {
+          if (this.pendingUid === uid) { this.loading = false; this.pendingUid = null; }
+        }
       }
     });
 
