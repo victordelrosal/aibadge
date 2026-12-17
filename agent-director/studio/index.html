@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Director | AI Badge · January 2027</title>
+<meta name="description" content="Eight weeks live online from January 2027. Direct Claude Code in plain English through the five jobs of building a tool, and finish with a prototype someone else can use. Individual feedback from Victor del Rosal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta property="og:title" content="In 2027, be the AI person.">
+<meta property="og:description" content="AI Badge Agent Director · Eight weeks live online with Victor del Rosal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aibadge.app/agent-director/studio/">
+<meta property="og:image" content="https://aibadge.app/agent-director/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Badge Agent Director">
+<meta name="twitter:image" content="https://aibadge.app/agent-director/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#05060a;--line:#ffffff1f;--text:#ecebe6;--mute:#9ea3b0;--light:#fffdf6;
+--c0:245,206,52;--c1:255,92,34;--c2:47,120,255;--c3:46,200,110;--c4:150,80,225;
+--wrap:min(90vw,1240px);--serif:"Fraunces",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--light);outline-offset:4px;border-radius:6px}
+.wrap{width:var(--wrap);margin:auto}
+.k{font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(38px,5vw,78px);line-height:1.03}
+em{font-style:italic;font-weight:300}
+p{max-width:60ch;color:#c4c7cf}
+body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-6%,2%)}100%{transform:translate(0,0)}}
+
+/* stage canvas + vignette */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 55%,#05060acc 100%)}
+#tags{position:fixed;inset:0;z-index:2;pointer-events:none}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);text-align:center;width:172px;transition:opacity .4s}
+.tag b{display:inline-flex;align-items:center;gap:8px;font:italic 300 22px/1.1 var(--serif);color:#fff;text-shadow:0 2px 18px #000}
+.tag b:before{content:"";width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 14px 2px rgba(var(--c),.9)}
+.tag span{display:block;margin-top:6px;font:400 11.5px/1.45 var(--mono);color:#e4e6ec;text-shadow:0 1px 10px #000,0 0 2px #000;min-height:3em}
+.tag span .cur{display:inline-block;width:.5em;height:1em;background:rgb(var(--c));vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* nav */
+.mast{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .4s}
+.mast.solid{background:#05060ad0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mast nav{width:var(--wrap);margin:auto;height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 16px var(--sans)}
+.brand img{width:30px;height:30px}
+.links{display:flex;gap:28px;align-items:center;font-size:14px}
+.links a{text-decoration:none;color:#c9ccd4}.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:0;cursor:pointer;border-radius:999px;font:600 15px/1 var(--sans);padding:15px 24px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn.light{background:var(--light);color:#07080d;box-shadow:0 0 0 1px #fff,0 0 34px #fff3}
+.btn.light:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff,0 0 54px #fff6}
+.btn.line{border:1px solid #ffffff44;background:#05060a88;color:#fff;backdrop-filter:blur(8px)}
+.btn.line:hover{border-color:#fff}
+.mast .btn{padding:11px 18px;font-size:13.5px}
+
+/* experience overlay */
+.exp{position:relative;z-index:3}
+.scene-hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:104px 0 34px;pointer-events:none}
+.scene-hero .top{width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:6%;align-items:end}.scene-hero .top .k{grid-column:1/-1}.scene-hero .top .lede{justify-self:end;margin:0 0 10px}
+.scene-hero h1{font-size:clamp(40px,5.6vw,88px);line-height:.98;max-width:9.5ch;font-variation-settings:"opsz" 144;text-shadow:0 4px 40px #000}
+.scene-hero .lede{max-width:40ch;font-size:clamp(15px,1.2vw,17px);color:#d4d6dc;text-shadow:0 2px 16px #000;margin:18px 0 0}
+.director{width:min(640px,92vw);margin:0 auto;pointer-events:auto;text-align:center}
+.director label{display:block;margin-bottom:10px;color:#c5c8d0;text-shadow:0 1px 8px #000}
+.pill{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 22px;border-radius:999px;background:#07080fd9;border:1px solid #ffffff38;box-shadow:0 0 0 6px #ffffff07,0 24px 60px #000c,inset 0 1px 0 #ffffff14;backdrop-filter:blur(12px)}
+.pill:focus-within{border-color:#ffffffbb;box-shadow:0 0 0 6px #ffffff10,0 0 60px #ffffff22}
+.pill input{flex:1;min-width:0;background:none;border:0;outline:0;font:400 16.5px var(--sans);color:#fff;padding:10px 0}
+.pill input::placeholder{color:#8a8f9c}
+.pill .btn{padding:13px 20px;font-size:14px;white-space:nowrap}
+.presets{display:flex;gap:8px;justify-content:center;margin-top:12px;align-items:center}
+.presets button{background:#05060a99;border:1px solid #ffffff26;border-radius:999px;padding:7px 13px;font-size:13px;color:#c0c4cd;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}
+.presets button:hover,.presets button[aria-pressed=true]{border-color:#ffffffaa;color:#fff}
+.hint{margin-top:16px;font:500 11px var(--mono);letter-spacing:.18em;color:#9599a6;text-shadow:0 1px 6px #000}
+
+.chapter{min-height:135vh;position:relative;pointer-events:none}
+.card{position:sticky;top:22vh;width:min(420px,88vw);margin-left:max(5vw,calc((100vw - 1240px)/2));pointer-events:auto;padding:30px 30px 26px;border-radius:20px;background:linear-gradient(160deg,#0c0e17ee,#06070cf2);border:1px solid rgba(var(--c),.45);box-shadow:0 40px 90px #000c,0 0 70px rgba(var(--c),.12);backdrop-filter:blur(10px)}
+.chapter.right .card{margin-left:auto;margin-right:max(5vw,calc((100vw - 1240px)/2))}
+.card .n{font:500 11px var(--mono);letter-spacing:.16em;color:rgb(var(--c))}
+.card h2{font:italic 300 clamp(40px,4vw,60px)/1 var(--serif);color:#fff;margin:10px 0 14px}
+.card p{font-size:15.5px;margin:0 0 14px}
+.card .task{border-left:2px solid rgb(var(--c));padding:4px 0 4px 14px;font:400 13.5px/1.5 var(--mono);color:#e8e9ee;margin:18px 0}
+.card .task small{display:block;font-size:10.5px;letter-spacing:.14em;color:#8b90a0;text-transform:uppercase;margin-bottom:4px}
+.card .where{font:400 12px/1.5 var(--mono);color:#9196a4;border-top:1px solid #ffffff14;padding-top:12px;margin-top:4px}
+.lead{margin-top:18px;width:100%;justify-content:space-between;border:1px solid rgba(var(--c),.55);background:rgba(var(--c),.06);color:#fff;border-radius:14px;padding:14px 16px;font:600 14.5px var(--sans);cursor:pointer;display:flex;align-items:center}
+.lead i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1px solid rgba(var(--c),.8);display:grid;place-items:center;font-size:12px}
+.lead[aria-pressed=true]{background:rgb(var(--c));color:#07080d}
+.lead[aria-pressed=true] i{background:#07080d;color:rgb(var(--c));border-color:#07080d}
+.intro{min-height:110vh;pointer-events:none}
+.intro .card{--c:255,253,246;width:min(520px,88vw)}
+.intro h2{font-style:normal;font-size:clamp(34px,3.4vw,52px);line-height:1.05}
+.intro h2 em{font-style:italic}
+.spec{display:flex;gap:6px;margin:18px 0 4px}
+.spec i{flex:1;height:5px;border-radius:5px}
+
+.weeks{min-height:300vh;position:relative;pointer-events:none}
+.weeks .card{--c:255,253,246;width:min(470px,88vw)}
+.weeks ol{list-style:none;padding:0;margin:20px 0 0}
+.weeks li{padding:13px 0 13px 22px;border-left:1px solid #ffffff22;position:relative;opacity:.35;transition:opacity .5s}
+.weeks li:before{content:"";position:absolute;left:-5px;top:20px;width:9px;height:9px;border-radius:50%;background:#3a3f52;transition:all .5s}
+.weeks li.on{opacity:1}.weeks li.on:before{background:#fff;box-shadow:0 0 14px #fff}
+.weeks h3{font:300 22px/1.2 var(--serif);color:#fff;margin:4px 0 6px}
+.weeks li p{font-size:14.5px;margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s}
+.weeks li.on p{max-height:10em;opacity:1}
+
+/* solid page after the stage */
+.solid{position:relative;z-index:4;background:var(--ink)}
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:26px 22px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:300 clamp(22px,2.2vw,30px)/1.15 var(--serif);color:#fff}
+.facts span{font-size:13.5px;color:var(--mute)}
+.proof{padding:90px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:start}
+.proof .box{border:1px solid var(--line);border-radius:18px;padding:30px;background:#ffffff05}
+.proof .box p{margin:10px 0 20px;font-size:15.5px}
+.mapping{font-size:13.5px;color:#868b98}.mapping a{color:#c9ccd4}
+.coach{padding:clamp(80px,9vw,140px) 0;border-top:1px solid var(--line)}
+.coach .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:7%;align-items:center}
+.portrait{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.6;background:#0b0d15;margin:0}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:48% 30%;filter:grayscale(1) contrast(1.25) brightness(.82);transform:scale(1.5);transform-origin:50% 34%}
+.portrait:after{content:"";position:absolute;inset:0;mix-blend-mode:color;background:linear-gradient(90deg,rgb(var(--c0)),rgb(var(--c1)),rgb(var(--c2)),rgb(var(--c3)),rgb(var(--c4)));opacity:.42}
+.portrait:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,#05060ae0)}
+.portrait figcaption{position:absolute;left:24px;bottom:20px;z-index:2;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.coach h2{margin:16px 0 26px}
+blockquote{margin:36px 0 0;padding:26px 0 0;border-top:1px solid var(--line);font:300 clamp(20px,1.8vw,25px)/1.45 var(--serif);color:#fff}
+blockquote cite{display:block;margin-top:14px;font:400 13px var(--sans);font-style:normal;color:var(--mute)}
+.faq{padding:clamp(80px,9vw,140px) 0;border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:7%;align-items:start}
+.faq h2{margin:16px 0 22px}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:400 19px/1.35 var(--serif);color:#fff;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:300 24px/1 var(--sans);color:var(--mute);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:14px 0 0;font-size:15.5px}
+.finale{padding:clamp(100px,12vw,180px) 0 clamp(80px,9vw,120px);text-align:center;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.finale:before{content:"";position:absolute;left:50%;top:0;width:2px;height:42%;transform:translateX(-50%);background:linear-gradient(180deg,#fff0,#fff);box-shadow:0 0 30px 4px #ffffff55}
+.finale:after{content:"";position:absolute;left:50%;top:42%;width:min(70vw,900px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,#0000,rgb(var(--c0)),rgb(var(--c1)),rgb(var(--c2)),rgb(var(--c3)),rgb(var(--c4)),#0000);opacity:.85}
+.finale .wrap{position:relative;z-index:1}
+.finale h2{font-size:clamp(42px,6.2vw,100px);margin:22px auto 24px;max-width:15ch;background:var(--ink);padding:8px 10px}
+#leadSummary{font:300 clamp(19px,1.8vw,24px)/1.4 var(--serif);color:#fff;margin:0 auto 26px;max-width:40ch}
+.finale p{margin:0 auto 30px}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.later{margin-top:26px;font-size:14px;color:var(--mute)}.later a{color:#c9ccd4}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:#80859a}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+
+.nogl #gl,.nogl .vig,.nogl #tags{display:none}
+.nogl .exp{background:radial-gradient(ellipse at 50% 30%,#141a2a,var(--ink) 70%)}
+.nogl .chapter,.nogl .weeks,.nogl .intro{min-height:0;padding:30px 0}
+.nogl .card{position:relative;top:0}
+
+#loader{position:fixed;inset:0;z-index:80;background:var(--ink);display:grid;place-items:center;transition:opacity .8s}
+#loader i{width:2px;height:90px;background:linear-gradient(#fff0,#fff);box-shadow:0 0 20px #fff;animation:drop 1.1s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(.1);transform-origin:top}50%{transform:scaleY(1)}100%{transform:scaleY(.1);transform-origin:bottom}}
+#loader.gone{opacity:0;pointer-events:none}
+
+@media(max-width:860px){
+  .links a:not(.btn){display:none}
+  .mast nav{height:58px}
+  .scene-hero{padding:84px 0 22px}
+  .scene-hero .top{display:block}.scene-hero .top .lede{margin:12px 0 0;max-width:none}
+  .scene-hero h1{font-size:clamp(36px,10.5vw,52px)}
+  .scene-hero .lede{font-size:14.5px;max-width:34ch}
+  .presets{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-4vw;padding:0 4vw}.presets::-webkit-scrollbar{display:none}
+  .presets button{font-size:12px;padding:7px 11px}
+  .pill{padding-left:16px}.pill .btn{padding:12px 14px}
+  .tag{width:92px}.tag b{font-size:14px;gap:5px}.tag b:before{width:6px;height:6px}.tag span{display:none}
+  .card,.chapter.right .card{position:sticky;top:auto;bottom:16px;margin:0 auto;width:92vw;padding:22px 20px 18px}
+  .chapter{display:flex;align-items:flex-end;padding-bottom:4vh}
+  .intro,.weeks{display:flex;align-items:flex-end;padding-bottom:4vh}
+  .card h2{font-size:38px;margin:6px 0 10px}
+  .card p{font-size:14.5px}
+  .weeks .card{bottom:12px}
+  .weeks li{padding:9px 0 9px 18px}.weeks h3{font-size:18px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .facts div{padding:20px 14px;border-left:0;border-top:1px solid var(--line)}
+  .facts div:nth-child(-n+2){border-top:0}.facts div:nth-child(odd){padding-left:0}
+  .proof,.coach .wrap,.faq .wrap{grid-template-columns:1fr;gap:30px}
+  .finale:after{width:92vw}
+}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div>
+
+<header class="mast" id="mast"><nav>
+  <a class="brand" href="https://aibadge.app/"><img src="../mark.webp" alt=""> AI Badge</a>
+  <div class="links"><a href="#floor">The five stations</a><a href="#weeks">Eight weeks</a><a href="#questions">Questions</a><a class="btn light" href="https://aibadge.app/">Start Level 1 free</a></div>
+</nav></header>
+
+<main>
+<div class="exp" id="exp">
+  <section class="scene-hero" data-cam="0" id="top">
+    <div class="top">
+      <span class="k">AI Badge · Agent Director · Cohort 0</span>
+      <h1 style="margin-top:14px">In 2027, be the <em>AI person.</em></h1>
+      <p class="lede">Eight weeks of live sessions from January 2027. Take the director’s chair, direct Claude Code in plain English and build a prototype someone else can use, with individual feedback from Victor del Rosal.</p>
+    </div>
+    <form class="director" id="source" autocomplete="off">
+      <label class="k" for="idea">You’re in the director’s chair. What should the studio build?</label>
+      <div class="pill"><input id="idea" maxlength="90" placeholder="A dugout display my coach can read in full sun"><button class="btn light" type="submit">Direct it</button></div>
+      <div class="presets" id="presets" aria-label="Example ideas"></div>
+    </form>
+  </section>
+
+  <section class="intro" data-cam="1" id="floor">
+    <div class="card">
+      <span class="k">The five innovators</span>
+      <h2 style="margin:12px 0 14px">Every project needs <em>five kinds of work.</em></h2>
+      <p>Research, design, making, promotion and management. The jobs overlap, and an agent can help with each one. In Agent Director the exercises take you through all five, so you know how every part is done.</p>
+      <p>Then you specialise in one or two: design if that is what pulls you, or the research, or the code itself. Walk the floor and mark the ones you’d lead.</p>
+      <div class="spec"><i style="background:rgb(var(--c0))"></i><i style="background:rgb(var(--c1))"></i><i style="background:rgb(var(--c2))"></i><i style="background:rgb(var(--c3))"></i><i style="background:rgb(var(--c4))"></i></div>
+    </div>
+  </section>
+  <div id="chapters"></div>
+
+  <section class="weeks" data-cam="7" id="weeks">
+    <div class="card">
+      <span class="k">Weeks 1 to 8</span>
+      <h2 style="font-size:clamp(32px,3vw,46px);margin:12px 0 6px">Eight weeks to build <em>something of your own.</em></h2>
+      <ol id="weekList">
+        <li class="on"><span class="k">Weeks 1 to 3 · Level 2</span><h3>Put an agent to work on your laptop.</h3><p>We set up Claude Code together. Describe a small job in plain English and inspect what changes on your computer. Decide which files the agent can use and where it has to wait for you.</p></li>
+        <li><span class="k">Weeks 4 to 7 · Level 3</span><h3>Build the first version. Change your mind.</h3><p>Choose one person who could use your idea. Break the job into steps and direct the agent through a first version with sample data. Bring the awkward bits to the live sessions for individual feedback.</p></li>
+        <li><span class="k">Week 8 · Handover</span><h3>Let go of the mouse.</h3><p>Ask someone else to use your prototype. Watch where they hesitate, check the result against an answer you know, fix what fails and show the group. Your project is the basis for the new Level 3 certificate.</p></li>
+      </ol>
+    </div>
+  </section>
+  <div style="height:60vh" data-cam="8" aria-hidden="true"></div>
+</div>
+
+<div class="solid" id="solid">
+  <div class="facts"><div class="wrap">
+    <div><b>8 weeks</b><span>Live online, recorded</span></div>
+    <div><b>January 2027</b><span>Starts the third week</span></div>
+    <div><b>Levels 2 + 3</b><span>Project and certificates</span></div>
+    <div><b>Individual feedback</b><span>From Victor del Rosal</span></div>
+  </div></div>
+  <div class="wrap proof">
+    <div class="box"><span class="k">Instructor demo · A hiring decision</span><p>Try the credential checker from build 06. Imagine a candidate lists Level 2 on a CV. Open my example badge, check the signature status and compare the level on the badge with the claim. Would you accept it as evidence of Level 2?</p><a class="btn line" href="https://certs.fiveinnolabs.com/y5u85" target="_blank" rel="noopener">Verify Victor’s badge ↗</a></div>
+    <p class="mapping">fiveinnolabs independently maps AI Badge to DigComp 3.0, the OECD/EC AI Literacy Framework, UNESCO’s AI competency frameworks, EU AI Act Article 4, SFIA 9 and the Alan Turing Institute’s AI skills framework. These mappings carry no endorsement or accreditation from those organisations. <a href="https://aibadge.app/#frameworks">See the mappings ↗</a></p>
+  </div>
+
+  <section class="coach"><div class="wrap">
+    <figure class="portrait"><img src="../host.webp" alt="Victor del Rosal on a live session" loading="lazy"><figcaption>Victor del Rosal</figcaption></figure>
+    <div>
+      <span class="k">Your instructor</span>
+      <h2>When you get stuck, <em>show me.</em></h2>
+      <p>You can follow a tutorial perfectly and still have no idea why your own project broke. That is when I want you to share your screen. We look at what you asked the agent to do and find the smallest test that tells us where it went wrong.</p>
+      <p>I’m Victor del Rosal. I teach AI for Business at the National College of Ireland and wrote HUMANLIKE: The AI Transformation and Disruption.</p>
+      <blockquote>“Victor has delivered a couple of courses for me at Workhuman. He did such a good job for our team that we brought him in to speak to our engineering team.”<cite>Mark Greville · VP Engineering, Workhuman · on earlier training with Victor</cite></blockquote>
+    </div>
+  </div></section>
+
+  <section class="faq" id="questions"><div class="wrap">
+    <div><span class="k">Before you join</span><h2>Start with the <em>free part.</em></h2><p>Try Level 1 over a few evenings. If you enjoy making things on your own, keep going. Join the cohort if you want a weekly deadline and someone to work through your project with you.</p></div>
+    <div>
+      <details><summary>What’s free and what costs money?</summary><p>Level 1 is free, including the certificate. Agent Director is a paid eight-week cohort. Request a place and I’ll send the fee and dates before you decide. Your paid Claude subscription is separate.</p></details>
+      <details><summary>Do I need to know how to code?</summary><p>You can start in plain English. You’ll get comfortable using a terminal and learn how to check the files Claude Code creates. If you already code, bring a project where you want to delegate more of the implementation.</p></details>
+      <details><summary>How do I get Level 1 in time?</summary><p>Sign in at <a href="https://aibadge.app/">AI Badge</a>. The first three lessons open immediately. Request full access, complete the exercises and request your certificate. There’s under two hours of video plus time for the work. Allow up to 72 hours for review and leave room for revisions before Friday 15 January 2027.</p></details>
+      <details><summary>What equipment will I need?</summary><p>Bring your own laptop with administrator access and a paid Claude plan that includes Claude Code. Check you can install software before the first session.</p></details>
+      <details><summary>When do we meet? What if I miss a week?</summary><p>We start in the third week of January 2027 and meet online once a week for eight weeks. Sessions are recorded so you can catch up. I’ll confirm the evening and time before you commit.</p></details>
+      <details><summary>Can I use a project from work?</summary><p>Yes. Start with fictional or public data. Keep client files, credentials and confidential material out of your prototype and screen shares. Check your organisation’s rules before connecting any work system.</p></details>
+      <details><summary>Does a request guarantee a seat?</summary><p>I’ll confirm availability by email. A request involves no payment and leaves you free to decide once you have the details.</p></details>
+    </div>
+  </div></section>
+
+  <section class="finale" id="joinnow"><div class="wrap">
+    <span class="k">AI Badge Agent Director · Cohort 0</span>
+    <h2>What would you like to <em>show someone</em> in March?</h2>
+    <p id="leadSummary" hidden></p>
+    <p>Earn your free Level 1 certificate by Friday 15 January 2027.</p>
+    <div class="ctas">
+      <a class="btn light" href="https://aibadge.app/">Start Level 1 free →</a>
+      <a class="btn line" href="mailto:victor@fiveinnolabs.com?subject=AD%20%7C%20Cohort%200&amp;body=">Already have Level 1? Request your place</a>
+    </div>
+    <p class="later"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Start+free+AI+Badge+Level+1&amp;dates=20270104T090000Z/20270104T093000Z&amp;details=Finish+by+15+January+2027.+https%3A%2F%2Faibadge.app%2F" target="_blank" rel="noopener">Set a New Year calendar reminder</a> · Questions? <a href="mailto:victor@fiveinnolabs.com?subject=Agent%20Director">victor@fiveinnolabs.com</a></p>
+  </div></section>
+  <footer><div class="wrap"><a href="https://aibadge.app/">AI Badge by fiveinnolabs</a><a href="#top">Back to top ↑</a></div></footer>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = innerWidth < 860;
+const COLS = [[245,206,52],[255,92,34],[47,120,255],[46,200,110],[150,80,225]];
+const HEX = COLS.map(c => new THREE.Color(`rgb(${c.join(',')})`));
+const FN = [
+  {n:'01',name:'Researcher',short:'Research',does:'Finds out what people need and what already exists, before anything gets built. The agent reads, searches and summarises. You decide what counts as evidence.',where:'Weeks 4 to 7 · choose one person who could use it'},
+  {n:'02',name:'Designer',short:'Design',does:'Decides how it looks, what goes first and how it feels to use. The agent sketches options in seconds. You choose and cut.',where:'Weeks 4 to 7 · the first version'},
+  {n:'03',name:'Maker',short:'Make',does:'Builds it by directing Claude Code in plain English and checking every file it changes. The agent types. You read what it did.',where:'Weeks 1 to 7 · Claude Code on your laptop'},
+  {n:'04',name:'Promoter',short:'Promote',does:'Puts it in front of the people it was made for and watches what they do. The agent drafts the words. You pick the person.',where:'Week 8 · someone else uses it'},
+  {n:'05',name:'Manager',short:'Manage',does:'Breaks the job into steps, sets what the agent may touch and decides what waits. This is the director’s own station.',where:'Weeks 1 to 8 · the plan and the limits'}
+];
+const PRESETS = {
+  'A dugout display my coach can read in full sun':['Ask the coach what they need to see between pitches.','Huge numbers, high contrast, nothing to tap mid-inning.','Claude Code builds it with last season’s scores as sample data.','Mount it at Saturday’s game and watch where eyes go.','Score and count first. Stats wait for version two.'],
+  'A family quiz where the children write the questions':['Ask the children what makes a question fun to answer.','Big buttons and a scoreboard a seven-year-old can read.','Build it so each child adds questions from a tablet.','Run the first round at Sunday dinner.','One quiz night by the end of January. Prizes later.'],
+  'A quote checker for my small business':['Pull ten old quotes and list the mistakes that cost you.','One page: paste a quote, see what is missing in red.','Claude Code checks each price against your rate card.','Ask your bookkeeper to try it on a real quote.','Catch the three costliest errors first. Branding waits.'],
+  'A checker for the AI badge on a CV':['Ask two hiring managers how they check a claimed credential.','Paste a link, get a clear yes, no or cannot tell.','Build it to read the badge signature and the level.','Show one recruiter and time how long it takes them.','Verification first. Bulk upload can wait.']
+};
+const SHORT = ['Dugout display','Family quiz','Quote checker','Badge checker'];
+function tasksFor(idea){
+  const hit = Object.keys(PRESETS).find(k => k.toLowerCase() === idea.trim().toLowerCase().replace(/\.$/,''));
+  if (hit) return PRESETS[hit];
+  let x = idea.trim().replace(/[.!?]+$/,''); x = x.charAt(0).toLowerCase() + x.slice(1);
+  const ref = x.length > 36 ? 'it' : '“' + x + '”';
+  return [`Find three people who would use ${ref}. Ask what they do today.`,'Sketch the first screen they see, then cut half of it.','Have Claude Code build version one with sample data.','Put it in front of one real person and watch them use it.','Set the week 8 deadline. Decide what waits for version two.'];
+}
+let currentIdea = 'A dugout display my coach can read in full sun';
+let tasks = tasksFor(currentIdea);
+
+/* ---------------- DOM: chapters, presets, tags ---------------- */
+const chaptersEl = document.getElementById('chapters');
+FN.forEach((f,i) => {
+  const s = document.createElement('section'); s.className = 'chapter' + (i % 2 ? ' right' : ''); s.dataset.cam = String(i + 2); s.style.setProperty('--c', COLS[i].join(','));
+  s.innerHTML = `<div class="card"><span class="n">${f.n} · STATION · ${f.short.toUpperCase()}</span><h2>${f.name}</h2><p>${f.does}</p><div class="task"><small>First task for your idea</small><span class="tt"></span></div><div class="where">${f.where}</div><button class="lead" type="button" aria-pressed="false" data-i="${i}">I’d lead this one <i aria-hidden="true">✓</i></button></div>`;
+  chaptersEl.appendChild(s);
+});
+const presetsEl = document.getElementById('presets');
+Object.keys(PRESETS).forEach((p,k) => { const b = document.createElement('button'); b.type='button'; b.textContent = SHORT[k]; b.dataset.idea = p; b.title = p; b.onclick = () => { idea.value = p; direct(p); }; presetsEl.appendChild(b); });
+const tagsEl = document.getElementById('tags');
+const tagEls = FN.map((f,i) => { const d = document.createElement('div'); d.className = 'tag'; d.style.setProperty('--c', COLS[i].join(',')); d.innerHTML = `<b>${MOBILE ? f.short : f.name}</b><span></span>`; tagsEl.appendChild(d); return d; });
+const idea = document.getElementById('idea');
+function fillChapterTasks(){ document.querySelectorAll('.chapter .tt').forEach((el,i) => el.textContent = tasks[i]); }
+fillChapterTasks();
+
+let led = [];
+const VERB = ['the research','the design','the making','the promotion','the managing'];
+document.querySelectorAll('.lead').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.i;
+  led = led.includes(i) ? led.filter(x => x !== i) : [...led, i].slice(-2);
+  document.querySelectorAll('.lead').forEach(x => x.setAttribute('aria-pressed', led.includes(+x.dataset.i)));
+  const s = document.getElementById('leadSummary');
+  if (!led.length) { s.hidden = true; return; }
+  const sorted = [...led].sort(); s.hidden = false;
+  s.innerHTML = `You marked <em>${sorted.map(j => VERB[j]).join(' and ')}</em> as yours to lead. You would still direct the other ${sorted.length === 1 ? 'four' : 'three'}.`;
+}));
+
+/* ---------------- renderer ---------------- */
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:!MOBILE, powerPreference:'high-performance'}); }
+catch (e) { document.documentElement.classList.add('nogl'); document.getElementById('loader').classList.add('gone'); }
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#05060a');
+scene.fog = new THREE.FogExp2('#05060a', MOBILE ? .03 : .034);
+const camera = new THREE.PerspectiveCamera(MOBILE ? 58 : 40, innerWidth/innerHeight, .1, 120);
+
+const ROUGH = (c, r=.5, m=0) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m});
+const STAGE_C = new THREE.Vector3(0, 0, 1.2);
+const R = 6.3;
+const ANG = [-58,-29,0,29,58].map(a => a * Math.PI/180);
+const SPOS = ANG.map(a => new THREE.Vector3(STAGE_C.x + R*Math.sin(a), 0, STAGE_C.z - R*Math.cos(a)));
+const DESK = new THREE.Vector3(0, 0, 6.2);
+const PRISM_P = new THREE.Vector3(0, 1.55, STAGE_C.z);
+
+function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData = {c, g, draw}; return t; }
+function redraw(t, draw){ const {c, g} = t.userData; g.clearRect(0,0,c.width,c.height); draw(g, c.width, c.height); t.needsUpdate = true; }
+function wrapText(g, text, x, y, maxW, lh){ const words = text.split(' '); let line = ''; for (const w of words) { const test = line ? line + ' ' + w : w; if (g.measureText(test).width > maxW && line) { g.fillText(line, x, y); line = w; y += lh; } else line = test; } g.fillText(line, x, y); return y; }
+
+let beams = [], upBeam, whiteBeam, prismMesh, prismMat, agents = [], rings = [], spots = [], weekTiles = [], screenTex, screenMat, slateTex, dust;
+const S = { white:0, out:[0,0,0,0,0], flash:0, weeks:0, up:0, screen:0, tagsOn:1 };
+
+let composer, bloom;
+if (renderer) build();
+
+function build(){
+  renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = !MOBILE; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .28;
+
+  // floor with soundstage grid
+  const floorMat = new THREE.ShaderMaterial({
+    uniforms:{uFog:{value:new THREE.Color('#05060a')}},
+    vertexShader:`varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader:`varying vec3 vW; uniform vec3 uFog;
+      void main(){ vec2 g = abs(fract(vW.xz*.5)-.5)/fwidth(vW.xz*.5); float line = 1.-min(min(g.x,g.y),1.);
+        float d = length(vW.xz-vec2(0.,1.5)); float pool = exp(-d*d*.018);
+        vec3 base = vec3(.018,.02,.03)*(.55+pool*1.4) + vec3(.09,.1,.13)*line*pool*.5;
+        gl_FragColor = vec4(base,1.); }`
+  });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80,80), floorMat); floor.rotation.x = -Math.PI/2; scene.add(floor);
+  // shadow catcher
+  const sc = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.ShadowMaterial({opacity:.45})); sc.rotation.x = -Math.PI/2; sc.position.y = .002; sc.receiveShadow = true; scene.add(sc);
+
+  // cyclorama
+  const cyc = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 14, 64, 1, true, Math.PI*.5, Math.PI), new THREE.ShaderMaterial({ side:THREE.BackSide, fog:false,
+    vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader:`varying vec2 vUv; void main(){ float h = vUv.y; vec3 c = mix(vec3(.03,.035,.06), vec3(.008,.01,.016), smoothstep(.0,.7,h)); float glow = exp(-pow((vUv.x-.5)*3.2,2.))*exp(-pow((h-.18)*5.,2.))*.12; gl_FragColor = vec4(c + vec3(.35,.4,.6)*glow, 1.); }` }));
+  cyc.position.set(0, 6.5, 1.2); cyc.rotation.y = Math.PI; scene.add(cyc);
+
+  // light rig overhead
+  const truss = new THREE.Group();
+  const tm = ROUGH('#15171f', .6, .6);
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(R, .06, 8, 80, Math.PI*.78), tm); arc.rotation.x = Math.PI/2; arc.rotation.z = Math.PI*1.11; arc.position.set(0, 6.4, STAGE_C.z); truss.add(arc);
+  scene.add(truss);
+
+  scene.add(new THREE.HemisphereLight(0x5466aa, 0x050505, .35));
+  const key = new THREE.DirectionalLight(0xe8ecff, .55); key.position.set(-4, 10, 8); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left:-10, right:10, top:10, bottom:-10}); key.shadow.bias = -.0004; scene.add(key);
+
+  // stations
+  SPOS.forEach((p,i) => {
+    const col = HEX[i];
+    const g = new THREE.Group(); g.position.copy(p);
+    const facing = Math.atan2(DESK.x - p.x, DESK.z - p.z); g.rotation.y = facing;
+    const plat = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.45, .16, 64), ROUGH('#0d0f16', .35, .4)); plat.position.y = .08; plat.receiveShadow = true; g.add(plat);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, .018, 8, 96), new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(2.2)})); ring.rotation.x = Math.PI/2; ring.position.y = .165; g.add(ring); rings.push(ring);
+    const prop = makeProp(i, col); prop.position.set(0, .16, -.55); g.add(prop);
+    const ag = makeAgent(col, i); ag.group.position.set(i < 2 ? -.5 : i > 2 ? .5 : -.55, .16, .35); g.add(ag.group); agents.push(ag);
+    scene.add(g);
+    const sp = new THREE.SpotLight(col, 30, 11, .42, .7, 1.6); sp.position.set(p.x*1.04, 6.2, p.z + .6); sp.target.position.set(p.x, 0, p.z); scene.add(sp, sp.target); spots.push(sp);
+    // fixture glow on the rig
+  });
+
+  // director's desk, chair and slate
+  const desk = new THREE.Group(); desk.position.copy(DESK);
+  const top = new THREE.Mesh(new RoundedBoxGeometry(2.6, .1, 1.1, 3, .04), ROUGH('#1b1410', .55, .1)); top.position.y = .92; top.castShadow = top.receiveShadow = true; desk.add(top);
+  [[-1.15,-.45],[1.15,-.45],[-1.15,.45],[1.15,.45]].forEach(([x,z]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.9,10), ROUGH('#0c0c0e',.4,.7)); l.position.set(x,.45,z); desk.add(l); });
+  slateTex = canvasTex(1024, 512, drawSlate);
+  const slate = new THREE.Mesh(new RoundedBoxGeometry(1.35, .03, .72, 2, .015), [ROUGH('#0b0c10',.3,.4),ROUGH('#0b0c10',.3,.4),new THREE.MeshBasicMaterial({map:slateTex, toneMapped:false}),ROUGH('#0b0c10',.3,.4),ROUGH('#0b0c10',.3,.4),ROUGH('#0b0c10',.3,.4)]);
+  slate.position.set(0, .985, -.05); slate.rotation.x = -.42; desk.add(slate);
+  const lampA = new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.5,8), ROUGH('#222',.3,.8)); lampA.position.set(.95,1.2,-.25); desk.add(lampA);
+  // chair
+  const chair = new THREE.Group(); chair.position.set(0, 0, 1.25);
+  const cw = ROUGH('#2a1d14', .6), cloth = canvasTex(512, 160, (g,w,h) => { g.fillStyle = '#16161c'; g.fillRect(0,0,w,h); g.fillStyle = '#e9e4d6'; g.font = '600 64px Geist, sans-serif'; g.textAlign = 'center'; g.letterSpacing = '18px'; g.fillText('DIRECTOR', w/2+9, h/2+22); });
+  const back = new THREE.Mesh(new THREE.BoxGeometry(1.0, .34, .03), [cw,cw,cw,cw,new THREE.MeshStandardMaterial({map:cloth, roughness:.9}),new THREE.MeshStandardMaterial({map:cloth, roughness:.9})]); back.position.set(0, 1.42, .18); chair.add(back);
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(1.0, .05, .6), ROUGH('#16161c', .9)); seat.position.set(0, .82, 0); chair.add(seat);
+  [[-.5,1],[.5,1]].forEach(([x]) => { const a = new THREE.Mesh(new THREE.BoxGeometry(.05,1.62,.05), cw); a.position.set(x,.81,.18); chair.add(a); const b2 = new THREE.Mesh(new THREE.BoxGeometry(.05,.85,.05), cw); b2.position.set(x,.42,-.26); chair.add(b2); const arm = new THREE.Mesh(new THREE.BoxGeometry(.06,.05,.62), cw); arm.position.set(x,1.08,-.04); chair.add(arm); });
+  chair.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  desk.add(chair);
+  scene.add(desk);
+  const deskLight = new THREE.PointLight(0xfff2dc, 3.2, 4, 2); deskLight.position.set(.7, 1.5, DESK.z - .2); scene.add(deskLight);
+
+  // prism on a plinth
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(.24, .3, 1.0, 48), ROUGH('#0e1018', .25, .6)); plinth.position.set(PRISM_P.x, .5, PRISM_P.z); plinth.castShadow = true; scene.add(plinth);
+  const sh = new THREE.Shape(); const ph = .9, ps = ph*1.16; sh.moveTo(0, ph/2); sh.lineTo(-ps/2, -ph/2); sh.lineTo(ps/2, -ph/2); sh.closePath();
+  const pg = new THREE.ExtrudeGeometry(sh, {depth:.55, bevelEnabled:true, bevelThickness:.02, bevelSize:.015, bevelSegments:3}); pg.translate(0, 0, -.275);
+  prismMat = new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:.02, transmission:1, thickness:.6, ior:1.52, dispersion:5, iridescence:.6, clearcoat:1, envMapIntensity:3, emissive:new THREE.Color(1,1,1), emissiveIntensity:0});
+  prismMesh = new THREE.Mesh(pg, prismMat); prismMesh.position.copy(PRISM_P).add(new THREE.Vector3(0,.03,0)); prismMesh.castShadow = true; scene.add(prismMesh);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(pg, 25), new THREE.LineBasicMaterial({color:0xffffff, transparent:true, opacity:.55})); prismMesh.add(edges);
+
+  // beams
+  const slateP = new THREE.Vector3(0, 1.05, DESK.z - .1);
+  whiteBeam = makeBeam(slateP, PRISM_P.clone().add(new THREE.Vector3(0,.05,.1)), new THREE.Color(1,.98,.93), .028);
+  SPOS.forEach((p,i) => { const anchor = new THREE.Vector3(p.x, .3, p.z); beams.push(makeBeam(PRISM_P.clone(), anchor, HEX[i], .026)); });
+  // the finished prototype: a floating screen above the stage
+  screenTex = canvasTex(1280, 720, drawScreen);
+  screenMat = new THREE.MeshBasicMaterial({map:screenTex, toneMapped:false, transparent:true, opacity:0});
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.36), screenMat); screen.position.set(0, 4.45, STAGE_C.z - 2.8); scene.add(screen);
+  const frame = new THREE.Mesh(new THREE.PlaneGeometry(4.36, 2.52), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0, toneMapped:false})); frame.position.copy(screen.position).add(new THREE.Vector3(0,0,-.01)); scene.add(frame); screenMat.userData.frame = frame;
+  upBeam = makeBeam(PRISM_P.clone().add(new THREE.Vector3(0,.4,0)), screen.position.clone().add(new THREE.Vector3(0,-1.18,.02)), new THREE.Color(1,1,1), .03);
+
+  // eight week tiles on the floor, desk to prism
+  for (let w = 0; w < 8; w++) {
+    const t = w/7; const x = -2.6 + t*5.2; const z = DESK.z - 2.15 - Math.sin(t*Math.PI)*.35;
+    const tex = canvasTex(256, 256, (g,W,H) => { g.fillStyle = '#fff'; g.font = '500 92px Geist Mono, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('W' + (w+1), W/2, H/2); });
+    const m = new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:.15, toneMapped:false, color:new THREE.Color(1,1,1)});
+    const tile = new THREE.Mesh(new THREE.PlaneGeometry(.42, .42), m); tile.rotation.x = -Math.PI/2; tile.position.set(x, .012, z); scene.add(tile);
+    const base = new THREE.Mesh(new THREE.RingGeometry(.25, .27, 48), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.15, toneMapped:false})); base.rotation.x = -Math.PI/2; base.position.set(x, .011, z); scene.add(base);
+    weekTiles.push({m, base:base.material});
+  }
+
+  // dust in the light
+  const N = MOBILE ? 380 : 900, pos = new Float32Array(N*3);
+  for (let i=0;i<N;i++){ pos[i*3] = (Math.random()-.5)*16; pos[i*3+1] = Math.random()*6.5; pos[i*3+2] = (Math.random()-.5)*12 + 1; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  dust = new THREE.Points(dg, new THREE.PointsMaterial({color:0xcfd8ff, size:.018, transparent:true, opacity:.55, depthWrite:false, blending:THREE.AdditiveBlending}));
+  scene.add(dust);
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), MOBILE ? .5 : .62, .5, .82);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+}
+
+function drawSlate(g, w, h){
+  const grd = g.createLinearGradient(0,0,0,h); grd.addColorStop(0,'#0d1020'); grd.addColorStop(1,'#05060c'); g.fillStyle = grd; g.fillRect(0,0,w,h);
+  g.strokeStyle = '#ffffff30'; g.lineWidth = 3; g.strokeRect(18,18,w-36,h-36);
+  g.fillStyle = '#9aa0b4'; g.font = '500 30px Geist Mono, monospace'; g.fillText('SCENE 01 · TAKE 1 · DIRECTOR', 52, 84);
+  g.fillStyle = '#ffffff'; g.shadowColor = '#ffffff'; g.shadowBlur = 18; g.font = 'italic 300 64px Fraunces, Georgia, serif';
+  wrapText(g, currentIdea, 52, 190, w - 104, 76); g.shadowBlur = 0;
+  const cs = COLS; cs.forEach((c,i) => { g.fillStyle = `rgb(${c})`; g.fillRect(52 + i*(w-104)/5, h - 70, (w-104)/5 - 8, 10); });
+}
+function drawScreen(g, w, h){
+  g.fillStyle = '#0a0d16'; g.fillRect(0,0,w,h);
+  const i = Object.keys(PRESETS).indexOf(Object.keys(PRESETS).find(k => k === currentIdea));
+  g.fillStyle = '#7d8498'; g.font = '500 26px Geist Mono, monospace'; g.fillText('PROTOTYPE · VERSION 1 · IN SOMEONE ELSE’S HANDS', 60, 70);
+  if (i === 0) {
+    g.fillStyle = '#ffffff'; g.font = '700 220px Geist, sans-serif'; g.fillText('4', 150, 400); g.fillText('2', 860, 400);
+    g.font = '600 46px Geist, sans-serif'; g.fillStyle = '#f5ce34'; g.fillText('HOME', 150, 470); g.fillStyle = '#2f78ff'; g.fillText('AWAY', 860, 470);
+    g.fillStyle = '#ffffff'; g.font = '600 64px Geist, sans-serif'; g.fillText('INN 6 ▲   B 2  S 1  O 2', 260, 620);
+  } else if (i === 1) {
+    g.fillStyle = '#fff'; g.font = 'italic 300 70px Fraunces, serif'; g.fillText('Which planet has the most moons?', 60, 210);
+    g.font = '500 20px Geist Mono, monospace'; g.fillStyle = '#9aa0b4'; g.fillText('QUESTION 4 · WRITTEN BY MAYA, AGE 9', 60, 260);
+    ['Saturn','Earth','Mars','Jupiter'].forEach((a,k) => { g.fillStyle = `rgb(${COLS[k]})`; g.fillRect(60 + (k%2)*590, 320 + Math.floor(k/2)*170, 560, 140); g.fillStyle = '#07080d'; g.font = '700 54px Geist, sans-serif'; g.fillText(a, 100 + (k%2)*590, 410 + Math.floor(k/2)*170); });
+  } else if (i === 2) {
+    g.fillStyle = '#fff'; g.font = 'italic 300 64px Fraunces, serif'; g.fillText('Quote #2318 · Kitchen refit', 60, 190);
+    [['Labour, 3 days','€1,140','#2ec86e'],['Worktop, oak','€860','#2ec86e'],['Waste removal','missing','#ff5c22'],['VAT 13.5%','€270','#2ec86e'],['Callout fee','below rate card','#ff5c22']].forEach((r,k) => { g.font = '500 40px Geist, sans-serif'; g.fillStyle = '#d6d9e2'; g.fillText(r[0], 60, 290 + k*80); g.fillStyle = r[2]; g.textAlign = 'right'; g.fillText(r[1], w - 60, 290 + k*80); g.textAlign = 'left'; });
+  } else if (i === 3) {
+    g.fillStyle = '#2ec86e'; g.font = '700 150px Geist, sans-serif'; g.fillText('✓ Verified', 60, 330);
+    g.fillStyle = '#fff'; g.font = '500 50px Geist, sans-serif'; g.fillText('AI Badge · Level 2 · Agent Operator', 60, 440);
+    g.fillStyle = '#9aa0b4'; g.font = '500 32px Geist Mono, monospace'; g.fillText('Signature valid · Level matches the CV claim', 60, 520);
+  } else {
+    g.fillStyle = '#fff'; g.font = 'italic 300 76px Fraunces, serif'; wrapText(g, currentIdea, 60, 220, w - 120, 90);
+    g.fillStyle = '#9aa0b4'; g.font = '500 30px Geist Mono, monospace'; g.fillText('Version 1 · sample data · tested by one real person', 60, h - 150);
+  }
+  COLS.forEach((c,k) => { g.fillStyle = `rgb(${c})`; g.fillRect(60 + k*(w-120)/5, h - 70, (w-120)/5 - 10, 10); });
+}
+
+function makeBeam(a, b, color, r){
+  const len = a.distanceTo(b);
+  const geo = new THREE.CylinderGeometry(r, r, 1, 24, 1, true); geo.translate(0, .5, 0); geo.rotateX(Math.PI/2);
+  const mk = (rad, core, int) => new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, toneMapped:false,
+    uniforms:{uColor:{value:color.clone()}, uProg:{value:0}, uTime:{value:0}, uInt:{value:int}, uCore:{value:core}, uLen:{value:len}},
+    vertexShader:`varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:`varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform vec3 uColor; uniform float uProg,uTime,uInt,uCore,uLen;
+      float h(float n){return fract(sin(n)*43758.5453);} float ns(float x){float i=floor(x),f=fract(x);return mix(h(i),h(i+1.),f*f*(3.-2.*f));}
+      void main(){ float along = vUv.y; float facing = pow(abs(dot(vN,vV)), uCore);
+        float mask = 1. - smoothstep(uProg-.02, uProg, along);
+        float tip = exp(-pow((along-uProg)*uLen*3.,2.)) * step(.002,uProg) * (1.-step(.995,uProg));
+        float flow = .75 + .25*ns(along*uLen*3. - uTime*3.);
+        vec3 c = (uColor*facing*flow + vec3(1.)*pow(facing,6.)*.5 + uColor*tip*2.5) * mask * uInt;
+        gl_FragColor = vec4(c, 1.); }` });
+  const g = new THREE.Group();
+  const outer = new THREE.Mesh(geo, mk(r, 1.6, 1.1)); outer.scale.set(2.4, 2.4, 1);
+  const inner = new THREE.Mesh(geo, mk(r, 3.0, 2.2)); inner.scale.set(.9, .9, 1);
+  g.add(outer, inner); g.position.copy(a); g.lookAt(b); g.scale.z = len;
+  scene.add(g);
+  return { g, mats:[outer.material, inner.material], set(p){ this.mats.forEach(m => m.uniforms.uProg.value = p); }, time(t){ this.mats.forEach(m => m.uniforms.uTime.value = t); } };
+}
+
+function makeAgent(col, i){
+  const group = new THREE.Group();
+  const shell = new THREE.MeshPhysicalMaterial({color:'#c9cdd6', roughness:.36, metalness:.05, clearcoat:1, clearcoatRoughness:.15});
+  const dark = new THREE.MeshPhysicalMaterial({color:'#07080c', roughness:.08, metalness:.4, clearcoat:1});
+  const glow = new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(2.4), toneMapped:false});
+  const float = new THREE.Group(); group.add(float);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.24, .38, 8, 24), shell); body.position.y = .78; float.add(body);
+  const chest = new THREE.Mesh(new THREE.CircleGeometry(.055, 24), glow); chest.position.set(0, .86, .238); float.add(chest);
+  const head = new THREE.Group(); head.position.y = 1.34; float.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(.23, 32, 24), shell); head.add(skull);
+  const visor = new THREE.Mesh(new THREE.SphereGeometry(.2, 32, 16, -Math.PI*.42, Math.PI*.84, Math.PI*.3, Math.PI*.36), dark); visor.scale.set(1.04,1,1.08); head.add(visor);
+  [-.065,.065].forEach(x => { const e = new THREE.Mesh(new THREE.CapsuleGeometry(.022, .03, 4, 10), glow); e.rotation.z = Math.PI/2; e.position.set(x, .01, .205); head.add(e); });
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.14,6), dark); ant.position.set(.1,.25,0); head.add(ant);
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(.025, 12, 8), glow); tip.position.set(.1,.33,0); head.add(tip);
+  const arms = [-1,1].map(s => { const piv = new THREE.Group(); piv.position.set(.3*s, 1.0, 0); const a = new THREE.Mesh(new THREE.CapsuleGeometry(.06, .3, 6, 12), shell); a.position.y = -.2; piv.add(a); const hand = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), shell); hand.position.y = -.4; piv.add(hand); piv.rotation.z = .12*s; float.add(piv); return piv; });
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(.26, 32), new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(1.6), transparent:true, opacity:.55, toneMapped:false, depthWrite:false})); pad.rotation.x = -Math.PI/2; pad.position.y = .02; group.add(pad);
+  group.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return { group, float, head, arms, i, phase: i*1.3 };
+}
+
+function makeProp(i, col){
+  const g = new THREE.Group();
+  const wood = ROUGH('#2b1f17', .6), metal = ROUGH('#1d2029', .35, .7), paper = ROUGH('#e8e2d2', .9);
+  const em = (c, k=1.8) => new THREE.MeshBasicMaterial({color:c.clone().multiplyScalar(k), toneMapped:false});
+  if (i === 0) { // Researcher: books and a globe
+    const bc = ['#3a4a6b','#6b3a2e','#d8c9a8','#2e5a46','#7a6a3a','#40304f'];
+    for (let k=0;k<7;k++){ const b = new THREE.Mesh(new THREE.BoxGeometry(.62 - (k%3)*.06, .09, .44), ROUGH(bc[k%6], .8)); b.position.set(-.35 + (k%2)*.03, .05 + k*.092, .05); b.rotation.y = (k%3-.5)*.18; g.add(b); }
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(.03,.12,.7,12), metal); stand.position.set(.5,.35,0); g.add(stand);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 16), new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(1.6), wireframe:true, transparent:true, opacity:.75, toneMapped:false})); globe.position.set(.5,.95,0); g.add(globe); g.userData.spin = globe;
+    const core = new THREE.Mesh(new THREE.SphereGeometry(.27, 24, 16), ROUGH('#0d1120', .3, .3)); core.position.copy(globe.position); g.add(core);
+  } else if (i === 1) { // Designer: easel and swatches
+    const legs = [[-.3,.0,.1,-.08],[.3,0,.1,.08],[0,0,-.35,0]];
+    legs.forEach(([x,y,z,r]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.04, 1.8, .04), wood); l.position.set(x, .88, z); l.rotation.z = r; if (z < 0) l.rotation.x = -.22; g.add(l); });
+    const tex = canvasTex(512, 640, (c,w,h) => { c.fillStyle = '#f2efe6'; c.fillRect(0,0,w,h); c.strokeStyle = '#1d2333'; c.lineWidth = 6; c.strokeRect(150,60,212,420); c.fillStyle = '#1d2333'; c.fillRect(170,90,172,90); c.fillStyle = '#ff5c22'; c.fillRect(170,200,172,40); c.fillStyle = '#c9ccd6'; for (let k=0;k<5;k++) c.fillRect(170,260+k*36,(k%2?120:172),18); COLS.forEach((cc,k) => { c.fillStyle = `rgb(${cc})`; c.beginPath(); c.arc(80 + k*88, 570, 30, 0, 7); c.fill(); }); });
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(.82, 1.02), new THREE.MeshStandardMaterial({map:tex, roughness:.85})); board.position.set(0, 1.25, .12); board.rotation.x = -.08; g.add(board);
+  } else if (i === 2) { // Maker: workbench, laptop, monitor
+    const bench = new THREE.Mesh(new RoundedBoxGeometry(1.5, .07, .7, 2, .02), wood); bench.position.set(.15,.82,0); bench.castShadow = true; g.add(bench);
+    [[-.5,-.3],[.8,-.3],[-.5,.3],[.8,.3]].forEach(([x,z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.05,.8,.05), metal); l.position.set(x,.4,z); g.add(l); });
+    const code = canvasTex(800, 500, (c,w,h) => { c.fillStyle = '#0a0c14'; c.fillRect(0,0,w,h); c.font = '500 26px Geist Mono, monospace'; const L = [['$ claude','#fff'],['> build version one with sample data','#2f78ff'],['  ✓ created index.html','#2ec86e'],['  ✓ created data/scores.json','#2ec86e'],['  ? may I edit settings.js','#f5ce34'],['> yes, only that file','#2f78ff'],['  ✓ edited settings.js','#2ec86e'],['  running tests… 6 passed','#9aa0b4']]; L.forEach((l,k) => { c.fillStyle = l[1]; c.fillText(l[0], 34, 60 + k*52); }); });
+    const mon = new THREE.Mesh(new THREE.PlaneGeometry(.95, .6), new THREE.MeshBasicMaterial({map:code, toneMapped:false})); mon.position.set(.35, 1.25, -.18); g.add(mon);
+    const monB = new THREE.Mesh(new THREE.BoxGeometry(1.0, .65, .04), metal); monB.position.set(.35, 1.25, -.205); g.add(monB);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(.06, .28, .06), metal); st.position.set(.35, .98, -.2); g.add(st);
+    const lb = new THREE.Mesh(new THREE.BoxGeometry(.5, .025, .34), metal); lb.position.set(-.25, .87, .12); g.add(lb);
+    const ls = new THREE.Mesh(new THREE.PlaneGeometry(.5, .32), new THREE.MeshBasicMaterial({map:code, toneMapped:false})); ls.position.set(-.25, 1.02, -.04); ls.rotation.x = -.25; g.add(ls);
+  } else if (i === 3) { // Promoter: podium, megaphone, poster
+    const pod = new THREE.Mesh(new THREE.CylinderGeometry(.55,.6,.35,40), ROUGH('#12141c', .3, .5)); pod.position.set(-.2,.18,0); g.add(pod);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.56,.012,8,64), em(col, 2)); rim.rotation.x = Math.PI/2; rim.position.set(-.2,.36,0); g.add(rim);
+    const mega = new THREE.Mesh(new THREE.CylinderGeometry(.06, .22, .5, 24, 1, true), new THREE.MeshStandardMaterial({color:'#f0f0f0', roughness:.35, side:THREE.DoubleSide})); mega.position.set(-.2, .62, .05); mega.rotation.z = -1.1; g.add(mega);
+    const poster = canvasTex(400, 560, (c,w,h) => { c.fillStyle = '#0d1a12'; c.fillRect(0,0,w,h); c.fillStyle = '#2ec86e'; c.font = '700 64px Geist, sans-serif'; c.fillText('TRY IT', 40, 120); c.fillText('SATURDAY', 40, 190); c.fillStyle = '#fff'; c.font = 'italic 300 40px Fraunces, serif'; c.fillText('Five minutes.', 40, 300); c.fillText('Tell us what', 40, 350); c.fillText('confused you.', 40, 400); });
+    const pst = new THREE.Mesh(new THREE.PlaneGeometry(.6, .84), new THREE.MeshStandardMaterial({map:poster, roughness:.8, emissive:new THREE.Color(1,1,1), emissiveMap:poster, emissiveIntensity:.25})); pst.position.set(.55, 1.15, -.1); g.add(pst);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.6,8), metal); pole.position.set(.55, .8, -.13); g.add(pole);
+  } else { // Manager: task board and clock
+    const tex = canvasTex(900, 600, (c,w,h) => { c.fillStyle = '#efece4'; c.fillRect(0,0,w,h); c.fillStyle = '#1d2333'; c.font = '600 34px Geist, sans-serif'; ['TO DO','DOING','DONE'].forEach((t,k) => c.fillText(t, 40 + k*300, 60)); c.fillStyle = '#c9c4b8'; [1,2].forEach(k => c.fillRect(k*300 - 6, 20, 3, h - 40)); const cards = [[0,0,'#f5ce34'],[0,1,'#ff5c22'],[0,2,'#c9ccd6'],[1,0,'#2f78ff'],[1,1,'#9650e1'],[2,0,'#2ec86e'],[2,1,'#2ec86e'],[2,2,'#2ec86e']]; cards.forEach(([x,y,cc]) => { c.fillStyle = cc; c.fillRect(40 + x*300, 100 + y*150, 230, 120); c.fillStyle = '#00000033'; c.fillRect(60 + x*300, 130 + y*150, 150, 12); c.fillRect(60 + x*300, 160 + y*150, 100, 12); }); });
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.35, .9), new THREE.MeshStandardMaterial({map:tex, roughness:.85})); board.position.set(0, 1.35, 0); g.add(board);
+    const bb = new THREE.Mesh(new THREE.BoxGeometry(1.42, .97, .04), metal); bb.position.set(0, 1.35, -.025); g.add(bb);
+    [-.6,.6].forEach(x => { const l = new THREE.Mesh(new THREE.BoxGeometry(.04, .9, .04), metal); l.position.set(x, .45, -.02); g.add(l); });
+    const clock = new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.04,32), new THREE.MeshStandardMaterial({color:'#f4f1ea', roughness:.6})); clock.rotation.x = Math.PI/2; clock.position.set(.52, 2.0, 0); g.add(clock);
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(.012, .12, .01), em(col, 2.5)); hand.position.set(.52, 2.0, .03); hand.geometry.translate(0,.05,0); g.add(hand); g.userData.hand = hand;
+  }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}
+
+/* ---------------- camera keyframes ---------------- */
+const K = [];
+function keyframes(){
+  K.length = 0;
+  const m = MOBILE ? 1.32 : 1;
+  K.push({p:new THREE.Vector3(0, MOBILE ? 7.4 : 4.0, DESK.z + (MOBILE ? 12.2 : 6.8)), t:new THREE.Vector3(0, MOBILE ? 3.3 : 2.35, STAGE_C.z - .6)});           // 0 hero, behind the chair
+  K.push({p:new THREE.Vector3(MOBILE ? 0 : -1.2, 8.6*m, DESK.z + 5.4*m), t:new THREE.Vector3(MOBILE ? 0 : -3.2, .2, STAGE_C.z - 1.0)});              // 1 overview
+  SPOS.forEach((p,i) => {                                                                                              // 2..6 stations
+    const toDesk = new THREE.Vector3(DESK.x - p.x, 0, DESK.z - p.z).normalize();
+    const side = new THREE.Vector3(toDesk.z, 0, -toDesk.x).multiplyScalar(i % 2 ? -1 : 1);
+    const pos = p.clone().add(toDesk.clone().multiplyScalar(MOBILE ? 4.6 : 3.3)).add(new THREE.Vector3(0, MOBILE ? 3.3 : 3.0, 0)).add(side.clone().multiplyScalar(MOBILE ? 0 : -.4));
+    const tgt = p.clone().add(new THREE.Vector3(0, MOBILE ? -.15 : .75, 0)).add(side.clone().multiplyScalar(MOBILE ? 0 : -1.3));
+    K.push({p:pos, t:tgt});
+  });
+  K.push({p:new THREE.Vector3(MOBILE ? 0 : -1.4, 9.4*m, DESK.z + 6.2*m), t:new THREE.Vector3(MOBILE ? 0 : -3.6, .9, STAGE_C.z - 1.2)});             // 7 weeks, overhead
+  K.push({p:new THREE.Vector3(0, 3.2, DESK.z + 3.4*m), t:new THREE.Vector3(0, 3.3, STAGE_C.z - 2.8)});               // 8 the prototype screen
+}
+keyframes();
+
+let anchors = [];
+function measure(){
+  anchors = [...document.querySelectorAll('[data-cam]')].map(el => ({k:+el.dataset.cam, y:el.getBoundingClientRect().top + scrollY}));
+  anchors.sort((a,b) => a.y - b.y);
+  weeksEl = document.getElementById('weeks'); solidY = document.getElementById('solid').getBoundingClientRect().top + scrollY;
+}
+let weeksEl, solidY = 1e9;
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2;
+const camP = new THREE.Vector3(), camT = new THREE.Vector3(), curP = new THREE.Vector3(), curT = new THREE.Vector3();
+let firstCam = true, mouse = {x:0, y:0};
+addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth - .5; mouse.y = e.clientY/innerHeight - .5; }, {passive:true});
+function cameraFromScroll(){
+  const y = scrollY;
+  let idx = 0; for (let i = 0; i < anchors.length; i++) if (y >= anchors[i].y - 1) idx = i;
+  const a = anchors[idx], b = anchors[Math.min(idx + 1, anchors.length - 1)];
+  const span = Math.max(1, b.y - a.y); let t = a === b ? 0 : Math.min(1, Math.max(0, (y - a.y)/span));
+  // hold on each station for the first half of its section
+  const hold = a.k >= 2 && a.k <= 6 ? .45 : a.k === 7 ? .75 : .1;
+  t = ease(Math.min(1, Math.max(0, (t - hold)/(1 - hold))));
+  camP.lerpVectors(K[a.k].p, K[b.k].p, t); camT.lerpVectors(K[a.k].t, K[b.k].t, t);
+  return {k:a.k, t};
+}
+
+/* ---------------- labels ---------------- */
+const v3 = new THREE.Vector3();
+function placeTags(stage){
+  SPOS.forEach((p,i) => {
+    v3.set(p.x, 2.15, p.z).project(camera);
+    const el = tagEls[i];
+    const x = (v3.x*.5 + .5)*innerWidth, y = (-v3.y*.5 + .5)*innerHeight;
+    el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
+    el.style.opacity = (v3.z < 1 && stage <= 1.2 ? Math.max(0, 1 - stage) : 0) * S.tagsOn;
+  });
+}
+
+/* ---------------- the direct sequence ---------------- */
+let seq;
+function typeInto(el, text){ return new Promise(res => { el.textContent = ''; if (RM) { el.textContent = text; return res(); } const cur = document.createElement('span'); cur.className = 'cur'; let i = 0; (function step(){ el.textContent = text.slice(0, ++i); el.appendChild(cur); if (i < text.length) setTimeout(step, 16 + Math.random()*20); else { setTimeout(() => cur.remove(), 900); res(); } })(); }); }
+function direct(text){
+  text = (text || idea.value || idea.placeholder).trim(); if (!text) return;
+  currentIdea = text; tasks = tasksFor(text); fillChapterTasks();
+  [...presetsEl.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.idea === text));
+  if (!renderer) return;
+  redraw(slateTex, drawSlate); redraw(screenTex, drawScreen);
+  tagEls.forEach(t => t.querySelector('span').textContent = '');
+  if (seq) seq.kill();
+  if (RM) { S.white = 1; S.out = [1,1,1,1,1]; tagEls.forEach((t,i) => t.querySelector('span').textContent = tasks[i]); return; }
+  seq = gsap.timeline();
+  seq.to(S.out, {0:0,1:0,2:0,3:0,4:0, duration:.35, ease:'power2.in'}, 0).to(S, {white:0, duration:.3}, 0)
+     .to(S, {white:1, duration:1.0, ease:'power2.inOut'}, .4)
+     .to(S, {flash:1, duration:.15}, 1.35).to(S, {flash:0, duration:1.1, ease:'power2.out'}, 1.5);
+  FN.forEach((_,i) => {
+    seq.to(S.out, {[i]:1, duration:1.1, ease:'power3.out'}, 1.45 + i*.1)
+       .add(() => { agents[i].wave = 1.6; typeInto(tagEls[i].querySelector('span'), tasks[i]); }, 2.2 + i*.1);
+  });
+}
+document.getElementById('source').addEventListener('submit', e => { e.preventDefault(); direct(); });
+
+/* ---------------- loop ---------------- */
+const clock = new THREE.Clock();
+let lastWeeksStep = -1;
+function frame(){
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const st = cameraFromScroll();
+  const stage = st.k + st.t;
+  if (firstCam) { curP.copy(camP); curT.copy(camT); firstCam = false; }
+  curP.lerp(camP, RM ? 1 : .085); curT.lerp(camT, RM ? 1 : .085);
+  camera.position.copy(curP).add(new THREE.Vector3(mouse.x*.35, -mouse.y*.2, 0));
+  camera.lookAt(curT);
+
+  // weeks progress
+  let wp = 0;
+  if (weeksEl) { const r = weeksEl.getBoundingClientRect(); wp = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); }
+  if (stage >= 7 || stage < 6.9) S.weeks = stage >= 7 ? wp : 0;
+  const wpk = S.weeks; const lit = wpk <= 0 ? 0 : wpk < .34 ? 1 + Math.floor(wpk/.34*3) : wpk < .7 ? 4 + Math.floor((wpk-.34)/.36*4) : 8;
+  weekTiles.forEach((w,k) => { const on = k < lit ? 1 : 0; w.m.opacity += ((on ? .95 : .15) - w.m.opacity)*.12; w.base.opacity += ((on ? .9 : .15) - w.base.opacity)*.12; });
+  const step = S.weeks < .34 ? 0 : S.weeks < .7 ? 1 : 2;
+  if (step !== lastWeeksStep) { document.querySelectorAll('#weekList li').forEach((li,j) => li.classList.toggle('on', j === step)); lastWeeksStep = step; }
+  const conv = Math.min(1, Math.max(0, (S.weeks - .72)/.2));
+  S.up = Math.max(conv, stage >= 8 ? 1 : 0); S.screen = Math.min(1, Math.max(0, (S.weeks - .85)/.12)) || (stage >= 8 ? 1 : 0);
+
+  whiteBeam.set(S.white); whiteBeam.time(t); whiteBeam.mats[0].uniforms.uInt.value = stage > .5 ? .7 : 1.1;
+  beams.forEach((b,i) => { b.set(S.out[i]); b.time(t); const lead = led.includes(i); b.mats[0].uniforms.uInt.value = (lead ? 1.8 : 1.25) * (1 - conv*.55); });
+  upBeam.set(S.up); upBeam.time(t);
+  screenMat.opacity += (S.screen - screenMat.opacity)*.08; screenMat.userData.frame.material.opacity = screenMat.opacity*.35;
+  prismMat.emissiveIntensity = S.flash*1.4 + conv*.25;
+  if (!RM) { prismMesh.rotation.y = Math.sin(t*.4)*.35 + .2; }
+
+  agents.forEach((a,i) => {
+    const lead = led.includes(i);
+    a.float.position.y = RM ? 0 : Math.sin(t*1.6 + a.phase)*.05 + .06;
+    a.head.rotation.y = RM ? 0 : Math.sin(t*.7 + a.phase)*.35;
+    a.head.rotation.x = Math.sin(t*.9 + a.phase)*.06;
+    if (a.wave > 0) a.wave -= dt;
+    const w = Math.max(0, a.wave || 0);
+    a.arms[1].rotation.z = -.12 - (w > 0 ? 2.3 + Math.sin(t*12)*.35 : (lead ? 2.6 + Math.sin(t*6)*.25 : Math.sin(t*1.2 + a.phase)*.15));
+    a.arms[0].rotation.x = RM ? 0 : (i === 2 ? -.9 + Math.sin(t*9)*.15 : Math.sin(t*1.1 + a.phase)*.12);
+    rings[i].material.color.copy(HEX[i]).multiplyScalar(lead ? 4 : 2.2);
+    spots[i].intensity += ((lead ? 62 : 30) - spots[i].intensity)*.08;
+  });
+  scene.traverse(o => { if (o.userData.spin) o.userData.spin.rotation.y = t*.3; if (o.userData.hand) o.userData.hand.rotation.z = -t*.8; });
+  if (!RM) dust.rotation.y = t*.01;
+  placeTags(stage);
+
+  const covered = solidY - scrollY < 0;
+  if (!covered) composer.render();
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- scroll + boot ---------------- */
+let lenis;
+gsap.ticker.lagSmoothing(0);
+if (!RM && window.Lenis) { lenis = new Lenis({lerp:.09, smoothWheel:true}); const raf = time => { lenis.raf(time); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = document.querySelector(a.getAttribute('href')); if (el) { e.preventDefault(); lenis.scrollTo(el); } })); }
+const mast = document.getElementById('mast');
+addEventListener('scroll', () => mast.classList.toggle('solid', scrollY > solidY - 80), {passive:true});
+addEventListener('resize', () => { if (!renderer) return; camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); measure(); });
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  measure();
+  if (!renderer) return;
+  redraw(slateTex, drawSlate); redraw(screenTex, drawScreen);
+  requestAnimationFrame(frame);
+  setTimeout(() => document.getElementById('loader').classList.add('gone'), 250);
+  setTimeout(() => direct(idea.placeholder), RM ? 0 : 1300);
+  setTimeout(measure, 1500);
+});
+</script>
+</body>
+</html>
