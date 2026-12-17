@@ -36,7 +36,14 @@ function badgeDashboard() {
   });
   dashboard.tryLevel = function(level) {
     if (!this.canTry || ![1,2,3,4].includes(level)) return;
+    const action = this.trying ? 'select' : 'open';
     this.trying = level;
+    const auth = this.$store.auth;
+    if (!auth.viewingAs && auth.user?.uid && window.db && window.firebase?.auth().currentUser?.uid === auth.user.uid) {
+      db.collection('badge_preview_clicks').add({
+        uid:auth.user.uid, level, action, at:firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(e => console.warn('Preview click unavailable', e.code));
+    }
     this.$nextTick(() => {
       document.querySelector('#view-dashboard .badge-options [aria-pressed=true]')?.focus({preventScroll:true});
       const header = document.querySelector('#view-dashboard .lms-topbar');

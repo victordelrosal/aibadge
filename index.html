@@ -26,7 +26,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=0123456789%2C&display=swap" rel="stylesheet">
 <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.8/dist/cdn.min.js"></script>
 <script defer src="assets/js/private-edition.js?v=9"></script>
-<script defer src="assets/js/earned-badges.js?v=1"></script>
+<script defer src="assets/js/earned-badges.js?v=2"></script>
+<script defer src="assets/js/badge-preview-report.js?v=1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 <style>[x-cloak]{display:none !important}/* Start-free sheet (26 Oct 2026, Victor: Google, LinkedIn and email "as equal", "quickest sign up experience ... joyful") */
 .sx-veil{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,30,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -4148,6 +4149,53 @@ html[data-lvl]:not([data-lvl="0"]) #view-dashboard .lms-topbar .va-in::placehold
         <div class="amx-kpi-split" x-show="credStats"><span class="amx-pip amx-pip-1" x-text="'L1 ' + badgeHolders(1)"></span><span class="amx-pip amx-pip-2" x-text="'L2 ' + badgeHolders(2)"></span></div>
       </div>
     </div>
+
+    <template x-if="$store.ui.view === 'admin' && $store.auth.isAdmin && !$store.auth.viewingAs">
+      <section class="amx-card" id="badge-preview-report" x-data="badgePreviewReport()" x-effect="report = summarize(users)" style="font-family:Arial,sans-serif">
+        <div class="amx-card-head">
+          <h2 class="amx-card-title">Badge previews</h2>
+          <span class="amx-card-sub">Dublin time · Tracking since 17 Dec 2026</span>
+        </div>
+        <div class="amx-controls">
+          <input class="amx-search" type="search" aria-label="Search preview activity" placeholder="Name, student ID or email" x-model.debounce.180ms="query">
+          <select class="amx-select" aria-label="Preview level" x-model="level">
+            <option value="">All levels</option><option value="1">L1 · Silver</option><option value="2">L2 · Pale gold</option><option value="3">L3 · Ingot</option><option value="4">L4 · Crystal</option>
+          </select>
+          <select class="amx-select" aria-label="Preview period" x-model="period">
+            <option value="">All time</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option>
+          </select>
+          <select class="amx-select" aria-label="Sort previews" x-model="sortBy">
+            <option value="latest">Latest first</option><option value="count">Most clicks</option>
+          </select>
+        </div>
+        <div role="status" x-show="status" x-text="status"></div>
+        <div x-show="!status">
+          <div class="amx-kpis" style="grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px">
+            <template x-for="(label,i) in ['People','Clicks','Opens','L1 clicks','L2 clicks','L3 clicks','L4 clicks']" :key="label">
+              <div class="amx-kpi"><div class="amx-kpi-val" x-text="report.totals[i]"></div><div class="amx-kpi-lab" x-text="label"></div></div>
+            </template>
+          </div>
+          <p style="font-size:13px;margin:0 0 10px">Clicks include opening a preview and pressing a level button. View As is excluded. Select a learner to see each click.</p>
+          <div class="amx-scroll" style="max-height:410px">
+            <p x-show="!report.rows.length" x-text="events.length ? 'No clicks match these filters.' : 'No preview clicks yet.'"></p>
+            <template x-for="person in report.rows" :key="person.uid">
+              <details style="border-top:1px solid #8794ab55;padding:10px 0;font-size:14px">
+                <summary style="cursor:pointer">
+                  <strong x-text="person.name"></strong>
+                  <span x-text="person.email" style="overflow-wrap:anywhere;opacity:.8"></span>
+                  <b x-text="person.history.length + (person.history.length === 1 ? ' click' : ' clicks')" style="margin-left:8px"></b>
+                  <div style="margin:5px 0 0 17px;font-size:13px" x-text="person.levels.map((n,i) => 'L'+(i+1)+' × '+n).join(' · ')"></div>
+                  <div style="margin:4px 0 0 17px;font-size:13px" x-text="'Latest click · ' + stamp(person.history[0].ms)"></div>
+                </summary>
+                <template x-for="hit in person.history" :key="hit.id">
+                  <div style="padding:7px 0 0 17px;font-variant-numeric:tabular-nums" x-text="stamp(hit.ms) + ' · ' + (hit.action === 'open' ? 'Opened preview' : 'Selected level') + ' · L' + hit.level"></div>
+                </template>
+              </details>
+            </template>
+          </div>
+        </div>
+      </section>
+    </template>
 
     <!-- Controls -->
     <div class="amx-controls" x-show="!loading">

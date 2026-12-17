@@ -28,6 +28,17 @@ service cloud.firestore {
           && !request.resource.data.keys().hasAny(['reviewStatus', 'verdict', 'result', 'level', 'passedAt', 'reviewer', 'feedback']);
     }
 
+    // Append-only preview activity. Names are joined in the admin panel.
+    match /badge_preview_clicks/{eventId} {
+      allow read: if isAdmin();
+      allow create: if isOwner(request.resource.data.uid)
+          && request.resource.data.keys().hasOnly(['uid','level','action','at'])
+          && request.resource.data.level is int
+          && request.resource.data.level in [1,2,3,4]
+          && request.resource.data.action in ['open','select']
+          && request.resource.data.at == request.time;
+    }
+
     // ----------------------------------------------------------------
     // Users: owners can read/write their own doc; admin reads all
     // ----------------------------------------------------------------
