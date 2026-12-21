@@ -75,6 +75,7 @@ async function load(start){
  busy=true;show(start?'Confirming your booking…':'Checking times…')
  try{
  const d=await getData(start)
+ document.dispatchEvent(new CustomEvent('sessions-held',{detail:d.complete?8:(d.session||n)-1}))
  if(d.complete){el('positionText').textContent='DARREN BYRNE  /  8 OF 8';el('lessonTitle').textContent='Programme complete';el('timeText').textContent='Revisit your sessions below.';book.style.display='none';panel(shelf);return}
  state(d.session||n,d.booking)
  if(confirmed){show('Session '+n+' booked for '+label(d.booking.start)+' Dublin time. Your calendar invitation includes the Teams link.')}
