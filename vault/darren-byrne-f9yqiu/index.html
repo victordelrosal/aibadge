@@ -109,7 +109,7 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 
 /* facts bar on paper, overlapping the hero (the course page's signature) */
 .facts{position:relative;z-index:3;margin-top:-104px;padding:0}
-.facts .wrap{display:grid;grid-template-columns:repeat(6,1fr);background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.facts .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .facts div{padding:22px 22px 24px;border-right:1px solid rgba(11,18,54,.1)}
 .facts div:last-child{border-right:0}
 .facts small{display:block;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#7a7466}
@@ -445,7 +445,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opa
 .ribbon u{text-underline-offset:3px;color:#f2deac}
 .ribbon:hover u{color:#fff}
 body.coaching-paid .ribbon{display:none}
-body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
+#fee{padding-bottom:32px}
+#fee .wrap{padding-top:0}
+#fee .terms{margin-top:0}
+#fee details+details{border-top:1px solid var(--line)}
+#fee summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#fee .receipt{margin-bottom:18px}
+#fee .receipt .gbtn{height:auto;min-height:46px;white-space:normal;max-width:100%;padding:10px 16px}
+@media(max-width:980px){.facts .wrap{grid-template-columns:repeat(6,minmax(0,1fr))}.facts .wrap>div{grid-column:span 2}.facts .wrap>div:nth-child(n+4){grid-column:span 3}}
+@media(max-width:560px){.facts .wrap>div:nth-child(n){grid-column:span 3}.facts .wrap>div:last-child{grid-column:1/-1;border:0!important}.facts .wrap>div:nth-child(3){border-right:1px solid rgba(11,18,54,.1)!important}}
 </style>
 <link rel="stylesheet" href="week1.css?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,400;1,700&amp;display=swap">
@@ -566,7 +574,7 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
   <section id="first-pick" hidden aria-labelledby="pick-heading">
     <div class="welcome-art" aria-hidden="true"></div>
     <div class="wrap welcome-content">
-      <p class="k">AI Competency Programme · paid in full, thank you</p>
+      <p class="k">AI Competency Programme</p>
       <h2 id="pick-heading">Pick your first <em>session.</em></h2>
       <p id="pick-state">One hour, online, Dublin time. Choose a time and your email opens with it filled in; I'll send the calendar invitation.</p>
       <div id="pick-times" aria-label="Times for our first session, Dublin time">Checking my calendar…</div>
@@ -717,7 +725,6 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
     <div><small>Between sessions</small><b>2 hours of support</b></div>
     <div><small>You build</small><b>3 automations</b></div>
     <div><small>Credential</small><b>AI Badge L1 and L2</b></div>
-    <div><small>Fee</small><b class="g">Paid €3,860</b></div>
   </div></div>
 
 
@@ -742,7 +749,7 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
           <p>of the programme done<br>0 of 8 weeks · 0 of 3 automations</p>
         </div>
         <div class="moves">
-          <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>Paid in full and session one booked. Next, we meet on <a href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" style="color:inherit">Teams</a>.</p></div></div>
+          <div class="move glass" style="--who:227,200,120"><span class="av"><img src="img/darren.jpg" alt=""></span><div><b>Darren</b><em>You</em><p>We meet on <a href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" style="color:inherit">Teams</a>.</p></div></div>
           <div class="move glass" style="--who:47,120,255"><span class="av"><img src="../../assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><em>Your coach</em><p>Next: I build your practice finance pack (bank statements, ledger extract, supplier invoices, FX) with its planted exceptions.</p></div></div>
         </div>
       </div>
@@ -793,7 +800,7 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
       <h2 class="rv">Your laptop, your plan, <em>never your employer's data.</em></h2>
       <div class="hard rv"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20M7 9l2.5 2L7 13M12 13h4"/></svg><div><small>Hard requirement</small><b>Claude Code on your own laptop, Mac or Windows. We’ll set it up together in our first session.</b></div></div>
       <div class="rules">
-        <div class="glass rv"><b>Your own Claude plan</b>Paid directly to Anthropic and not included in the fee.</div>
+        <div class="glass rv"><b>Your own Claude plan</b>Use your own Anthropic account.</div>
         <div class="glass rv"><b>Practice data only</b>No employer data, ever. Every exercise uses finance data built for you.</div>
         <div class="glass rv"><b>Yours, and your call</b>The code you write is yours to keep and show; nothing acts without your named approval.</div>
       </div>
@@ -804,8 +811,8 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
     <div class="art" aria-hidden="true"></div>
     <div class="wrap">
       <p class="k rv">Next steps</p>
-      <h2 class="rv">Three steps <em>to week one.</em></h2>
-      <ol class="steps rv"><li><i>1</i>Paid in full</li><li><i>2</i>First session booked</li><li><i>3</i><a href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" style="color:inherit">Meet for session one on Teams</a></li></ol>
+      <h2 class="rv">Before <em>our next session.</em></h2>
+      <ol class="steps rv"><li><i>1</i><a style="color:inherit" href="#practice">Review your homework</a></li><li><i>2</i><a style="color:inherit" href="#top">Check your next session</a></li><li><i>3</i><a href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" style="color:inherit">Join on Teams</a></li></ol>
     </div>
   </section>
 
@@ -824,19 +831,18 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
 
   <section id="fee" class="paywall">
     <div class="wrap">
-      <h2 class="rv">Paid in full. <em>Thank you</em>, Darren.</h2>
-      <p class="lede rv">I've received your €3,860 for the eight weeks. Your place is confirmed and your hub stays open for 365 days after our last session.</p>
-      <div class="receipt glass rv">
+      <div class="terms" id="terms">
+        <details id="invoice"><summary>Receipt</summary>
+      <div class="receipt glass">
         <div><b>Receipt · Invoice 26A1903</b><p>Issued 14 December 2026 · €4,000 less 3.5% for paying in full · €3,860 paid by Revolut on 12 December · balance €0</p></div>
         <a class="gbtn" href="https://book.vdr.me/r/aN56dj6uvkXvBjRj/fiveinnolabs-26A1903-Darren-Byrne.pdf" download target="_blank" rel="noopener"><span>Download receipt (PDF)</span><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
       </div>
-      <div class="keeps">
-        <div class="glass rv"><b>What you keep</b><p>Three working automations with their READMEs, the demo recording and the 90-day one-pager.</p></div>
-        <div class="glass rv"><b>All in</b><p>No VAT or extras on top. Your Claude plan is the only other cost.</p></div>
-        <div class="glass rv"><b>Not included</b><p>UiPath or Power Automate platform training: a separate scope if your next role needs it.</p></div>
-      </div>
-
-      <div class="terms rv" id="terms">
+        </details>
+      <details><summary>Programme details</summary><div class="keeps">
+        <div class="glass"><b>What you keep</b><p>Three working automations with their READMEs, the demo recording and the 90-day one-pager.</p></div>
+        <div class="glass"><b>All in</b><p>No VAT or extras on top. Your Claude plan is the only other cost.</p></div>
+        <div class="glass"><b>Not included</b><p>UiPath or Power Automate platform training: a separate scope if your next role needs it.</p></div>
+      </div></details>
         <details><summary>Terms and conditions</summary>
           <p><b>Who.</b> Victor del Rosal, trading as fiveinnolabs. Phone 087 150 4000, victor@fiveinnolabs.com.</p>
           <p><b>The programme.</b> Eight weekly one-hour sessions, one-to-one online, starting on the date you book after payment, plus up to 2 hours of message support. Your hub stays open for 365 days after your last session. This offer is open until Thursday 10 December 2026.</p>
@@ -908,7 +914,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   if (t && locked.contains(t) && !locked.classList.contains('open')) { e.preventDefault(); $('#fee').scrollIntoView({ behavior: 'smooth' }); }
 }));
 
-document.querySelectorAll('a[href="#terms"]').forEach(l => l.addEventListener('click', () => { const d = document.querySelector('#terms details'); if (d) d.open = true; }));
+function openDocument(hash) {
+  if(hash==='#fee') $('#invoice').open=true;
+  if(hash==='#terms') $('#terms details:last-child').open=true;
+}
+document.querySelectorAll('a[href="#fee"],a[href="#terms"]').forEach(a=>a.addEventListener('click',()=>openDocument(a.hash)));
+window.addEventListener('hashchange',()=>openDocument(location.hash));
+openDocument(location.hash);
 
 /* back from Stripe */
 
