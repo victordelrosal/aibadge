@@ -122,6 +122,16 @@ section{position:relative;padding:clamp(80px,10vw,128px) 0}
 .now{padding-top:96px}
 .dash{display:grid;grid-template-columns:300px 1fr;gap:18px}
 .glass{background:var(--glassbg);border:1px solid var(--card-b);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#badgeLessons{margin-top:18px;padding:24px 28px;font-size:16px}
+.lessonHead,#lessonLinks a{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lessonHead strong{font-size:20px}
+#lessonAccess,#lessonStatus,#lessonLinks span{color:var(--gold);font-size:15px}
+#lessonAccess{display:block;background:none;border:0;padding:12px 0 0;text-decoration:underline;cursor:pointer}
+#lessonAccess[hidden]{display:none}
+#lessonLinks:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+#lessonLinks a{border-top:1px solid var(--card-b);padding-top:15px;color:inherit}
+#lessonLinks a:hover{text-decoration:underline}
+@media(max-width:1000px){#lessonLinks:not([hidden]){grid-template-columns:1fr}#badgeLessons{padding:20px}}
 .ringc{padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring{width:150px;height:150px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:8}.ring .bgc{stroke:rgba(255,255,255,.08)}.ring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7}
@@ -753,6 +763,15 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
           <div class="move glass" style="--who:47,120,255"><span class="av"><img src="../../assets/img/VictordelRosal.png" alt=""></span><div><b>Victor</b><em>Your coach</em><p>In Session 2, we’ll use the practice finance pack to build your first bank reconciliation.</p></div></div>
         </div>
       </div>
+      <section class="glass" id="badgeLessons" aria-label="AI Badge lessons">
+        <div class="lessonHead"><strong>AI Badge · Session 1 lessons</strong><span id="lessonStatus" role="status"></span></div>
+        <button type="button" id="lessonAccess">Sign in to see your progress</button>
+        <div id="lessonLinks" hidden>
+          <a href="/#/lesson/ai-on-terminal/ai-on-terminal" target="_blank" rel="noopener">AI on the Terminal <span></span></a>
+          <a href="/#/lesson/hello-world/what-is-html" target="_blank" rel="noopener">Hello World 1 <span></span></a>
+          <a href="/#/lesson/hello-world/hello-world-2" target="_blank" rel="noopener">Hello World 2 <span></span></a>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -962,4 +981,5 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="session-1-replay.js?v=8" defer></script>
 <script src="practice.js?v=3" defer></script>
 <script src="sessions.js?v=4" defer></script>
+<script src="badge-lessons.js?v=1" defer></script>
 </body></html>
