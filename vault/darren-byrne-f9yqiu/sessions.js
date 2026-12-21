@@ -13,7 +13,7 @@ function panel(which){
  area.hidden=area!==which;button.setAttribute('aria-expanded',String(!area.hidden))
  }
  if(shelf.hidden)pause(shelf)
- if(which && (bar.getBoundingClientRect().bottom>innerHeight*.6||bar.getBoundingClientRect().top<=Number(nav?.offsetHeight||0)+1))which.scrollIntoView({block:'start',behavior:'instant'})
+ if(which && scrollY>80 && (bar.getBoundingClientRect().bottom>innerHeight*.6||bar.getBoundingClientRect().top<=Number(nav?.offsetHeight||0)+1))which.scrollIntoView({block:'start',behavior:'instant'})
 }
 function sync(){fold.textContent=rows.every(r=>r.open)?'Collapse all':'Expand all'}
 rows.forEach(r=>r.ontoggle=()=>{if(!r.open)pause(r);sync()})
@@ -28,7 +28,7 @@ function jump(hash){
  if(hash==='#review-s1'||hash==='#recordings'){
  panel(shelf);if(hash==='#review-s1')rows[0].open=true
  shelf.scrollIntoView({behavior:'instant'})
- }else if(/^#session-[2-8]$/.test(hash)){panel(picker);picker.scrollIntoView({behavior:'instant'})}
+ }else if(/^#session-[2-8]$/.test(hash)){panel(picker)}
 }
 document.addEventListener('click',e=>{let a=e.target.closest('a[href="#review-s1"],a[href="#recordings"]');if(a){document.querySelector('.edition-tools details')?.removeAttribute('open');jump(a.hash)}},true)
 window.addEventListener('hashchange',()=>jump(location.hash))
@@ -64,8 +64,8 @@ function choose(slots,focus){
 }
 function state(num,booking){
  n=num;confirmed=!!booking
- el('positionText').textContent='DARREN BYRNE  /  SESSION '+n+' OF 8'
- el('lessonTitle').innerHTML=confirmed?'Session '+n+' <em>booked</em>':'Book <em>Session '+n+'</em>'
+ el('positionText').textContent='SESSION '+n+' OF 8'
+ el('lessonTitle').innerHTML=confirmed?'Session '+n+' <em>booked</em>':'Your next session'
  el('timeText').textContent=(confirmed?label(booking.start)+' · ':'')+'Dublin time · 60 minutes on Teams'
  book.querySelector('span').textContent=confirmed?'View booking':'Book next session'
  el('track').innerHTML=Array.from({length:8},(_,i)=>'<i class="'+(i+1<n?'held':i+1===n?'next':'')+'"></i>').join('')
