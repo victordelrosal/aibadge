@@ -83,7 +83,7 @@ async function load(start){
  }catch(e){
  const sign=e.message==='signin'
  show(sign?'Sign in with your AI Badge account to book.':e.message==='taken'?'That time is no longer available. Please choose another.':'I couldn’t check your booking. Refresh the times to see whether it went through.')
- add(sign?'Sign in':'Refresh times',()=>sign?window.dbAuth.openSignIn():load(),true)
+ add(sign?'Sign in':'Refresh times',event=>{if(sign){event.stopPropagation();window.dbAuth.openSignIn()}else load()},true)
  }finally{busy=false;if(start&&!picker.hidden)msg.focus()}
 }
 async function getData(start){

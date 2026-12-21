@@ -242,7 +242,7 @@
         done=false;host.replaceChildren(note);
         window.dispatchEvent(new CustomEvent('hubRecordings',{detail:[]}));
         var btn = document.getElementById('w1ReplaySignIn');
-        if (btn) btn.onclick = function () { window.dbAuth.openSignIn(); };
+        if (btn) btn.onclick = function (e) { e.stopPropagation(); window.dbAuth.openSignIn(); };
         return;
       }
       if (done) return; host.textContent="Loading your private recording…";
@@ -273,7 +273,7 @@
   function watch(e) {
     e.preventDefault();
     var v = document.getElementById('w1ReplayVideo');
-    if (!v && window.dbAuth && !window.dbAuth.user) { window.dbAuth.openSignIn(); return; }
+    if (!v && window.dbAuth && !window.dbAuth.user) { e.stopPropagation(); window.dbAuth.openSignIn(); return; }
     var sec = document.getElementById('review-s1');
     if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (v) { v.play().catch(function () {}); var st = document.getElementById('w1ReplayClipState'); if (st) st.textContent = 'Playing full session'; }
