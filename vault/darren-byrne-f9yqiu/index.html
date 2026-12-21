@@ -463,8 +463,8 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
       <details>
         <summary aria-label="Programme sections">•••</summary>
         <div class="edition-menu">
-    <div class="links"><a href="#review-s1">Replay</a><a href="#practice">Practice</a><a href="#week-1">Session 1</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
-    <a class="prog" href="#arc" title="0 of 8 weeks done; session one is next"><span><b>0</b>/8 WEEKS</span><i id="progSeg"></i></a>
+    <div class="links"><a href="#recordings">Recordings</a><a href="#practice">Practice</a><a href="#week-1">Session 1</a><a href="#arc">Eight weeks</a><a href="#build">What you build</a><a href="#fee">Receipt</a><a href="#thread">Messages</a></div>
+    <a class="prog" href="#arc" title="Programme overview"><span>8 SESSIONS</span><i id="progSeg"></i></a>
         </div>
       </details>
     <a class="tpill" aria-label="Join on Teams" href="https://teams.live.com/meet/9318955308856?p=ff059q2Knug1Zjx32v" target="_blank" rel="noopener" title="Our Microsoft Teams room: the same link for all eight sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Join on Teams</a>
@@ -473,8 +473,89 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
   </div>
 </nav>
 
-<main id="top">
-  <section id="paid-welcome" hidden aria-labelledby="welcome-heading">
+<main id="top"><style>
+html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
+#vista,#studioBar,#shelf,#picker{background:#09162c;color:#faf8ef;font:16px/1.5 Inter,Arial,sans-serif}
+#vista{position:relative;overflow:hidden;isolation:isolate}
+#vista{background:radial-gradient(ellipse at 83% 100%,#16358488,transparent 60%),linear-gradient(117deg,#000036,#02065b)}
+#vista:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url(img/fil-tile.png) center/320px repeat;opacity:.048}
+#vista .filName{display:flex;gap:9px;align-items:center;color:#fff4ce;font:600 18px/1.3 Inter,Arial,sans-serif;margin-bottom:20px;letter-spacing:-.025em}
+#vista .filName img{width:30px;height:30px}
+#vista>div,.studioWidth{margin:auto;width:min(1120px,91%)}
+#vista>div{padding:clamp(26px,3vw,48px) 0 32px}
+#vista small,.recNo{font:600 12px/1.6 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#f1d58e}
+#vista h2{font:700 clamp(36px,4vw,62px)/1.08 'Playfair Display',Georgia,serif;color:white;letter-spacing:-.035em;margin:14px 0}
+#vista em{color:#f4e2a6;font-family:Georgia,serif}
+#vista p,#picker p{margin:0;color:#e6ebf4}
+#studioBar{position:sticky;top:var(--navH,60px);z-index:39;background:linear-gradient(105deg,#0a182efc,#172946f7);box-shadow:0 8px 28px #02091936;border-block:1px solid #ffe2aa33;backdrop-filter:blur(16px)}
+#studioBar>div,.libHead{display:flex;align-items:center;gap:12px;padding:10px 0}
+:is(#studioBar,#picker,#shelf) button,#picker a{cursor:pointer;border:1px solid #b5d0ff52;background:linear-gradient(145deg,#ffffff16,#ffffff04);border-radius:26px;min-height:46px;color:white;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 15px/1.2 Inter,Arial,sans-serif;text-decoration:none;transition:transform .16s,background-color .16s}
+#studioBar #bookTop,#picker .yes{color:#251b06;border-color:#ffe69d;background:linear-gradient(115deg,#f4e2a6,#e3c878 76%,#f4e2a6);box-shadow:inset 0 1px #fff7,0 3px 18px #ecc7781c}
+#studioBar svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.7}
+#studioBar #count{font:600 12px monospace;color:#f4e2a6}
+#track{display:flex;gap:5px;align-items:center;margin-left:auto}
+#track i{width:27px;height:5px;border-radius:9px;background:#ffffff30}
+#track .held{background:#f5d587}#track .next{outline:1px solid #f5d587;outline-offset:2px}
+:is(#studioBar,#picker,#shelf) :is(button,summary,a):focus-visible{outline:3px solid white;outline-offset:3px}
+:is(#studioBar,#picker,#shelf) button:hover{background-color:#385077;transform:translateY(-2px)}
+:is(#studioBar,#picker,#shelf) button:active{transform:scale(.98)}
+#shelf[hidden],#picker[hidden]{display:none}
+#shelf,#picker{padding:22px 0 32px;background:radial-gradient(ellipse at top right,#203859,#09162c 72%)}
+#jd{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:16px}
+#jd button:only-child{grid-column:1/-1}
+#picker #jd button{border-radius:14px;min-height:54px}
+.libHead{justify-content:space-between;flex-wrap:wrap}
+.libHead h2{margin:0;font:700 clamp(24px,3vw,36px) Georgia,serif;color:white}
+#shelf details{border-top:1px solid #c6d4f62b}
+#shelf summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;min-height:62px;padding:8px 4px}
+#shelf summary::-webkit-details-marker{display:none}
+#shelf summary:after{content:'+';font:24px Georgia;color:#eed297}
+#shelf [open]>summary:after{content:'−'}
+#shelf summary:hover{background:#ffffff0a}
+#shelf summary span:last-child{margin-left:auto;color:#ccd6e6;font-size:14px}
+#shelf summary .ready:last-child{color:#f4e2a6}
+#shelf details>div{padding:10px 0 24px;color:#d4dded}
+#shelf video{width:100%;max-height:68vh;background:black}
+#shelf #w1ReplayMount{width:100%;max-width:100%;margin:0;padding:16px 0}
+#shelf #w1ReplayMount button{border-radius:10px;text-align:left}
+#shelf .w1-replay-sec{background:none}
+@media(max-width:820px){#track{display:none}#studioBar>div{gap:8px}#studioBar button{flex:auto;padding:9px 7px;font-size:14px;gap:5px}#jd{grid-template-columns:repeat(2,1fr)}#picker #jd button{font-size:14px;padding:8px}
+#vista h2{font-size:34px;margin:6px 0}#vista p{font-size:14px}
+#shelf summary{gap:9px;font-size:14px}#shelf summary span:last-child{font-size:12px}#studioBar #count{display:none}}
+@media(max-width:370px){#studioBar svg{display:none}}
+@media(prefers-reduced-motion:no-preference){@keyframes arrive{from{opacity:.3;transform:translateY(7px)}}#vista h2,#jd:not(:empty),#shelf details[open]>div{animation:arrive .22s ease-out}
+}
+@media(prefers-reduced-motion:reduce){html:has(#studioBar){scroll-behavior:auto!important}#studioBar button,#picker button,#shelf button{transition:none;transform:none}}
+</style>
+<section id="vista"><div><span class="filName"><img src="img/fil-mark.png" alt="">fiveinnolabs</span>
+<small id="positionText">YOUR PROGRAMME · 8 SESSIONS</small>
+<h2 id="lessonTitle">Your next <em>session</em></h2>
+<p id="timeText">One hour on Teams · Dublin time</p></div></section>
+<div id="studioBar"><div class="studioWidth">
+<button id="bookTop" aria-controls="picker" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18M9 16h6"/></svg><span>Book next session</span></button>
+<button id="libToggle" aria-controls="shelf" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Recordings <span id="count">1 / 8</span></button>
+<div id="track" aria-hidden="true"></div></div></div>
+<section id="picker" hidden aria-label="Book next session"><div class="studioWidth"><p role="status" id="jmsg" tabindex="-1">Checking availability…</p><div id="jd"></div></div></section>
+<section id="shelf" hidden aria-label="Session recordings"><div class="studioWidth"><div class="libHead"><h2>Session recordings</h2><button id="fold">Expand all</button></div>
+<details id="review-s1"><summary><span class="recNo">01</span><b>Hello World and Claude Code</b><span class="ready">52 min · Replay</span></summary><div class="w1-replay-sec" id="w1ReplayMount"></div></details>
+<details id="review-s2"><summary><span class="recNo">02</span><b>Session 2</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+<details id="review-s3"><summary><span class="recNo">03</span><b>Session 3</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+<details id="review-s4"><summary><span class="recNo">04</span><b>Session 4</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+<details id="review-s5"><summary><span class="recNo">05</span><b>Session 5</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+<details id="review-s6"><summary><span class="recNo">06</span><b>Session 6</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+<details id="review-s7"><summary><span class="recNo">07</span><b>Session 7</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+<details id="review-s8"><summary><span class="recNo">08</span><b>Session 8</b><span>Upcoming</span></summary><div>The recording will appear here after this session.</div></details>
+
+</div></section>
+<style>
+#vista{padding:0}
+
+#studioBar button{min-height:46px}
+@media(max-width:820px){#vista>div{padding:24px 0}#vista .filName{margin-bottom:14px;font-size:16px}}
+@media(max-height:520px){#vista>div{padding:30px 0}}
+#shelf #w1ReplayMount .w1-rp-seek{color:inherit}
+</style>
+<section id="paid-welcome" hidden aria-labelledby="welcome-heading">
     <div class="welcome-art" aria-hidden="true"></div>
     <div class="wrap welcome-content">
       <p class="k">AI Competency Programme</p>
@@ -535,9 +616,7 @@ body.coaching-paid #fee,body.coaching-paid a[href="#fee"]{display:none}
     <div><small>Fee</small><b class="g">Paid €3,860</b></div>
   </div></div>
 
-  <section id="review-s1" class="w1-replay-sec" aria-label="Review this session">
-    <div class="wrap" id="w1ReplayMount"></div>
-  </section>
+
 
   <section id="practice" class="paper pr-sec" aria-label="Practice between sessions">
     <div class="wrap" id="practiceMount"></div>
@@ -742,10 +821,8 @@ document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay =
 <script src="https://aireckon.ing/fil/account.js?v=6407c46" defer></script>
 <script src="db-account.js?v=4" defer></script>
 <script src="setup.js?v=held6" defer></script>
-<script src="welcome.js?v=held6" defer></script>
-<script src="pick.js?v=5" defer></script>
 <script src="week1.js?v=2" defer></script>
-<script src="session-1-replay.js?v=6" defer></script>
+<script src="session-1-replay.js?v=7" defer></script>
 <script src="practice.js?v=3" defer></script>
-</body>
-</html>
+<script src="sessions.js?v=1" defer></script>
+</body></html>

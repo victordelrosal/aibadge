@@ -230,30 +230,39 @@
       if (q === 'video' || q === 'written') data = localTestFixture(q);
     }
     if (data && data.status === 'published') { renderPublished(host, data); return; }
-    renderPreSession(host);
+    host.textContent = "";
     // The recording and notes sit behind book.vdr.me; only Darren's (or Victor's) signed-in account opens them.
     var done = false;
     var note = document.createElement('p');
     note.className = 'lede'; note.style.marginTop = '18px';
     note.innerHTML = '<b>Your Session 1 recording is ready.</b> It is private to you: <button type="button" class="w1-rp-seek" id="w1ReplaySignIn">Sign in to watch the replay</button>';
     function load(user) {
-      if (done || !window.dbAuth) return;
+      if (!window.dbAuth) return;
       if (!user) {
-        if (!note.isConnected) host.appendChild(note);
+        done=false;host.replaceChildren(note);
+        window.dispatchEvent(new CustomEvent('hubRecordings',{detail:[]}));
         var btn = document.getElementById('w1ReplaySignIn');
         if (btn) btn.onclick = function () { window.dbAuth.openSignIn(); };
         return;
       }
-      if (note.isConnected) note.remove();
+      if (done) return; host.textContent="Loading your private recording…";
       window.dbAuth.idToken().then(function (t) {
         if (!t) return;
         return fetch('https://book.vdr.me/api/replay/darren-byrne-f9yqiu', { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (j) {
+            if(window.dbAuth.user !== user)return;
+            if(!j)throw Error('unavailable');
+            window.dispatchEvent(new CustomEvent('hubRecordings',{detail:j.sessions||[]}));
             var s1 = j && (j.sessions || []).filter(function (s) { return s.id === 'session-1'; })[0];
+            if (!s1) throw Error('missing');
             if (s1 && s1.status === 'published' && !done) { done = true; renderPublished(host, s1); }
           });
-      }).catch(function () {});
+       }).catch(function () {
+        if(window.dbAuth.user!==user)return;
+        host.textContent='I couldn’t open the replay. ';
+        var retry=document.createElement('button');retry.textContent='Try again';retry.onclick=function(){load(user)};host.append(retry);
+      });
     }
     (function wait(n) {
       if (window.dbAuth) window.dbAuth.ready.then(function () { window.dbAuth.onChange(load); });
