@@ -15,7 +15,7 @@
       status.textContent = auth ? '' : 'Sign-in unavailable';
       access.hidden = !auth;
       access.textContent = 'Sign in to see your progress';
-      access.onclick = () => auth.openSignIn();
+      access.onclick = event => { event.stopPropagation(); auth.openSignIn(); };
       return;
     }
     status.textContent = 'Checking lessons…';
