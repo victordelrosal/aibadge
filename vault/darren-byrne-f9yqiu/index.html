@@ -640,7 +640,10 @@ html:has(#studioBar){scroll-padding-top:var(--offset,132px)}
 }
 @media(max-width:760px){
  #studioBar .upcoming{display:none}
- #studioBar>div{padding:9px 0}
+ #studioBar>div{padding:9px 0;flex-wrap:wrap}
+ #studioBar .upcoming:has(#lessonTitle em){display:grid;flex:0 0 100%;order:-1;text-align:center;margin:0;gap:2px}
+ #studioBar .upcoming #positionText{display:none}
+ #studioBar .upcoming #timeText{color:#fff6da;font-size:14px;text-wrap:balance}
  .hero.w1-hero .wrap{grid-template-columns:1fr;gap:12px;padding:16px 0}
  .hero.w1-hero .intro{grid-area:2/1;max-width:100%;order:0}
  .hero.w1-hero .w1-shortcuts{grid-area:3/1;grid-template-columns:1fr 1fr;gap:6px}
